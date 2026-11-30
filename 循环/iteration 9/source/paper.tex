@@ -14,6 +14,10 @@
 @article{Wiersig, author={Wiersig, J.},
  title={Enhancing the sensitivity of frequency and energy splitting detection by using exceptional points: Application to microcavity sensors for single-particle detection},
  journal={Phys. Rev. Lett.}, volume={112}, pages={203901}, year={2014}, doi={10.1103/PhysRevLett.112.203901}}
+@article{Wiersig2020, author={Wiersig, J.},
+ title={Prospects and fundamental limits in exceptional point-based sensing},
+ journal={Nat. Commun.}, volume={11}, pages={2454}, year={2020},
+ doi={10.1038/s41467-020-16373-8}}
 @article{Pleasance, author={Pleasance, G. and Garraway, B. M. and Petruccione, F.},
  title={Generalized theory of pseudomodes for exact descriptions of non-{M}arkovian quantum processes},
  journal={Phys. Rev. Research}, volume={2}, pages={043058}, year={2020}, doi={10.1103/PhysRevResearch.2.043058}}
@@ -36,18 +40,198 @@
  title={Higher-order exceptional points induced by non-{M}arkovian environments},
  journal={Laser Photonics Rev.}, volume={20}, number={17}, pages={e71535}, year={2026}, doi={10.1002/lpor.71535}}
 \end{filecontents*}
+\begin{filecontents*}{README-paired.txt}
+Iteration 9. Matched three-tone comparison.
+
+From the source directory containing paper.tex and round9.py, run:
+  latexmk -pdf -outdir=build paper.tex
+  PYTHONPATH=. python3 -B build/paired_check.py > build/paired_recomputed.csv
+
+The second command needs Python 3 and NumPy. It uses round9.py and its local
+imports from the source archive. No optical data or network access is needed.
+Use a clean build directory. The script writes CSV to standard output.
+Compare paired_recomputed.csv with the extracted reference paired_check.csv.
+Rates are multiples of 1/8192. Cutoffs may differ by floating-point roundoff.
+
+Rows 1-41 and 42-82 (excluding the header) give the strong and weak drift
+grids, respectively. The last six rows halve one nuisance scale at a time
+at f = 0.30 and 0.85 under stronger drift. Each case retrains both score
+cutoffs and the shared residual gate. T_swap and D_swap are signed detection
+fractions. The fixed1 and fixed2 columns give stationary false-alarm fractions
+for the two linewidth orderings. The figure uses the first 41 rows.
+
+Bibliography: build paper.tex with refs.bib from the source archive.
+LaTeX also extracts paper-extra.bib. Its ShenFull entry supplies volume 20,
+issue 17 and e71535 for the Shen citation. The legacy Shen2026 entry in
+refs.bib is unused. Edit the embedded supplemental entries in paper.tex.
+\end{filecontents*}
+\begin{filecontents*}{paired_check.py}
+"""Reproduce the paired-score and sensitivity scans with the archived model."""
+import csv
+import sys
+
+import numpy as np
+import round9 as sim
+
+w = sim.GRIDS[0]
+probes = np.r_[w, sim.HOLD]
+
+def sample(f, n, seed, a, static, jitter, noise):
+    rng = np.random.default_rng(seed)
+    k = 1 / (1/40 + np.array([1, -1]) * f/120)
+    chunks = []
+    for start in range(0, n, sim.BATCH):
+        size = min(sim.BATCH, n - start)
+        phases = rng.uniform(0, 2*np.pi, (size, 4))
+        offset = rng.uniform(-static, static, (size, 2))
+        obs = []
+        for _ in range(2):
+            rate = 1 + offset + rng.uniform(-jitter, jitter, (size, 2))
+            theta = rng.uniform(0, 2*np.pi, (size, 1, 2))
+            gain = np.exp(a*np.exp(1j*theta)*probes[None,:,None]/16)
+            shape = (size, len(probes), 2, 2)
+            err = noise*np.sqrt([1,1,1,2,2])[:,None,None]*(rng.normal(size=shape)+1j*rng.normal(size=shape))
+            settings = []
+            for ordering in (k,k[::-1]):
+                field = sim.response(probes,ordering,rate,phases)*gain[:,:,:,None]*gain[:,:,None,:]+err
+                p,pred = sim.fit(w,field[:,:3])
+                settings.append((p,np.sqrt(np.mean(abs(pred-field[:,3:])**2,axis=(1,2,3)))))
+            obs.append(settings)
+        rows = []
+        for i,j in ((0,1),(0,0),(1,1)):
+            p,r = obs[0][i]
+            q,s = obs[1][j]
+            d = (q-p)/2
+            t = np.minimum(-p,q)
+            if i==j:
+                d = abs(d)
+                t = np.maximum(t,np.minimum(p,-q))
+            rows.append([t,d,np.maximum(r,s)])
+        chunks.append(rows)
+    return np.concatenate(chunks,axis=-1)
+
+def run(writer, out, case, params, seed, grid):
+    controls = [sample(f,4096,seed+i,*params)[1:] for i,f in enumerate((0,.5,1))]
+    t,d,r = np.max([np.stack([np.quantile(c[:,i],q,axis=-1) for i,q in enumerate((.975,.975,.99))]) for c in controls],axis=(0,2))
+    for f in grid:
+        data = sample(f,8192,seed+90,*params)
+        rates = [np.mean((data[:,i]>cut)&(data[:,2]<=r),axis=-1) for i,cut in enumerate((max(0,t),d))]
+        writer.writerow([case,f,t,d,r,*rates[0],*rates[1]])
+        out.flush()
+
+if __name__ == '__main__':
+    sim.checks()
+    out = sys.stdout
+    wr = csv.writer(out, lineterminator="\n")
+    wr.writerow(['case','f','t_cut','d_cut','gate','T_swap','T_fixed1','T_fixed2','D_swap','D_fixed1','D_fixed2'])
+    for case,params,seed in [('strong',(.0003,.01,.002,.0001),980100),('weak',(.00003,.01,.002,.0001),980000)]:
+        run(wr,out,case,params,seed,np.arange(41)/40)
+    for case,params in [('half_static',(.0003,.005,.002,.0001)),('half_jitter',(.0003,.01,.001,.0001)),('half_noise',(.0003,.01,.002,.00005))]:
+        run(wr,out,case,params,980100,[.30,.85])
+\end{filecontents*}
+\begin{filecontents*}{paired_check.csv}
+case,f,t_cut,d_cut,gate,T_swap,T_fixed1,T_fixed2,D_swap,D_fixed1,D_fixed2
+strong,0.0,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.01611328125,0.029541015625,0.029541015625,0.010986328125,0.0223388671875,0.0223388671875
+strong,0.025,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.0260009765625,0.0281982421875,0.028564453125,0.024169921875,0.0224609375,0.0223388671875
+strong,0.05,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.0384521484375,0.027587890625,0.0267333984375,0.05078125,0.0224609375,0.022216796875
+strong,0.075,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.0570068359375,0.0267333984375,0.0262451171875,0.0980224609375,0.022705078125,0.02197265625
+strong,0.1,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.0802001953125,0.0269775390625,0.023681640625,0.161865234375,0.023193359375,0.0220947265625
+strong,0.125,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.1068115234375,0.0264892578125,0.023681640625,0.245361328125,0.0233154296875,0.0220947265625
+strong,0.15,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.1363525390625,0.026611328125,0.0224609375,0.346435546875,0.0233154296875,0.0220947265625
+strong,0.175,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.1722412109375,0.0247802734375,0.0205078125,0.4674072265625,0.0235595703125,0.0220947265625
+strong,0.2,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.21044921875,0.0257568359375,0.021240234375,0.591796875,0.0235595703125,0.0218505859375
+strong,0.225,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.252685546875,0.0255126953125,0.0216064453125,0.6986083984375,0.023681640625,0.0218505859375
+strong,0.25,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.2899169921875,0.0262451171875,0.019775390625,0.7987060546875,0.0238037109375,0.02197265625
+strong,0.275,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.3238525390625,0.0247802734375,0.0198974609375,0.874755859375,0.0238037109375,0.0218505859375
+strong,0.3,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.36279296875,0.0223388671875,0.019287109375,0.9248046875,0.0240478515625,0.021728515625
+strong,0.325,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.4010009765625,0.0225830078125,0.0185546875,0.9581298828125,0.024169921875,0.021728515625
+strong,0.35,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.4381103515625,0.0220947265625,0.0189208984375,0.9783935546875,0.0245361328125,0.0213623046875
+strong,0.375,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.47509765625,0.019287109375,0.01806640625,0.9886474609375,0.0245361328125,0.0213623046875
+strong,0.4,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.5113525390625,0.0169677734375,0.017333984375,0.9925537109375,0.024658203125,0.021240234375
+strong,0.425,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.5443115234375,0.0162353515625,0.01611328125,0.993896484375,0.02490234375,0.021240234375
+strong,0.45,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.575927734375,0.015625,0.0150146484375,0.9954833984375,0.025146484375,0.0211181640625
+strong,0.475,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.6060791015625,0.015625,0.0142822265625,0.9957275390625,0.025146484375,0.0208740234375
+strong,0.5,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.6348876953125,0.017578125,0.0147705078125,0.9957275390625,0.025146484375,0.0208740234375
+strong,0.525,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.663330078125,0.01708984375,0.01318359375,0.995849609375,0.0252685546875,0.020751953125
+strong,0.55,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.688720703125,0.0162353515625,0.0115966796875,0.99560546875,0.0252685546875,0.0206298828125
+strong,0.575,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.71337890625,0.0150146484375,0.012451171875,0.99560546875,0.0252685546875,0.0206298828125
+strong,0.6,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.737548828125,0.0145263671875,0.0126953125,0.9954833984375,0.0252685546875,0.0206298828125
+strong,0.625,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.75830078125,0.014404296875,0.0108642578125,0.9954833984375,0.025390625,0.0206298828125
+strong,0.65,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.7799072265625,0.012451171875,0.0111083984375,0.9954833984375,0.025390625,0.0206298828125
+strong,0.675,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.7999267578125,0.0118408203125,0.0096435546875,0.995361328125,0.0252685546875,0.0206298828125
+strong,0.7,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.820068359375,0.01220703125,0.0089111328125,0.9951171875,0.0252685546875,0.0206298828125
+strong,0.725,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.8394775390625,0.01220703125,0.008544921875,0.9949951171875,0.0252685546875,0.0206298828125
+strong,0.75,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.8553466796875,0.011962890625,0.0072021484375,0.9949951171875,0.025390625,0.0203857421875
+strong,0.775,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.8726806640625,0.0106201171875,0.006103515625,0.994873046875,0.025390625,0.020263671875
+strong,0.8,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.8863525390625,0.00927734375,0.0052490234375,0.9947509765625,0.025390625,0.020263671875
+strong,0.825,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.9007568359375,0.00830078125,0.0052490234375,0.9945068359375,0.025390625,0.0201416015625
+strong,0.85,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.9129638671875,0.0076904296875,0.0050048828125,0.994384765625,0.0255126953125,0.02001953125
+strong,0.875,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.9251708984375,0.00634765625,0.00439453125,0.994384765625,0.025390625,0.019775390625
+strong,0.9,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.9359130859375,0.0050048828125,0.00439453125,0.994140625,0.025390625,0.019775390625
+strong,0.925,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.9451904296875,0.0040283203125,0.0030517578125,0.9940185546875,0.025390625,0.0196533203125
+strong,0.95,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.9532470703125,0.0030517578125,0.0028076171875,0.99365234375,0.025634765625,0.01953125
+strong,0.975,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.958740234375,0.00244140625,0.001953125,0.9930419921875,0.025634765625,0.019287109375
+strong,1.0,0.012326567131771436,0.030478914108133002,0.0004900053296895582,0.9661865234375,0.0023193359375,0.0010986328125,0.9927978515625,0.0257568359375,0.0191650390625
+weak,0.0,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.009521484375,0.020751953125,0.020751953125,0.01171875,0.0235595703125,0.0235595703125
+weak,0.025,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.020263671875,0.0216064453125,0.0201416015625,0.030029296875,0.0235595703125,0.023681640625
+weak,0.05,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.036376953125,0.020751953125,0.01904296875,0.0703125,0.0235595703125,0.0233154296875
+weak,0.075,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.0567626953125,0.02001953125,0.01806640625,0.136962890625,0.0235595703125,0.0233154296875
+weak,0.1,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.08544921875,0.0189208984375,0.017578125,0.2333984375,0.0235595703125,0.023193359375
+weak,0.125,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.1136474609375,0.0194091796875,0.0179443359375,0.3623046875,0.0234375,0.0230712890625
+weak,0.15,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.1531982421875,0.0184326171875,0.017333984375,0.5040283203125,0.0234375,0.0230712890625
+weak,0.175,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.189697265625,0.01953125,0.0157470703125,0.6336669921875,0.0235595703125,0.0230712890625
+weak,0.2,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.230712890625,0.0185546875,0.016357421875,0.7547607421875,0.0235595703125,0.02294921875
+weak,0.225,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.26611328125,0.0172119140625,0.0164794921875,0.849609375,0.0235595703125,0.0233154296875
+weak,0.25,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.3062744140625,0.0166015625,0.0159912109375,0.92041015625,0.0235595703125,0.0234375
+weak,0.275,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.341796875,0.0181884765625,0.0142822265625,0.9605712890625,0.023681640625,0.0234375
+weak,0.3,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.3778076171875,0.016357421875,0.013427734375,0.983642578125,0.023681640625,0.0234375
+weak,0.325,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.4151611328125,0.0159912109375,0.013916015625,0.99267578125,0.0235595703125,0.0235595703125
+weak,0.35,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.4495849609375,0.01708984375,0.0130615234375,0.99658203125,0.023681640625,0.0235595703125
+weak,0.375,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.4810791015625,0.0172119140625,0.01123046875,0.997314453125,0.023681640625,0.023681640625
+weak,0.4,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.5118408203125,0.0152587890625,0.011962890625,0.9970703125,0.0238037109375,0.023681640625
+weak,0.425,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.5447998046875,0.0146484375,0.0108642578125,0.9970703125,0.0238037109375,0.0234375
+weak,0.45,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.5782470703125,0.015380859375,0.010986328125,0.9969482421875,0.0238037109375,0.0233154296875
+weak,0.475,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.6055908203125,0.01513671875,0.008544921875,0.9969482421875,0.0235595703125,0.0233154296875
+weak,0.5,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.6358642578125,0.01220703125,0.0098876953125,0.9969482421875,0.0234375,0.023193359375
+weak,0.525,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.6661376953125,0.01171875,0.0079345703125,0.996826171875,0.0235595703125,0.0230712890625
+weak,0.55,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.697265625,0.0111083984375,0.0093994140625,0.996826171875,0.0235595703125,0.023193359375
+weak,0.575,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.720458984375,0.0096435546875,0.009521484375,0.996826171875,0.0235595703125,0.0230712890625
+weak,0.6,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.74365234375,0.00830078125,0.0084228515625,0.9967041015625,0.0235595703125,0.0230712890625
+weak,0.625,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.7689208984375,0.0074462890625,0.0089111328125,0.9967041015625,0.0234375,0.02294921875
+weak,0.65,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.792724609375,0.0086669921875,0.0081787109375,0.99658203125,0.023193359375,0.02294921875
+weak,0.675,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.8115234375,0.0076904296875,0.008056640625,0.9967041015625,0.023193359375,0.0228271484375
+weak,0.7,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.829345703125,0.0069580078125,0.0086669921875,0.9967041015625,0.0233154296875,0.0228271484375
+weak,0.725,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.8468017578125,0.006103515625,0.0078125,0.9967041015625,0.023193359375,0.0225830078125
+weak,0.75,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.86669921875,0.00537109375,0.0074462890625,0.9967041015625,0.0230712890625,0.0225830078125
+weak,0.775,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.882080078125,0.004150390625,0.0062255859375,0.9967041015625,0.0230712890625,0.0224609375
+weak,0.8,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.896484375,0.004638671875,0.006103515625,0.99658203125,0.023193359375,0.0224609375
+weak,0.825,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.9085693359375,0.0048828125,0.005859375,0.996337890625,0.022705078125,0.0224609375
+weak,0.85,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.9205322265625,0.00390625,0.0052490234375,0.996337890625,0.0225830078125,0.022216796875
+weak,0.875,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.9326171875,0.00390625,0.004638671875,0.99609375,0.0225830078125,0.022216796875
+weak,0.9,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.944091796875,0.0032958984375,0.0029296875,0.99609375,0.0225830078125,0.022216796875
+weak,0.925,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.9534912109375,0.002685546875,0.001220703125,0.99609375,0.0224609375,0.022216796875
+weak,0.95,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.960693359375,0.001953125,0.000732421875,0.995849609375,0.0225830078125,0.0220947265625
+weak,0.975,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.9669189453125,0.001220703125,0.0009765625,0.99560546875,0.0224609375,0.0220947265625
+weak,1.0,0.011432622245723976,0.025345363807320165,0.00044717940045837124,0.9736328125,0.00048828125,0.0008544921875,0.9954833984375,0.0223388671875,0.02197265625
+half_static,0.3,0.016651066497574772,0.030535719350829122,0.00046239116664426673,0.570068359375,0.01416015625,0.0123291015625,0.9215087890625,0.02294921875,0.020751953125
+half_static,0.85,0.016651066497574772,0.030535719350829122,0.00046239116664426673,0.9931640625,0.0,0.0,0.9935302734375,0.02490234375,0.01953125
+half_jitter,0.3,0.007964135090342831,0.023276249299173584,0.0004871703066110108,0.4068603515625,0.022216796875,0.018798828125,0.9921875,0.0205078125,0.0189208984375
+half_jitter,0.85,0.007964135090342831,0.023276249299173584,0.0004871703066110108,0.929931640625,0.0067138671875,0.004150390625,0.9937744140625,0.024658203125,0.0166015625
+half_noise,0.3,0.012128468164128168,0.02870264868909749,0.00035602433372853323,0.3670654296875,0.0194091796875,0.016845703125,0.9512939453125,0.023681640625,0.0218505859375
+half_noise,0.85,0.012128468164128168,0.02870264868909749,0.00035602433372853323,0.9180908203125,0.0067138671875,0.0048828125,0.995849609375,0.0244140625,0.019775390625
+\end{filecontents*}
 \begin{document}
 \title{Identifying the self-energy derivative contrast near a passive optical exceptional point}
 \date{November 30, 2026}
 \begin{abstract}
-Two auxiliary resonators can induce the same loss at line center while storing light for different times. In a passive four-ring chain, complex inner-port spectra at three frequencies determine the derivative of each single-pole self-energy exactly for known port rates. Their difference measures a memory moment of the reduced dynamics and predicts the leading signed squared pole gap near a second-order exceptional point. At the design linewidths, quantitative pole predictions require the full dispersion relation. Resolving the derivative contrast to a tenth of its design value requires port-rate calibration at the $10^{-3}$ scale for the chosen tones. A fourth tone identifies a constant loading error, although the direct interpolant is sensitive to field noise. In simulations with unknown loading and drifting readout, a rule requiring opposite estimated signs first meets the criteria of at least 90\% power and at most 5\% stationary false alarms at 87.5\% of the full exchange under the stronger drift. The full exchange interchanges two auxiliary linewidths in a 2:1 ratio at fixed induced loss. This grid result is conditional on the specified nuisance distributions and representative stationary controls. Paired differences detect smaller changes. The predicted pole reversal still requires an independent measurement under noise.
+Two auxiliary resonators can induce the same loss at line center while storing light for different times. In a passive four-ring chain, complex inner-port spectra at three frequencies determine the derivative of each single-pole self-energy exactly for known port rates. Their difference measures a memory moment of the reduced dynamics and predicts the leading signed squared pole gap near a second-order exceptional point. At the design linewidths, quantitative pole predictions require the full dispersion relation. Resolving the derivative contrast to a tenth of its design value requires port-rate calibration at the $10^{-3}$ scale for the chosen tones. A fourth tone identifies a constant loading error, although the direct interpolant is sensitive to field noise. In simulations with unknown loading and drifting readout, a rule requiring opposite estimated signs first meets the criteria of at least 90\% power and at most 5\% stationary false alarms at 87.5\% of the full exchange under the stronger drift. The full exchange interchanges two auxiliary linewidths in a 2:1 ratio at fixed induced loss. This grid result is conditional on the specified nuisance distributions and representative stationary controls. Under stronger drift, a paired difference tests relative change and reaches 92.5\% empirical power at 30\% of the full exchange. This estimate falls outside the simultaneous confidence analysis. The predicted pole reversal still requires an independent measurement under noise.
 \end{abstract}
 \maketitle
 
 \section{Introduction}
 A lossy optical resonator coupled to a second cavity stores light before returning it or releasing it into a waveguide. Two such resonators can induce the same loss at line center and store the field for different times. Can these times be distinguished using the ports of the cavities that they load? Near an exceptional point (EP), where two poles and their eigenvectors coalesce, even a small difference in the storage times can split the poles. The same sensitivity to perturbations also makes a pole measurement ambiguous: an error in the local loss can produce a similar gap.
 
-Coupled optical resonators provide experimental access to EPs~\cite{Miri,ChenEP}, including through loss control in a lasing system~\cite{Peng}. A damped auxiliary mode represents a Lorentzian reservoir in the pseudomode description~\cite{Garraway1997,Pleasance}. Here all four amplitudes evolve under a time-local generator. Eliminating the outer rings gives a retarded response for the inner pair, and we use memory to denote the first time moment of that response kernel. This interpretation requires no quantum criterion for non-Markovianity. Other structured environments shift optomechanical EPs~\cite{GhoshBhattacharya2026} and generate degeneracies in extended cavity or quantum generators~\cite{ShenFull,Lin2025}. In a lattice model of reservoir support, finite auxiliary linewidth also perturbs an edge EP (Supplemental Material, Sec.~XV.2 of Ref.~\cite{Mastiukova2026}). The degeneracy considered here belongs to the linear optical amplitudes. As in EP sensing~\cite{Wiersig,ChenEP,Langbein2018,LauClerk2018}, the poles can move appreciably while the transmission changes little on the real frequency axis.
+Coupled optical resonators provide experimental access to EPs~\cite{Miri,ChenEP}, including through loss control in a lasing system~\cite{Peng}. A damped auxiliary mode represents a Lorentzian reservoir in the pseudomode description~\cite{Garraway1997,Pleasance}. Here all four amplitudes evolve under a time-local generator. Eliminating the outer rings gives a retarded response for the inner pair, and we use memory to denote the first time moment of that response kernel. This interpretation requires no quantum criterion for non-Markovianity. Other structured environments shift optomechanical EPs~\cite{GhoshBhattacharya2026} and generate degeneracies in extended cavity or quantum generators~\cite{ShenFull,Lin2025}. In a lattice model of reservoir support, finite auxiliary linewidth also perturbs an edge EP (Supplemental Material, Sec.~XV.2 of Ref.~\cite{Mastiukova2026}). The degeneracy considered here belongs to the linear optical amplitudes. The poles can move appreciably while transmission changes little on the real frequency axis. This distinction between pole splitting and measurement precision also enters EP sensing~\cite{Wiersig,ChenEP,Langbein2018,LauClerk2018,Wiersig2020}.
 
 We tune the frequency-independent generator of the two system rings to a passive EP and exchange the storage times of two outer rings while keeping their induced losses fixed. We predict the sign of the squared pole gap from the first derivative of the self-energy. Complex scattering data at three frequencies determine that derivative independently of the pole positions. The inversion is a single-pole instance of rational interpolation~\cite{Mayo}. Its optical interpretation depends on the calibration of the external coupling rates. We derive the loading bias and compare three- and four-frequency estimates under field noise. We then include counterpropagating modes and a dispersive readout background, test the fitted fields at unused tones, and compare lifetime exchanges with stationary controls under unknown loading.
 
@@ -90,11 +274,11 @@ Write $B$ for the inner block of $H$. Eliminating the two outer amplitudes gives
 In $\Sigma_{jj}$ the labels $L,R$ denote the diagonal entries at inner rings 1 and 2, respectively. The off-diagonal self-energies vanish. The causal kernel $K_j(t)=q_j\exp[-(\kappa_j/2+i\delta_j)t]$ for $t\ge0$ gives $\Sigma_{jj}(z)=-i\int_0^\infty e^{izt}K_j(t)\,dt$ in its convergence half-plane. On resonance its integral is the induced amplitude decay rate $\Gamma_j=2q_j/\kappa_j$, corresponding to an energy linewidth $2\Gamma_j$. Its first time moment is $M_j=\Sigma'_{jj}(0)=\Gamma_j\tau_j$, where $\tau_j=2/\kappa_j$ is the amplitude storage time. A linewidth exchange at fixed $\Gamma_j$ therefore requires simultaneous tuning of $g_j$.
 
 \section{A signed memory perturbation}
-Set all four detunings to zero, $(k_1,k_2)=(6J,2J)$ and $\Gamma_L=\Gamma_R=J/2$. The Markovian generator $A_0=B+\Sigma(0)$ has a double eigenvalue $z_0=-5iJ/2$. Its nilpotent part is
+Set all four detunings to zero, $(k_1,k_2)=(6J,2J)$ and $\Gamma_L=\Gamma_R=J/2$. The Markovian generator $H_{\rm M}=B+\Sigma(0)$ has a double eigenvalue $z_0=-5iJ/2$. Its nilpotent part is
 \begin{equation}
- N=A_0-z_0 I=J\begin{pmatrix}-i&1\\1&i\end{pmatrix},\quad N^2=0.
+ N=H_{\rm M}-z_0 I=J\begin{pmatrix}-i&1\\1&i\end{pmatrix},\quad N^2=0.
 \end{equation}
-The condition for this EP at equal bare frequencies and equal induced losses is $|k_1-k_2|=4J$. For large $r_j=\kappa_j/J$ at fixed ratio, the slow poles have $z=O(J)$ and $\Sigma(z)=\Sigma(0)+zM+O(J/r_{\min}^2)$, with $M=\mathrm{diag}(M_L,M_R)$ and $r_{\min}=\min r_j$. Moving $zM$ to the left of the eigenvalue equation gives the first-order slow generator $A_0+MA_0$. For a two-dimensional Jordan block the term linear in a matrix perturbation $V$ in the squared gap is $4\tr(NV)$, by expanding $(\tr A)^2-4\det A$. With $V=MA_0$, cyclicity and $A_0N=z_0N$ give $\tr(NMA_0)=z_0\tr(NM)$, hence
+The condition for this EP at equal bare frequencies and equal induced losses is $|k_1-k_2|=4J$. For large $r_j=\kappa_j/J$ at fixed ratio, the slow poles have $z=O(J)$ and $\Sigma(z)=\Sigma(0)+zM+O(J/r_{\min}^2)$, with $M=\mathrm{diag}(M_L,M_R)$ and $r_{\min}=\min r_j$. Moving $zM$ to the left of the eigenvalue equation gives the first-order slow generator $H_{\rm M}+MH_{\rm M}$. For a two-dimensional Jordan block the term linear in a matrix perturbation $V$ in the squared gap is $4\tr(NV)$, by expanding $(\tr X)^2-4\det X$ for $X=H_{\rm M}+V$. With $V=MH_{\rm M}$, cyclicity and $H_{\rm M}N=z_0N$ give $\tr(NMH_{\rm M})=z_0\tr(NM)$, hence
 \begin{align}
  \mathcal G&=(z_+-z_-)^2=4z_0\tr(NM)+O(J^2/r_{\min}^2),\nonumber\\
  \mathcal G/J^2&=-10(1/r_L-1/r_R)+O(r_{\min}^{-2}).
@@ -114,9 +298,9 @@ An independent calculation uses the quartic characteristic polynomial. At zero d
  &\times[(z+ik_2/2)\ell_R-q_R]-J^2\ell_L\ell_R.
  \label{eq:quartic}
 \end{align}
-For $(30,60)$ and $(60,30)$, the slow roots give $\mathcal G/J^2=-0.24855$ and $+0.23799$, respectively [Fig.~\ref{fig:poles}(a)]. Their magnitudes exceed the leading value $1/6$ by 49.1\% and 42.8\%. The self-energy expansion at $z_0$ is geometric in $-z_0/d_j=5/r_j$, which reaches $1/6$ here. The dimensionless first-order remainder thus scales as $O((5/r_{\min})^2)$ at fixed linewidth ratio. With $m_j=1/r_j$, $h=m_L-m_R$ and $s_m=m_L+m_R$, the second-order result is
+For $(30,60)$ and $(60,30)$, the slow roots give $\mathcal G/J^2=-0.24855$ and $+0.23799$, respectively [Fig.~\ref{fig:poles}(a)]. Their magnitudes exceed the leading value $1/6$ by 49.1\% and 42.8\%. The self-energy expansion at $z_0$ is geometric in $-z_0/d_j=5/r_j$, which reaches $1/6$ here. The dimensionless first-order remainder thus scales as $O((5/r_{\min})^2)$ at fixed linewidth ratio. With $m_j=1/r_j$, $h=m_L-m_R$ and $p_1=m_L+m_R$, the second-order result is
 \begin{equation}
- \mathcal G/J^2=-10h-65s_m h-\tfrac{29}{4}h^2+O(r_{\min}^{-3}).
+ \mathcal G/J^2=-10h-65p_1 h-\tfrac{29}{4}h^2+O(r_{\min}^{-3}).
  \label{eq:second}
 \end{equation}
 The second-order values are $-0.22285$ and $+0.21882$. The term even in $h$ breaks antisymmetry under exchange (Appendix~\ref{app:expansion}). At $(300,600)$ the exact and leading values are $-0.01725$ and $-0.01667$. We use the full dispersion relation for quantitative predictions at the design linewidths.
@@ -144,7 +328,7 @@ This formula uses complex algebraic squares and cancels any $b$ constant during 
 
 At the nominal resonant EP define $P=-10\,\mathrm{Re}(M_L-M_R)$. It equals the leading term in Eq.~(\ref{eq:gap}) in units of $J^2$. A static shift in $B$ cancels in Eq.~(\ref{eq:M}) but can change the actual slow poles. A quantitative comparison instead inserts the reconstructed $(d_j,q_j)$ and an independently calibrated $B$ into Eq.~(\ref{eq:sigma}), solves for the slow roots and compares them with poles measured in a distinct sweep or ring-down record. The sign of $P$ alone does not establish a pole reversal. At nonzero auxiliary detunings, $M$ can be complex and the resonance symmetry used for the sign interpretation must be checked again.
 \section{Loading errors and a fourth frequency}
-Suppose the direct field has been removed correctly, but the inferred external energy rate at port $j$ is $s_j$ times its true value. With $D_s=\mathrm{diag}(\sqrt{s_L},\sqrt{s_R})$, the inverse response inferred from Eq.~(\ref{eq:F}) is $D_s\chi^{-1}D_s$. The measured diagonal of $F$ is therefore
+Suppose the direct field has been removed correctly, but the inferred external energy rate at port $j$ is $s_j$ times its true value. With $C_{\rm cal}=\mathrm{diag}(\sqrt{s_L},\sqrt{s_R})$, the inverse response inferred from Eq.~(\ref{eq:F}) is $C_{\rm cal}\chi^{-1}C_{\rm cal}$. The measured diagonal of $F$ is therefore
 \begin{equation}
  y(\omega)=(1-s)\omega+sb+\frac{s q}{\omega+d}
  \label{eq:bias}
@@ -152,7 +336,7 @@ Suppose the direct field has been removed correctly, but the inferred external e
 for either side. Static offsets cancel in $O$, while the additional slope survives. Figure~\ref{fig:bias} shows the consequence for a noiseless equal-memory control at $x=5J$. Underestimating the left external rate by 2\% produces $P=-0.1801$, comparable to the target $-1/6$. A fixed bias shifts a baseline; a setting-dependent bias can imitate a reversal.
 
 
-The local calibration tolerance follows by differentiating Eq.~(\ref{eq:M}). For $s=1+e$, the inferred differences are $(1+e)O-ex$ and $(1+e)E$. At $e=0$ their contribution to the inferred moment has derivative $M-1-(E/O)^2$. At the $(30,30)$ null and $x=5J$, the left port alone therefore gives $\partial P/\partial e=8.56$. Allocating 10\% of the target magnitude $1/6$ to this bias yields a local single-error tolerance of about $0.19\%$ on the external energy rate. Other errors and joint calibration require their own budget. On resonance the left-port coefficient is $10[1-M_L-(2x/\kappa_L)^2]$. The unit term arises from the bare slope in $\chi^{-1}$, against which the small derivative $M_L$ is measured. A small tone spacing retains that sensitivity. A tuned spacing can null the local derivative for one known linewidth, but cannot identify an unknown port scale or null both exchanged linewidths.
+The local calibration tolerance follows by differentiating Eq.~(\ref{eq:M}). For $s=1+e$, the inferred differences are $(1+e)O-ex$ and $(1+e)E$. At $e=0$ their contribution to the inferred moment has derivative $M-1-(E/O)^2$. At the $(30,30)$ null and $x=5J$, the left port alone therefore gives $\partial P/\partial e=8.56$. Allocating 10\% of the target magnitude $1/6$ to this bias yields a local single-error tolerance of about $0.19\%$ on the external energy rate. Other errors and joint calibration require their own budget. On resonance the left-port coefficient is $10[1-M_L-(2x/\kappa_L)^2]$. The unit term arises from the bare slope in $\chi^{-1}$, against which the small derivative $M_L$ is measured. A small tone spacing retains that sensitivity. For $M_L<1$, the positive spacing $x=(\kappa_L/2)\sqrt{1-M_L}$ nulls the local derivative at that linewidth. It gives $x\simeq14.75J$ for $\kappa_L=30J$ and $M_L=1/30$. The two exchanged linewidths require different spacings, and the absolute port scale remains unidentified.
 
 \begin{figure}[htbp]
 \includegraphics[width=.91\columnwidth]{bias.pdf}
@@ -201,7 +385,7 @@ For an illustrative 1550-nm design with $J/(2\pi)=20$ MHz, the local energy line
 
 The silicon nitride device of Ref.~\cite{Wang} demonstrates piezoelectric resonance tuning in a three-ring molecule. The proposed exchange also requires a factor of two in $\kappa_j$ and a factor of $\sqrt{2}$ in $g_j$. Tunable bus and inter-ring couplers, for example Mach--Zehnder couplers, would require characterization of the induced phase shifts, loss and bare-frequency shifts at each setting. Backward-port spectra can test for coupling to the opposite circulation sector. A separate coherent sweep or ring-down would have to resolve a separation of order $0.5J$ against an energy linewidth of order $5J$.
 
-Phase-referenced interferometry can measure complex optical fields~\cite{Soller}. For a unit reference field, $\sigma=10^{-4}$ per quadrature corresponds to 80 dB in signal power relative to one quadrature variance. Ideal coherent-state heterodyne detection with a unit-amplitude reference normalized to $N$ detected signal photons has variance $1/(2N)$ per normalized quadrature. This gives $5\times10^7$ photons, or about 6.4 pJ at 1550 nm per field estimate (about $6.4\,\mu$s at $1\,\mu$W detected reference-equivalent signal power). Optical loss, laser phase noise and technical noise raise the experimental requirements.
+Phase-referenced interferometry can measure complex optical fields~\cite{Soller}. For a unit reference field, $\sigma=10^{-4}$ per quadrature corresponds to 80 dB in signal power relative to one quadrature variance. Ideal coherent-state heterodyne detection with a unit-amplitude reference normalized to $N_{\rm ph}$ detected signal photons has variance $1/(2N_{\rm ph})$ per normalized quadrature. This gives $5\times10^7$ photons, or about 6.4 pJ at 1550 nm per field estimate (about $6.4\,\mu$s at $1\,\mu$W detected reference-equivalent signal power). Optical loss, laser phase noise and technical noise raise the experimental requirements.
 
 \section{Counterpropagating modes and port readout}\label{sec:back}
 We use an eight-mode forward model to test the sensitivity of both estimators to counterpropagating light and frequency-dependent readout. Only fields at the forward inner ports enter the fits.
@@ -216,16 +400,16 @@ The dimensionless $a$ sets a slope in log amplitude and phase and $\Lambda(0)=I$
 
 Both methods reserve one quarter of the integration time for two fresh validation tones at $\omega/J=\pm2.5$. The rest is split equally among their original fitting tones. At equal flux and integration time, field noise per quadrature scales as the inverse square root of the time per tone. The fitting noises are $\sigma_3$ and $\sqrt{4/3}\,\sigma_3$; the validation noise is $\sqrt{2}\,\sigma_3$. Each measured complex matrix element has independent Gaussian readout noise. These resource counts assume equal acquisition overheads and identical flux per input probe.
 
-We fit the constant diagonal offset and the Lorentzian at each port; the four-tone interpolation also retains an affine background term in the inferred inverse response. Off-diagonal entries of that inverse-response representation use the mean of the inferred $F_{12},F_{21}$ over fitting frequencies, separately for each element. Inverting back to the complex field yields predictions at both unused frequencies. For each setting we take the root mean square complex residual over the two matrices, then use the larger residual $R$ of the pair. Appendix~\ref{app:rules} compares exploratory decision rules at known loading. We next fix a rule across the amplitude scan and train its two thresholds on stationary devices.
+We fit the constant diagonal offset and the Lorentzian at each port; the four-tone interpolation also retains an affine background term in the inferred inverse response. Off-diagonal entries of that inverse-response representation use the mean of the inferred $F_{12},F_{21}$ over fitting frequencies, separately for each element. Inverting back to the complex field yields predictions at both unused frequencies. For each setting we take the root mean square complex residual over the two matrices, then use the larger residual $\rho_{\rm res}$ of the pair. Appendix~\ref{app:rules} compares exploratory decision rules at known loading. We next fix a rule across the amplitude scan and train its two thresholds on stationary devices.
 
 Appendix~\ref{app:poles} gives a separate noiseless check on the slow poles. The following detection probabilities concern port estimates of the moment contrast.
 
 \section{Exchange tests under unknown loading}\label{sec:scan}
-To vary the exchange amplitude without changing the mean storage time, we set $r_L^{-1}=1/40+f/120$ and $r_R^{-1}=1/40-f/120$, then interchange the two linewidths. Both induced amplitude decay rates remain $J/2$. The ideal signed moment changes from $-A$ to $+A$, where $A=f/6$. Equal linewidths now correspond to $(40,40)$ and the largest exchange recovers $(30,60)\to(60,30)$. We sample $f$ from zero to unity in steps of $1/40$. Thus $A$ is the half-change in $P$, and the grid spacing in $A$ is $1/240$. Along this path $s_m=1/20$ and $h=\pm f/60$ in Eq.~(\ref{eq:second}). Even near the $(40,40)$ control, the term $-65s_m h$ changes the slope of the gap with exchange amplitude.
+To vary the exchange amplitude without changing the mean storage time, we set $r_L^{-1}=1/40+f/120$ and $r_R^{-1}=1/40-f/120$, then interchange the two linewidths. Both induced amplitude decay rates remain $J/2$. The ideal signed moment changes from $-A$ to $+A$, where $A=f/6$. Equal linewidths now correspond to $(40,40)$ and the largest exchange recovers $(30,60)\to(60,30)$. We sample $f$ from zero to unity in steps of $1/40$. Thus $A$ is the half-change in $P$, and the grid spacing in $A$ is $1/240$. Along this path $p_1=1/20$ and $h=\pm f/60$ in Eq.~(\ref{eq:second}). Even near the $(40,40)$ control, the term $-65p_1 h$ changes the slope of the gap with exchange amplitude.
 
-The true external rate at port $j$ in acquisition $t$ is $k_{ejt}/J=1+\epsilon_j+\eta_{jt}$. Each device has independent $\epsilon_j$ uniform on $[-0.01,0.01]$, and each acquisition adds an independent $\eta_{jt}$ uniform on $[-0.002,0.002]$. The reconstruction uses the nominal rate $J$ at both ports. The physical rate enters both the square-root input and output coupling factors and the diagonal damping of the generator, with intrinsic energy loss rates fixed at $5J$ and $J$. This allows the bare system to move slightly away from its nominal EP. The test concerns the memory exchange itself. We retain $\beta=0.05J$, $\sigma_3=10^{-4}$, the same fitting and check tones, and the same integration budget. At each of two background strengths, $a=3\times10^{-5}$ and $3\times10^{-4}$, both port slope phases are redrawn between settings.
+The true external rate at port $j$ in acquisition $\nu$ is $k_{ej\nu}/J=1+\epsilon_j+\eta_{j\nu}$. Each device has independent $\epsilon_j$ uniform on $[-0.01,0.01]$, and each acquisition adds an independent $\eta_{j\nu}$ uniform on $[-0.002,0.002]$. The reconstruction uses the nominal rate $J$ at both ports. The physical rate enters both the square-root input and output coupling factors and the diagonal damping of the generator, with intrinsic energy loss rates fixed at $5J$ and $J$. This allows the bare system to move slightly away from its nominal EP. The test concerns the memory exchange itself. We retain $\beta=0.05J$, $\sigma_3=10^{-4}$, the same fitting and check tones, and the same integration budget. At each of two background strengths, $a=3\times10^{-5}$ and $3\times10^{-4}$, both port slope phases are redrawn between settings.
 
-A single decision rule per method and background strength is used at all amplitudes. For the predicted orientation, the score $T=\min(-\widehat P_1,\widehat P_2)$ exceeds a positive cutoff only when both signs and both magnitudes pass. For a stationary control we count either orientation, using the larger of $T$ and $\min(\widehat P_1,-\widehat P_2)$. Both tests also require the held-out residual $R$ to pass. Threshold training uses only stationary pairs: at $f=0,0.5,1$ we hold each linewidth ordering fixed, with 4096 independent profiles per amplitude. The score and residual cutoffs are the largest control-specific 97.5th and 99th percentiles, respectively, with the score cutoff bounded below by zero. At $f=0$ the two orderings coincide, giving five distinct stationary settings in total. Sampling a fresh device redraws its fixed loading offsets and scattering phases. The nominal score-tail probability of 2.5\% motivates the 5\% false-alarm criterion. The independent test includes amplitudes omitted from training. Repeats on one chip sample only acquisition noise and drift, conditional on its fixed offsets and phases.
+A single decision rule per method and background strength is used at all amplitudes. For the predicted orientation, the score $T=\min(-\widehat P_1,\widehat P_2)$ exceeds a positive cutoff only when both signs and both magnitudes pass. For a stationary control we count either orientation, using the larger of $T$ and $\min(\widehat P_1,-\widehat P_2)$. Both tests also require the held-out residual $\rho_{\rm res}$ to pass. Threshold training uses only stationary pairs: at $f=0,0.5,1$ we hold each linewidth ordering fixed, with 4096 independent profiles per amplitude. The score and residual cutoffs are the largest control-specific 97.5th and 99th percentiles, respectively, with the score cutoff bounded below by zero. At $f=0$ the two orderings coincide, giving five distinct stationary settings in total. Sampling a fresh device redraws its fixed loading offsets and scattering phases. The nominal score-tail probability of 2.5\% motivates the 5\% false-alarm criterion. The independent test includes amplitudes omitted from training. Repeats on one chip sample only acquisition noise and drift, conditional on its fixed offsets and phases.
 
 For testing, each point uses 8192 fresh independent device pairs per hypothesis, with one noisy pair per device. Common random numbers across amplitudes and hypotheses reduce Monte Carlo variation in comparisons. For each amplitude we require at least 90\% correct signed detections and at most 5\% false alarms in each of the two stationary controls. All pairs enter the denominator. We invert two-sided binomial Chernoff bounds with a union bound across both methods, both drift levels, all 41 amplitudes and all three hypotheses. The resulting simultaneous coverage is at least 95\%, conditional on the trained thresholds. We report the lowest grid amplitude for which the lower detection bound exceeds 90\% and both upper false-alarm bounds stay below 5\% there and at every larger sampled amplitude. These 492 simultaneous intervals describe the device ensemble conditional on one training sample. Retraining the empirical percentiles can move the first qualifying grid point.
 
@@ -237,7 +421,7 @@ For testing, each point uses 8192 fresh independent device pairs per hypothesis,
 
 With weaker drift the three-tone test first meets both confidence criteria at $A=0.14167$ ($f=0.85$). It detects 92.05\% of exchanges there, with a simultaneous lower bound of 90.65\%. With stronger drift the first qualifying point is $A=0.14583$ ($f=0.875$), with 92.52\% detections and a lower bound of 91.15\% [Fig.~\ref{fig:resolution}]. At the preceding grid points the detection estimates already exceed 90\%, but their lower bounds are 89.37\% and 89.84\%, respectively. The data therefore resolve a minimum certified grid amplitude for this protocol, with finite statistical and grid resolution. Neither a continuous threshold nor a limit for arbitrary nuisance profiles follows from this calculation. Linear interpolation of the two adjacent detection fractions gives empirical 90\% crossings at $f=0.807$ and 0.824. At both drift levels the upper power bound at $f=0.775$ is below 90\%. The first crossings on the sampled grid therefore lie in $(0.775,0.85]$ and $(0.775,0.875]$, respectively, using the simultaneous bands. The interpolated values describe the sampled response only.
 
-The three-tone sign rule is sensitive to the offset shared by two acquisitions. Near $(40,40)$, $s_j-1\simeq-\epsilon_j-\eta_{jt}$, and the fixed part of the bias in $\widehat P$ is $B_{\rm fix}\simeq9.125(\epsilon_R-\epsilon_L)$ at $x=5J$. The 90th percentile of $|B_{\rm fix}|$ in this linear approximation is $9.125(0.02)(1-\sqrt{0.1})\simeq0.125$. For ideal moments $(-A,+A)$ the score is then $T\simeq A-|B_{\rm fix}|$, whereas $D=(\widehat P_2-\widehat P_1)/2\simeq A$. The cancellation in $D$ is exact for a common additive offset. At finite exchange the linewidth-dependent coefficients need not be identical in both acquisitions. Conversely, true moments $(0.02,0.20)$ shifted by $-0.10$ yield $T=0.08$. Stationary controls alone cannot exclude such a same-sign change.
+The three-tone sign rule is sensitive to the offset shared by two acquisitions. Near $(40,40)$, $s_j-1\simeq-\epsilon_j-\eta_{j\nu}$, and the fixed part of the bias in $\widehat P$ is $\mathcal{B}_{\rm fix}\simeq9.125(\epsilon_R-\epsilon_L)$ at $x=5J$. The 90th percentile of $|\mathcal{B}_{\rm fix}|$ in this linear approximation is $9.125(0.02)(1-\sqrt{0.1})\simeq0.125$. For ideal moments $(-A,+A)$ the score is then $T\simeq A-|\mathcal{B}_{\rm fix}|$, whereas $D=(\widehat P_2-\widehat P_1)/2\simeq A$. The cancellation in $D$ is exact for a common additive offset. At finite exchange the linewidth-dependent coefficients need not be identical in both acquisitions. Conversely, true moments $(0.02,0.20)$ shifted by $-0.10$ yield $T=0.08$. Stationary controls alone cannot exclude such a same-sign change.
 
 For a matched comparison we compute $D$ on the same three-tone records, train its cutoff on $|D|$ in each stationary control with the same percentile rule, and retain the same residual gate. A swap requires positive $D$ above threshold, and either direction counts as a stationary alarm. The cutoffs are 0.02535 and 0.03048 for weak and strong drift. The first empirical grid points above 90\% power are $f=0.25$ and $0.30$, with 92.04\% and 92.48\% detections. The largest stationary alarm fractions anywhere on the grid are 2.38\% and 2.58\%, respectively. Figure~\ref{fig:paired} compares the two scores under stronger drift. These paired-score results are descriptive and lie outside the simultaneous confidence family for $T$.
 
@@ -252,13 +436,11 @@ At $f=0.30$ under stronger drift, halving the fixed loading half-width raises th
  legend style={draw=none,font=\footnotesize,at={(0.98,.04)},anchor=south east},
  axis lines=left,xtick={0,.25,.5,.75,1},ytick={0,50,90}]
 \addplot[gray,densely dotted,forget plot] coordinates {(0,90) (1,90)};
-\addplot[thick,black,dashed] coordinates {
-(0.0,1.61) (0.025,2.60) (0.05,3.85) (0.075,5.70) (0.1,8.02) (0.125,10.68) (0.15,13.64) (0.175,17.22) (0.2,21.04) (0.225,25.27) (0.25,28.99) (0.275,32.39) (0.3,36.28) (0.325,40.10) (0.35,43.81) (0.375,47.51) (0.4,51.14) (0.425,54.43) (0.45,57.59) (0.475,60.61) (0.5,63.49) (0.525,66.33) (0.55,68.87) (0.575,71.34) (0.6,73.75) (0.625,75.83) (0.65,77.99) (0.675,79.99) (0.7,82.01) (0.725,83.95) (0.75,85.53) (0.775,87.27) (0.8,88.64) (0.825,90.08) (0.85,91.30) (0.875,92.52) (0.9,93.59) (0.925,94.52) (0.95,95.32) (0.975,95.87) (1.0,96.62)
-};
+\addplot[thick,black,dashed,x filter/.expression={\coordindex<41 ? x : nan},filter discard warning=false]
+ table[col sep=comma,x=f,y expr={100*\thisrow{T_swap}}] {paired_check.csv};
 \addlegendentry{Opposite signs $T$}
-\addplot[thick,teal,solid] coordinates {
-(0.0,1.10) (0.025,2.42) (0.05,5.08) (0.075,9.80) (0.1,16.19) (0.125,24.54) (0.15,34.64) (0.175,46.74) (0.2,59.18) (0.225,69.86) (0.25,79.87) (0.275,87.48) (0.3,92.48) (0.325,95.81) (0.35,97.84) (0.375,98.86) (0.4,99.26) (0.425,99.39) (0.45,99.55) (0.475,99.57) (0.5,99.57) (0.525,99.58) (0.55,99.56) (0.575,99.56) (0.6,99.55) (0.625,99.55) (0.65,99.55) (0.675,99.54) (0.7,99.51) (0.725,99.50) (0.75,99.50) (0.775,99.49) (0.8,99.48) (0.825,99.45) (0.85,99.44) (0.875,99.44) (0.9,99.41) (0.925,99.40) (0.95,99.37) (0.975,99.30) (1.0,99.28)
-};
+\addplot[thick,teal,solid,x filter/.expression={\coordindex<41 ? x : nan},filter discard warning=false]
+ table[col sep=comma,x=f,y expr={100*\thisrow{D_swap}}] {paired_check.csv};
 \addlegendentry{Paired change $D$}
 \end{axis}
 \end{tikzpicture}
@@ -271,13 +453,14 @@ The unconstrained four-tone interpolant with the specified tones falls short acr
 Keeping the control-trained score cutoff but applying the ideal-device residual cutoff of Appendix~\ref{app:rules} at stronger drift reduces the full-exchange detection rates from 96.62\% to 70.43\% for three tones and from 44.89\% to 4.50\% for four. The control-calibrated result quantifies discrimination under the prescribed loading and drift distributions. A passed residual allows the amount of model mismatch seen in the controls. It cannot by itself establish that the single-pole fit describes a device or that the slow poles reverse orientation.
 
 \section{Conclusion}
-Complex spectra at three calibrated probe frequencies determine the difference of the two self-energy derivatives in the single-pole model. At a loss-matched passive EP this difference fixes the leading signed squared gap. At the design bandwidths the full characteristic polynomial predicts the pole separation, and the noisy port tests establish only the sensitivity to the derivative contrast. Under the specified loading distributions and representative stationary controls, the estimated-sign rule first meets the simultaneous criteria at 85\% and 87.5\% of the full exchange for the two drift levels. A paired change can be detected at substantially smaller amplitudes because a common offset largely cancels. An independent pole measurement with quantified uncertainty and calibration on the device under study are still needed to establish a physical pole reversal.
+Complex spectra at three calibrated probe frequencies determine the difference of the two self-energy derivatives in the single-pole model. At a loss-matched passive EP this difference fixes the leading signed squared gap. At the design bandwidths the full characteristic polynomial predicts the pole separation, and the noisy port tests establish only the sensitivity to the derivative contrast. Under the specified loading distributions and representative stationary controls, the estimated-sign rule first meets the simultaneous criteria at 85\% and 87.5\% of the full exchange for the two drift levels. The paired difference largely cancels a common offset. Its empirical detection rate first exceeds 90\% at 25\% and 30\% of the full exchange under weaker and stronger drift, respectively. These descriptive results concern relative change alone. The simultaneous bounds apply to the estimated-sign rule. An independent pole measurement with quantified uncertainty and calibration on the device under study are still needed to establish a physical pole reversal.
 
 \section*{Data availability}
-The fields and detection rates reported here are simulated. The accompanying source archive contains the forward models, seeds and stationary-control sweep (\texttt{round9.py}, \texttt{sweep9.csv}). The paired comparison uses the three-tone profiles and seeds of that sweep, replacing the score by the half-difference at training and testing. The one-at-a-time sensitivity comparisons reuse the strong-drift seeds and retrain both cutoffs after each parameter change.
+All reported fields and rates are simulated. The source archive contains the forward model and stationary-control sweep (\texttt{round9.py}, \texttt{sweep9.csv}). The manuscript source embeds \texttt{paired\_check.py}, \texttt{paired\_check.csv} and \texttt{README-paired.txt}. Compiling the manuscript extracts all three to the build directory. The script reproduces the matched-score and single-parameter sensitivity scans using the archived model and seeds. The table gives both score cutoffs, the residual cutoff and the three decision fractions for each score at each tested setting.
+
 \appendix
 \section{Decisions with known loading}\label{app:rules}
-We use the paired contrast $D=(\widehat P_2-\widehat P_1)/2$. The stationary control repeats $(30,30)$, and the alternative exchanges $(30,60)$ for $(60,30)$. Port rates are known. Training uses 8192 ideal null pairs for the 95th percentile of $|D|$. For the residual cutoff we take the larger of the ideal null and alternative 95th percentiles, each from 8192 training pairs. The thresholds are fixed before applying a perturbation. A null alarm requires $|D|$ above threshold; a correct alternative detection requires $D$ above threshold. A validated call additionally requires $R$ below its cutoff. All rates use every test pair in the denominator, including pairs rejected by validation.
+We use the paired contrast $D=(\widehat P_2-\widehat P_1)/2$. The stationary control repeats $(30,30)$, and the alternative exchanges $(30,60)$ for $(60,30)$. Port rates are known. Training uses 8192 ideal null pairs for the 95th percentile of $|D|$. For the residual cutoff we take the larger of the ideal null and alternative 95th percentiles, each from 8192 training pairs. The thresholds are fixed before applying a perturbation. A null alarm requires $|D|$ above threshold; a correct alternative detection requires $D$ above threshold. A validated call additionally requires $\rho_{\rm res}$ below its cutoff. All rates use every test pair in the denominator, including pairs rejected by validation.
 
 \begin{figure*}[t]
 \includegraphics[width=.92\textwidth]{background.pdf}
@@ -308,18 +491,18 @@ For the target-specific rows of Table~\ref{tab:rules}, profile-cluster standard 
 A separate noiseless ring-down calculation checks the physical interpretation. With backscattering there are generally four slow poles. We quantify their orientation by $Q_4=4\,\mathrm{Re}\langle(z-\langle z\rangle)^2\rangle/J^2$ over the four slow roots. This equals $\mathcal G/J^2$ when each of the two original poles is repeated twice. A positive value means larger frequency than decay-rate variance. Using only inner forward impulse responses, we form shifted block Hankel matrices, retain eight singular components, and recover the modes from the discrete propagation eigenvalues using the eigensystem realization method~\cite{Juang}. For 64 profiles per setting at $\beta=0.05J$, $Q_4$ lies in $[-0.239,-0.236]$ for $(30,60)$ and $[0.247,0.250]$ for $(60,30)$, agreeing with direct eight-mode eigenvalues within $2\times10^{-10}$. The equal-memory control already has $Q_4$ between 0.0099 and 0.0123. For equal scattering phases a change of circulation basis gives two generators $H\pm\beta I$ exactly, so $Q_4=\mathcal G/J^2+4(\beta/J)^2$. The added term is 0.01 here. In that special case it cancels the negative design gap near $\beta/J=0.25$. With independent phases the shift depends on the profile. The orientation thus survives in the exchanged settings even though the exact equal-memory EP is generally lifted. This time-domain check has no readout background or added noise and is separate from the fixed-budget discrimination experiment. The median ratio of eighth to first Hankel singular value is below $4\times10^{-9}$ in all three settings. These records give no estimate of the probability of recovering the pole orientation from a noisy transient.
 
 \section{Second-order slow-pair expansion}\label{app:expansion}
-Use $J$ as the frequency unit and write $z=z_0+t$, $z_0=-5i/2$. Subtracting the line-center value gives $\Sigma(z)-\Sigma(0)=zM+2iz^2 M^2+O(m^3)$, where $m=\max_j m_j$. For the unperturbed pencil $tI-N$, the adjugate is $tI+N$. Expansion of its two-dimensional determinant therefore gives
+Use $J$ as the frequency unit and write $z=z_0+\zeta$, $z_0=-5i/2$. Subtracting the line-center value gives $\Sigma(z)-\Sigma(0)=zM+2iz^2 M^2+O(m^3)$, where $m=\max_j m_j$. For the unperturbed pencil $\zeta I-N$, the adjugate is $\zeta I+N$. Expansion of its two-dimensional determinant therefore gives
 \begin{align}
- 0={}&t^2-z(t s_m+n)-2iz^2(t s_2+n_2)\nonumber\\
+ 0={}&\zeta^2-z(\zeta p_1+n)-2iz^2(\zeta p_2+n_2)\nonumber\\
  &+z^2 m_Lm_R+O(m^3),
 \end{align}
-where $n=-ih$, $s_2=m_L^2+m_R^2$ and $n_2=-i(m_L^2-m_R^2)$. The slow roots have $t=O(\sqrt m)$. To obtain their squared gap through second order, write the slow quadratic as $a_2t^2+a_1t+a_0$. An $O(m^2)t^3$ term in the determinant changes its linear coefficient only at $O(m^3)$ upon reduction by the leading slow quadratic. The required coefficients are
+where $n=-ih$, $p_2=m_L^2+m_R^2$ and $n_2=-i(m_L^2-m_R^2)$. The slow roots have $\zeta=O(\sqrt m)$. To obtain their squared gap through second order, write the slow quadratic as $c_2\zeta^2+c_1\zeta+c_0$. An $O(m^2)\zeta^3$ term in the determinant changes its linear coefficient only at $O(m^3)$ upon reduction by the leading slow quadratic. The required coefficients are
 \begin{align}
- a_2&=1-s_m+O(m^2),\nonumber\\
- a_1&=-z_0s_m-n+O(m^2),\nonumber\\
- a_0&=-z_0n-2iz_0^2 n_2+z_0^2 m_Lm_R+O(m^3).
+ c_2&=1-p_1+O(m^2),\nonumber\\
+ c_1&=-z_0p_1-n+O(m^2),\nonumber\\
+ c_0&=-z_0n-2iz_0^2 n_2+z_0^2 m_Lm_R+O(m^3).
 \end{align}
-Substitution into $(a_1/a_2)^2-4a_0/a_2$ gives Eq.~(\ref{eq:second}). The curvature of the self-energy contributes $-50s_mh$ at this order. The remaining terms come from the frequency-dependent linear pencil, including its normalization.
+Substitution into $(c_1/c_2)^2-4c_0/c_2$ gives Eq.~(\ref{eq:second}). The curvature of the self-energy contributes $-50p_1h$ at this order. The remaining terms come from the frequency-dependent linear pencil, including its normalization.
 
 \section{Numerical protocol and independent checks}
 The spectral calculations use $J=1$. For each linewidth pair the ring-to-ring couplings are $\sqrt{r_L}/2$ and $\sqrt{r_R}/2$. We select the two roots of Eq.~(\ref{eq:quartic}) nearest $-2.5i$ for the parameters of Fig.~\ref{fig:poles}. For the equal-memory control we verify the polynomial square analytically, since direct diagonalization of a defective matrix at machine precision can return a small nonzero separation. At the unequal settings the eigenvalues of the four-mode matrix and the independent polynomial calculation agree in the squared gap to better than $10^{-10}J^2$.
