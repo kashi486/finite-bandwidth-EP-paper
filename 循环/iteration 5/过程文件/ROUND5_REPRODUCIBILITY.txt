@@ -1,0 +1,33 @@
+Iteration 5 reproducibility (2026-11-29)
+
+Authoritative manuscript: paper.tex (English). The earlier Chinese manuscript is not included as an updated translation.
+
+New numerical checks need Python 3 and NumPy only:
+  python3 code/test_round5.py
+  python3 code/calibration_bounds.py
+The second command writes results/calibration_bounds.json. All rates are in J units. The input M to response_constants must be a certified full-real-axis resolvent upper bound. The singular-loss example uses an exact analytical norm certificate. Frequency grids test, but do not certify, the supremum. Calibration checks concern the complex squared splitting, not equality of full spectra or global identifiability.
+
+All unit tests:
+  python3 -m unittest discover -s code -p 'test_*.py' -v
+
+Original 208 checks (plotting scripts need NumPy and Matplotlib):
+  python3 code/verify_all.py
+  python3 code/proof_checks.py
+  python3 code/extensions.py
+  python3 code/noise_sensing.py
+  python3 code/robustness.py
+The numerical portions were rerun in this iteration via run_round5_numerics.py with plotting blocks omitted because Matplotlib is unavailable in the execution runtime. Figures are retained from earlier versions. This wrapper must be run from the root of the complete chat workspace, whose work/iteration-05 path it uses; direct commands above are the portable reproduction route for this package.
+
+The isospectral check was rerun:
+  python3 code/identifiability_check.py
+The earlier 1600-fit Monte Carlo and full fourth-round Kerr/dephasing cutoff scans were not rerun. Their result files are retained as prior results, not newly executed studies. The new response theorem does not cover nonlinear, non-RWA or dephasing output-state QFI. No measured drift levels or total incident-photon budget are supplied.
+
+Build with REVTeX4-2 and BibTeX:
+  pdflatex paper.tex
+  bibtex paper
+  pdflatex paper.tex
+  pdflatex paper.tex
+
+References are unchanged in round 5. The new resolvent and calibration derivations are elementary arguments in the manuscript and are not claimed as part of the existing Lean verification. The source package contains lean-source/ for earlier proofs; its cached Mathlib build is excluded. The Lean kernel was not rerun in round 5.
+
+For the earlier formal proofs, after installing the pinned Lean toolchain and fetching Mathlib dependencies, run lake build and lake env lean Axioms.lean from lean-source/. These commands were not executed in round 5.

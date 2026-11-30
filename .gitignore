@@ -1,0 +1,19 @@
+# Lean build cache (~7.5G); symlinked into worktrees by workmux
+lean/.lake/
+
+# Python
+__pycache__/
+*.pyc
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.blg
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.toc
+
+# macOS
+.DS_Store

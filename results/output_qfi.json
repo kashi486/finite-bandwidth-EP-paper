@@ -1,0 +1,1169 @@
+{
+  "protocol": "Parameter-independent prepared coherent amplitude alpha=0.3 in system mode 1; other modes vacuum; no subsequent drive. The finite-cutoff state is normalized.",
+  "scope": "Fixed local vacuum amplitude jumps, independent white phase jumps. Terminal system and unmonitored phase environment are traced for the explicit amplitude/port output. Non-RWA results assume bare fixed local jumps, not a dressed device model.",
+  "environment": [
+    {
+      "label": "linear",
+      "cutoff": 3,
+      "T": 0.3,
+      "r": 10.0,
+      "parameters": {},
+      "initial_occupation": 0.08999000613706351,
+      "system_dimension": 20,
+      "field_QFI": 0.001286139248759162,
+      "system_plus_field_QFI": 0.0024761915376249792,
+      "fidelity_steps": [
+        {
+          "step": 0.08,
+          "root_fidelity": 0.9999989710952046,
+          "field_QFI": 0.001286130994204715,
+          "joint_root_overlap": 0.9999980190663286,
+          "system_plus_field_QFI": 0.002476167089288106
+        },
+        {
+          "step": 0.04,
+          "root_fidelity": 0.9999997427725631,
+          "field_QFI": 0.0012861371845307445,
+          "joint_root_overlap": 0.9999995047629152,
+          "system_plus_field_QFI": 0.0024761854239274683
+        },
+        {
+          "step": 0.02,
+          "root_fidelity": 0.9999999356930633,
+          "field_QFI": 0.001286138733291864,
+          "joint_root_overlap": 0.9999998761904995,
+          "system_plus_field_QFI": 0.0024761900108138946
+        }
+      ],
+      "base_trace_error": 7.485662548497908e-20,
+      "base_min_eigenvalue": -9.60495067690908e-20,
+      "finite_time_joint_QFI_bound": 0.8099999999999999
+    },
+    {
+      "label": "Kerr",
+      "cutoff": 3,
+      "T": 0.3,
+      "r": 10.0,
+      "parameters": {
+        "K": [
+          1.0,
+          1.0
+        ]
+      },
+      "initial_occupation": 0.08999000613706351,
+      "system_dimension": 20,
+      "field_QFI": 0.001285258447517035,
+      "system_plus_field_QFI": 0.002475819133411032,
+      "fidelity_steps": [
+        {
+          "step": 0.08,
+          "root_fidelity": 0.9999989717998409,
+          "field_QFI": 0.0012852501991844623,
+          "joint_root_overlap": 0.9999980193642392,
+          "system_plus_field_QFI": 0.002475794700917966
+        },
+        {
+          "step": 0.04,
+          "root_fidelity": 0.9999997429487235,
+          "field_QFI": 0.001285256383543043,
+          "joint_root_overlap": 0.9999995048373949,
+          "system_plus_field_QFI": 0.0024758130251489874
+        },
+        {
+          "step": 0.02,
+          "root_fidelity": 0.9999999357371036,
+          "field_QFI": 0.0012852579334143854,
+          "joint_root_overlap": 0.9999998762091196,
+          "system_plus_field_QFI": 0.0024758176064842985
+        }
+      ],
+      "base_trace_error": 1.1102231415185334e-16,
+      "base_min_eigenvalue": -1.8736960134918204e-22,
+      "finite_time_joint_QFI_bound": 0.8099999999999999
+    },
+    {
+      "label": "phase",
+      "cutoff": 3,
+      "T": 0.3,
+      "r": 10.0,
+      "parameters": {
+        "phase": [
+          0.1,
+          0.2
+        ]
+      },
+      "initial_occupation": 0.08999000613706351,
+      "system_dimension": 20,
+      "field_QFI": 0.0012869679713127058,
+      "system_plus_field_QFI": 0.0024780134338237,
+      "fidelity_steps": [
+        {
+          "step": 0.08,
+          "root_fidelity": 0.9999989704322374,
+          "field_QFI": 0.001286959703528101,
+          "joint_root_overlap": 0.9999980176088278,
+          "system_plus_field_QFI": 0.0024779889655490717
+        },
+        {
+          "step": 0.04,
+          "root_fidelity": 0.99999974260682,
+          "field_QFI": 0.0012869659010705803,
+          "joint_root_overlap": 0.9999995043985375,
+          "system_plus_field_QFI": 0.002478007313788666
+        },
+        {
+          "step": 0.02,
+          "root_fidelity": 0.9999999356516274,
+          "field_QFI": 0.0012869674570481493,
+          "joint_root_overlap": 0.9999998760994049,
+          "system_plus_field_QFI": 0.002478011906781319
+        }
+      ],
+      "base_trace_error": 2.2204478201549754e-16,
+      "base_min_eigenvalue": 3.0080548041328474e-15,
+      "finite_time_joint_QFI_bound": 0.8099999999999999
+    },
+    {
+      "label": "Kerr+phase",
+      "cutoff": 3,
+      "T": 0.3,
+      "r": 10.0,
+      "parameters": {
+        "K": [
+          1.0,
+          1.0
+        ],
+        "phase": [
+          0.1,
+          0.2
+        ]
+      },
+      "initial_occupation": 0.08999000613706351,
+      "system_dimension": 20,
+      "field_QFI": 0.0012867402969981194,
+      "system_plus_field_QFI": 0.002477650780074077,
+      "fidelity_steps": [
+        {
+          "step": 0.08,
+          "root_fidelity": 0.999998970614373,
+          "field_QFI": 0.001286732033700666,
+          "joint_root_overlap": 0.9999980178989378,
+          "system_plus_field_QFI": 0.0024776263275738675
+        },
+        {
+          "step": 0.04,
+          "root_fidelity": 0.9999997426523546,
+          "field_QFI": 0.001286738227079809,
+          "joint_root_overlap": 0.9999995044710667,
+          "system_plus_field_QFI": 0.0024776446660990104
+        },
+        {
+          "step": 0.02,
+          "root_fidelity": 0.9999999356630108,
+          "field_QFI": 0.0012867397836124894,
+          "joint_root_overlap": 0.9999998761175373,
+          "system_plus_field_QFI": 0.002477649252430325
+        }
+      ],
+      "base_trace_error": 1.110226451913665e-16,
+      "base_min_eigenvalue": 3.245247777764019e-15,
+      "finite_time_joint_QFI_bound": 0.8099999999999999
+    },
+    {
+      "label": "Kerr+phase",
+      "cutoff": 4,
+      "T": 0.3,
+      "r": 10.0,
+      "parameters": {
+        "K": [
+          1.0,
+          1.0
+        ],
+        "phase": [
+          0.1,
+          0.2
+        ]
+      },
+      "initial_occupation": 0.08999977513864572,
+      "system_dimension": 35,
+      "field_QFI": 0.001287096848198721,
+      "system_plus_field_QFI": 0.002478378741538334,
+      "fidelity_steps": [
+        {
+          "step": 0.08,
+          "root_fidelity": 0.9999989703291384,
+          "field_QFI": 0.001287088576690243,
+          "joint_root_overlap": 0.9999980173166066,
+          "system_plus_field_QFI": 0.0024783542415529602
+        },
+        {
+          "step": 0.04,
+          "root_fidelity": 0.9999997425810438,
+          "field_QFI": 0.0012870947796450594,
+          "joint_root_overlap": 0.9999995043254771,
+          "system_plus_field_QFI": 0.0024783726138011275
+        },
+        {
+          "step": 0.02,
+          "root_fidelity": 0.9999999356451832,
+          "field_QFI": 0.0012870963317368478,
+          "joint_root_overlap": 0.9999998760811393,
+          "system_plus_field_QFI": 0.0024783772123448955
+        }
+      ],
+      "base_trace_error": 1.1102261453019564e-16,
+      "base_min_eigenvalue": 5.323206003456768e-20,
+      "finite_time_joint_QFI_bound": 1.44
+    },
+    {
+      "label": "all_w500",
+      "cutoff": 3,
+      "T": 0.3,
+      "r": 10.0,
+      "parameters": {
+        "K": [
+          1.0,
+          1.0
+        ],
+        "phase": [
+          0.1,
+          0.2
+        ],
+        "w0": 500.0
+      },
+      "initial_occupation": 0.08999000613706351,
+      "system_dimension": 20,
+      "field_QFI": 0.0012870696444733374,
+      "system_plus_field_QFI": 0.0024776083216299085,
+      "fidelity_steps": [
+        {
+          "step": 0.08,
+          "root_fidelity": 0.9999989703511947,
+          "field_QFI": 0.0012870610271997762,
+          "joint_root_overlap": 0.9999980179332003,
+          "system_plus_field_QFI": 0.0024775835201495955
+        },
+        {
+          "step": 0.04,
+          "root_fidelity": 0.9999997425865566,
+          "field_QFI": 0.0012870672994047538,
+          "joint_root_overlap": 0.9999995044796305,
+          "system_plus_field_QFI": 0.002477601929729012
+        },
+        {
+          "step": 0.02,
+          "root_fidelity": 0.999999935646554,
+          "field_QFI": 0.001287069248956385,
+          "joint_root_overlap": 0.9999998761196707,
+          "system_plus_field_QFI": 0.002477606915185504
+        }
+      ],
+      "base_trace_error": 1.6431300764559425e-14,
+      "base_min_eigenvalue": 8.126089560602374e-13,
+      "finite_time_joint_QFI_bound": 0.8099999999999999
+    },
+    {
+      "label": "all_w5000",
+      "cutoff": 3,
+      "T": 0.3,
+      "r": 10.0,
+      "parameters": {
+        "K": [
+          1.0,
+          1.0
+        ],
+        "phase": [
+          0.1,
+          0.2
+        ],
+        "w0": 5000.0
+      },
+      "initial_occupation": 0.08999000613706351,
+      "system_dimension": 20,
+      "field_QFI": 0.0012867344803083969,
+      "system_plus_field_QFI": 0.0024776027614710943,
+      "fidelity_steps": [
+        {
+          "step": 0.08,
+          "root_fidelity": 0.9999989706185295,
+          "field_QFI": 0.0012867270240968232,
+          "joint_root_overlap": 0.9999980179368624,
+          "system_plus_field_QFI": 0.0024775791079845177
+        },
+        {
+          "step": 0.04,
+          "root_fidelity": 0.9999997426535759,
+          "field_QFI": 0.0012867328641474884,
+          "joint_root_overlap": 0.9999995044807303,
+          "system_plus_field_QFI": 0.0024775970924872937
+        },
+        {
+          "step": 0.02,
+          "root_fidelity": 0.9999999356634574,
+          "field_QFI": 0.0012867338283761853,
+          "joint_root_overlap": 0.9999998761200938,
+          "system_plus_field_QFI": 0.002477601099837301
+        }
+      ],
+      "base_trace_error": 1.4876988529979009e-13,
+      "base_min_eigenvalue": 9.104557805479337e-15,
+      "finite_time_joint_QFI_bound": 0.8099999999999999
+    },
+    {
+      "label": "all_w5000",
+      "cutoff": 4,
+      "T": 0.3,
+      "r": 10.0,
+      "parameters": {
+        "K": [
+          1.0,
+          1.0
+        ],
+        "phase": [
+          0.1,
+          0.2
+        ],
+        "w0": 5000.0
+      },
+      "initial_occupation": 0.08999977513864572,
+      "system_dimension": 35,
+      "field_QFI": 0.0012870914987972435,
+      "system_plus_field_QFI": 0.002478334852247984,
+      "fidelity_steps": [
+        {
+          "step": 0.08,
+          "root_fidelity": 0.9999989703331784,
+          "field_QFI": 0.0012870847129753393,
+          "joint_root_overlap": 0.9999980173514766,
+          "system_plus_field_QFI": 0.0024783118401927595
+        },
+        {
+          "step": 0.04,
+          "root_fidelity": 0.999999742582631,
+          "field_QFI": 0.0012870915888640866,
+          "joint_root_overlap": 0.9999995043347719,
+          "system_plus_field_QFI": 0.0024783308844034124
+        },
+        {
+          "step": 0.02,
+          "root_fidelity": 0.9999999356464621,
+          "field_QFI": 0.0012870897347916355,
+          "joint_root_overlap": 0.999999876084345,
+          "system_plus_field_QFI": 0.0024783320751176063
+        }
+      ],
+      "base_trace_error": 9.487965968447167e-13,
+      "base_min_eigenvalue": 3.5048081058506144e-19,
+      "finite_time_joint_QFI_bound": 1.44
+    },
+    {
+      "label": "all_w50_short",
+      "cutoff": 3,
+      "T": 0.05,
+      "r": 10.0,
+      "parameters": {
+        "K": [
+          1.0,
+          1.0
+        ],
+        "phase": [
+          0.1,
+          0.2
+        ],
+        "w0": 50.0
+      },
+      "initial_occupation": 0.08999000613706351,
+      "system_dimension": 20,
+      "field_QFI": 1.8228238844268194e-05,
+      "system_plus_field_QFI": 0.0001854820352050386,
+      "fidelity_steps": [
+        {
+          "step": 0.2,
+          "root_fidelity": 0.9999999088589107,
+          "field_QFI": 1.8228217602000992e-05,
+          "joint_root_overlap": 0.9999990725920771,
+          "system_plus_field_QFI": 0.0001854815843582713
+        },
+        {
+          "step": 0.1,
+          "root_fidelity": 0.9999999772147066,
+          "field_QFI": 1.822823367803039e-05,
+          "joint_root_overlap": 0.9999997681475957,
+          "system_plus_field_QFI": 0.0001854819225322046
+        },
+        {
+          "step": 0.05,
+          "root_fidelity": 0.9999999943036745,
+          "field_QFI": 1.822823740837975e-05,
+          "joint_root_overlap": 0.9999999420368717,
+          "system_plus_field_QFI": 0.00018548200699797232
+        }
+      ],
+      "base_trace_error": 1.1102231811456928e-15,
+      "base_min_eigenvalue": 1.8016341819683413e-11,
+      "finite_time_joint_QFI_bound": 0.022500000000000006
+    },
+    {
+      "label": "all_w50_short",
+      "cutoff": 4,
+      "T": 0.05,
+      "r": 10.0,
+      "parameters": {
+        "K": [
+          1.0,
+          1.0
+        ],
+        "phase": [
+          0.1,
+          0.2
+        ],
+        "w0": 50.0
+      },
+      "initial_occupation": 0.08999977513864572,
+      "system_dimension": 35,
+      "field_QFI": 1.8237667724167274e-05,
+      "system_plus_field_QFI": 0.00018559546115885314,
+      "fidelity_steps": [
+        {
+          "step": 0.2,
+          "root_fidelity": 0.9999999088117509,
+          "field_QFI": 1.823764885777734e-05,
+          "joint_root_overlap": 0.999999072024945,
+          "system_plus_field_QFI": 0.00018559501004933307
+        },
+        {
+          "step": 0.1,
+          "root_fidelity": 0.9999999772029149,
+          "field_QFI": 1.8237664267672923e-05,
+          "joint_root_overlap": 0.9999997680058081,
+          "system_plus_field_QFI": 0.0001855953496665563
+        },
+        {
+          "step": 0.05,
+          "root_fidelity": 0.9999999943007247,
+          "field_QFI": 1.8237665599940552e-05,
+          "joint_root_overlap": 0.9999999420014227,
+          "system_plus_field_QFI": 0.0001855954320006958
+        }
+      ],
+      "base_trace_error": 4.7739590067138825e-15,
+      "base_min_eigenvalue": 1.3237608984503593e-14,
+      "finite_time_joint_QFI_bound": 0.04000000000000001
+    }
+  ],
+  "amplitude_output": [
+    {
+      "QFI": 0.0012345010617664017,
+      "min_eigenvalue": 3.655031527168962e-14,
+      "trace_error": 1.1102230246251565e-16,
+      "support_threshold": 1e-11,
+      "derivative_trace_error": 7.887936839532289e-14,
+      "single_port": {
+        "QFI": 0.0011917014079132265,
+        "min_eigenvalue": 2.563146933502114e-09,
+        "trace_error": 3.3306690738754696e-16,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 7.887936723065259e-14
+      },
+      "detected_single_port": {
+        "QFI": 0.0005969391957800283,
+        "min_eigenvalue": 6.408990736643594e-10,
+        "trace_error": 3.3306690738754696e-16,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 7.887935537219132e-14
+      },
+      "detector_efficiency": 0.5,
+      "single_port_purity": 0.9968736252532289,
+      "time_bins": 4,
+      "total_excitation_cutoff": 2,
+      "T": 0.3,
+      "r": 10.0,
+      "K": [
+        1.0,
+        1.0
+      ],
+      "phase": [
+        0.1,
+        0.2
+      ],
+      "alpha": 0.3,
+      "w0": null,
+      "derivative_step": 0.002,
+      "output_dimension": 91,
+      "purity": 0.9967383875470792
+    },
+    {
+      "QFI": 0.0012266580053982177,
+      "min_eigenvalue": 1.4539779766908842e-16,
+      "trace_error": 2.220446049250313e-16,
+      "support_threshold": 1e-11,
+      "derivative_trace_error": 4.812147422787662e-14,
+      "single_port": {
+        "QFI": 0.0011835790732916789,
+        "min_eigenvalue": 7.401282724063764e-11,
+        "trace_error": 4.440892098500626e-16,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 4.812145368732765e-14
+      },
+      "detected_single_port": {
+        "QFI": 0.0005928288808817276,
+        "min_eigenvalue": 1.850320744613454e-11,
+        "trace_error": 4.440892098500626e-16,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 4.81214344173281e-14
+      },
+      "detector_efficiency": 0.5,
+      "single_port_purity": 0.99693020887663,
+      "time_bins": 8,
+      "total_excitation_cutoff": 2,
+      "T": 0.3,
+      "r": 10.0,
+      "K": [
+        1.0,
+        1.0
+      ],
+      "phase": [
+        0.1,
+        0.2
+      ],
+      "alpha": 0.3,
+      "w0": null,
+      "derivative_step": 0.002,
+      "output_dimension": 325,
+      "purity": 0.9967947063068852
+    },
+    {
+      "QFI": 0.0012248518408121286,
+      "min_eigenvalue": -2.5313575410419485e-17,
+      "trace_error": 4.440892098500626e-16,
+      "support_threshold": 1e-11,
+      "derivative_trace_error": 7.576292655342312e-14,
+      "single_port": {
+        "QFI": 0.0011817046689781149,
+        "min_eigenvalue": 2.8343915975373207e-12,
+        "trace_error": 4.440892098500626e-16,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 7.576291300089597e-14
+      },
+      "detected_single_port": {
+        "QFI": 0.0005918792906021388,
+        "min_eigenvalue": 7.085978993975557e-13,
+        "trace_error": 4.440892098500626e-16,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 7.576288997218771e-14
+      },
+      "detector_efficiency": 0.5,
+      "single_port_purity": 0.9969443955975653,
+      "time_bins": 16,
+      "total_excitation_cutoff": 2,
+      "T": 0.3,
+      "r": 10.0,
+      "K": [
+        1.0,
+        1.0
+      ],
+      "phase": [
+        0.1,
+        0.2
+      ],
+      "alpha": 0.3,
+      "w0": null,
+      "derivative_step": 0.002,
+      "output_dimension": 1225,
+      "purity": 0.9968088739540027
+    },
+    {
+      "QFI": 0.00128588565536712,
+      "min_eigenvalue": 1.7319974402398466e-17,
+      "trace_error": 2.220446049250313e-16,
+      "support_threshold": 1e-11,
+      "derivative_trace_error": 1.0976869274104978e-14,
+      "single_port": {
+        "QFI": 0.0012443120034423625,
+        "min_eigenvalue": 5.5188999644006063e-11,
+        "trace_error": 1.1102230246251565e-16,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 1.0976881652035664e-14
+      },
+      "detected_single_port": {
+        "QFI": 0.000623344608007652,
+        "min_eigenvalue": 7.679117313821781e-12,
+        "trace_error": 2.220446049250313e-16,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 1.0976868363766864e-14
+      },
+      "detector_efficiency": 0.5,
+      "single_port_purity": 0.9967219714482282,
+      "time_bins": 2,
+      "total_excitation_cutoff": 3,
+      "T": 0.3,
+      "r": 10.0,
+      "K": [
+        1.0,
+        1.0
+      ],
+      "phase": [
+        0.1,
+        0.2
+      ],
+      "alpha": 0.3,
+      "w0": null,
+      "derivative_step": 0.002,
+      "output_dimension": 84,
+      "purity": 0.996571982472353
+    },
+    {
+      "QFI": 0.0012442740123092483,
+      "min_eigenvalue": -1.3352011169392565e-17,
+      "trace_error": 2.220446049250313e-16,
+      "support_threshold": 1e-11,
+      "derivative_trace_error": 4.831265088094345e-14,
+      "single_port": {
+        "QFI": 0.0012012730029180086,
+        "min_eigenvalue": 1.3524881112241574e-13,
+        "trace_error": 0.0,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 4.831266598857016e-14
+      },
+      "detected_single_port": {
+        "QFI": 0.0006016674339776215,
+        "min_eigenvalue": 1.6910550716508674e-14,
+        "trace_error": 4.440892098500626e-16,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 4.831267652523881e-14
+      },
+      "detector_efficiency": 0.5,
+      "single_port_purity": 0.9969493234833415,
+      "time_bins": 4,
+      "total_excitation_cutoff": 3,
+      "T": 0.3,
+      "r": 10.0,
+      "K": [
+        1.0,
+        1.0
+      ],
+      "phase": [
+        0.1,
+        0.2
+      ],
+      "alpha": 0.3,
+      "w0": null,
+      "derivative_step": 0.002,
+      "output_dimension": 455,
+      "purity": 0.9967956771081014
+    },
+    {
+      "QFI": 0.0012361880845696749,
+      "min_eigenvalue": -2.3948942680106102e-17,
+      "trace_error": 0.0,
+      "support_threshold": 1e-11,
+      "derivative_trace_error": 4.1902818798384275e-14,
+      "single_port": {
+        "QFI": 0.0011929017525133777,
+        "min_eigenvalue": 9.14673758821626e-16,
+        "trace_error": 2.220446049250313e-16,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 4.190282478717191e-14
+      },
+      "detected_single_port": {
+        "QFI": 0.000597453944960091,
+        "min_eigenvalue": 1.0593873918867121e-16,
+        "trace_error": 0.0,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 4.190283123256324e-14
+      },
+      "detector_efficiency": 0.5,
+      "single_port_purity": 0.9970069580174619,
+      "time_bins": 8,
+      "total_excitation_cutoff": 3,
+      "T": 0.3,
+      "r": 10.0,
+      "K": [
+        1.0,
+        1.0
+      ],
+      "phase": [
+        0.1,
+        0.2
+      ],
+      "alpha": 0.3,
+      "w0": null,
+      "derivative_step": 0.002,
+      "output_dimension": 2925,
+      "purity": 0.9968530968625158
+    },
+    {
+      "QFI": 0.0012446659307586685,
+      "min_eigenvalue": -2.042657098695489e-17,
+      "trace_error": 0.0,
+      "support_threshold": 1e-11,
+      "derivative_trace_error": 1.886924985466367e-13,
+      "single_port": {
+        "QFI": 0.0012016593987665039,
+        "min_eigenvalue": 7.15251956749851e-18,
+        "trace_error": 4.440892098500626e-16,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 1.8869249046332436e-13
+      },
+      "detected_single_port": {
+        "QFI": 0.0006018428610057138,
+        "min_eigenvalue": 4.471419481308806e-19,
+        "trace_error": 4.440892098500626e-16,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 1.8869246596890376e-13
+      },
+      "detector_efficiency": 0.5,
+      "single_port_purity": 0.9969509685998974,
+      "time_bins": 4,
+      "total_excitation_cutoff": 4,
+      "T": 0.3,
+      "r": 10.0,
+      "K": [
+        1.0,
+        1.0
+      ],
+      "phase": [
+        0.1,
+        0.2
+      ],
+      "alpha": 0.3,
+      "w0": null,
+      "derivative_step": 0.002,
+      "output_dimension": 1820,
+      "purity": 0.9967968518229824
+    },
+    {
+      "QFI": 1.709536160436131e-05,
+      "min_eigenvalue": -1.7048925585262181e-18,
+      "trace_error": 6.661338147750939e-16,
+      "support_threshold": 1e-11,
+      "derivative_trace_error": 3.8188140945419294e-13,
+      "single_port": {
+        "QFI": 1.6985123688708345e-05,
+        "min_eigenvalue": 2.8391742777109855e-14,
+        "trace_error": 7.771561172376096e-16,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 3.8188141010270254e-13
+      },
+      "detected_single_port": {
+        "QFI": 8.49704282246478e-06,
+        "min_eigenvalue": 3.555820092229877e-15,
+        "trace_error": 8.881784197001252e-16,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 3.8188140966598995e-13
+      },
+      "detector_efficiency": 0.5,
+      "single_port_purity": 0.9994198023794721,
+      "time_bins": 2,
+      "total_excitation_cutoff": 3,
+      "T": 0.05,
+      "r": 10.0,
+      "K": [
+        1.0,
+        1.0
+      ],
+      "phase": [
+        0.1,
+        0.2
+      ],
+      "alpha": 0.3,
+      "w0": 50.0,
+      "derivative_step": 0.002,
+      "output_dimension": 84,
+      "purity": 0.9985331619952971
+    },
+    {
+      "QFI": 1.7747702626031973e-05,
+      "min_eigenvalue": -5.55483271422795e-18,
+      "trace_error": 3.6637359812630166e-15,
+      "support_threshold": 1e-11,
+      "derivative_trace_error": 4.0597059446910417e-13,
+      "single_port": {
+        "QFI": 1.7621547298628217e-05,
+        "min_eigenvalue": 6.538823241302897e-17,
+        "trace_error": 3.1086244689504383e-15,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 4.0597059423583924e-13
+      },
+      "detected_single_port": {
+        "QFI": 8.815192759550744e-06,
+        "min_eigenvalue": 8.172452071420911e-18,
+        "trace_error": 2.886579864025407e-15,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 4.059705941365921e-13
+      },
+      "detector_efficiency": 0.5,
+      "single_port_purity": 0.9994309379591167,
+      "time_bins": 4,
+      "total_excitation_cutoff": 3,
+      "T": 0.05,
+      "r": 10.0,
+      "K": [
+        1.0,
+        1.0
+      ],
+      "phase": [
+        0.1,
+        0.2
+      ],
+      "alpha": 0.3,
+      "w0": 50.0,
+      "derivative_step": 0.002,
+      "output_dimension": 455,
+      "purity": 0.9985715182392602
+    },
+    {
+      "QFI": 1.7910515524352763e-05,
+      "min_eigenvalue": -9.330602622036728e-18,
+      "trace_error": 1.7763568394002505e-15,
+      "support_threshold": 1e-11,
+      "derivative_trace_error": 9.448852621744246e-13,
+      "single_port": {
+        "QFI": 1.7780985464602888e-05,
+        "min_eigenvalue": 5.783351905401974e-19,
+        "trace_error": 5.551115123125783e-16,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 9.448852616855608e-13
+      },
+      "detected_single_port": {
+        "QFI": 8.894896265495395e-06,
+        "min_eigenvalue": -3.0612439894011685e-17,
+        "trace_error": 0.0,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 9.448852612725392e-13
+      },
+      "detector_efficiency": 0.5,
+      "single_port_purity": 0.9994333946801424,
+      "time_bins": 8,
+      "total_excitation_cutoff": 3,
+      "T": 0.05,
+      "r": 10.0,
+      "K": [
+        1.0,
+        1.0
+      ],
+      "phase": [
+        0.1,
+        0.2
+      ],
+      "alpha": 0.3,
+      "w0": 50.0,
+      "derivative_step": 0.002,
+      "output_dimension": 2925,
+      "purity": 0.9985798326727435
+    },
+    {
+      "QFI": 1.7746274891830452e-05,
+      "min_eigenvalue": -3.511395070334503e-18,
+      "trace_error": 3.774758283725532e-15,
+      "support_threshold": 1e-11,
+      "derivative_trace_error": 2.2790484088964543e-12,
+      "single_port": {
+        "QFI": 1.763186646369604e-05,
+        "min_eigenvalue": -4.434665347970113e-19,
+        "trace_error": 3.1086244689504383e-15,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 2.2790484078631506e-12
+      },
+      "detected_single_port": {
+        "QFI": 8.819930223360917e-06,
+        "min_eigenvalue": -1.4641121376986882e-17,
+        "trace_error": 3.4416913763379853e-15,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 2.2790484077357e-12
+      },
+      "detector_efficiency": 0.5,
+      "single_port_purity": 0.9994355903011813,
+      "time_bins": 4,
+      "total_excitation_cutoff": 4,
+      "T": 0.05,
+      "r": 10.0,
+      "K": [
+        1.0,
+        1.0
+      ],
+      "phase": [
+        0.1,
+        0.2
+      ],
+      "alpha": 0.3,
+      "w0": 50.0,
+      "derivative_step": 0.002,
+      "output_dimension": 1820,
+      "purity": 0.9985665729833365
+    }
+  ],
+  "numerical_sensitivity": [
+    {
+      "QFI": 0.001244274022761841,
+      "min_eigenvalue": -1.3352011169392565e-17,
+      "trace_error": 2.220446049250313e-16,
+      "support_threshold": 1e-11,
+      "derivative_trace_error": 1.0240031953611686e-13,
+      "single_port": {
+        "QFI": 0.0012012730130180004,
+        "min_eigenvalue": 1.3524881112241574e-13,
+        "trace_error": 0.0,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 1.0240027301547921e-13
+      },
+      "detected_single_port": {
+        "QFI": 0.0006016674390326698,
+        "min_eigenvalue": 1.6910550716508674e-14,
+        "trace_error": 4.440892098500626e-16,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 1.0240030033564249e-13
+      },
+      "detector_efficiency": 0.5,
+      "single_port_purity": 0.9969493234833415,
+      "time_bins": 4,
+      "total_excitation_cutoff": 3,
+      "T": 0.3,
+      "r": 10.0,
+      "K": [
+        1.0,
+        1.0
+      ],
+      "phase": [
+        0.1,
+        0.2
+      ],
+      "alpha": 0.3,
+      "w0": null,
+      "derivative_step": 0.001,
+      "output_dimension": 455,
+      "purity": 0.9967956771081014
+    },
+    {
+      "QFI": 0.0012442740084433344,
+      "min_eigenvalue": -1.3352011169392565e-17,
+      "trace_error": 2.220446049250313e-16,
+      "support_threshold": 1e-10,
+      "derivative_trace_error": 4.831265088094345e-14,
+      "single_port": {
+        "QFI": 0.0012012730018972392,
+        "min_eigenvalue": 1.3524881112241574e-13,
+        "trace_error": 0.0,
+        "support_threshold": 1e-10,
+        "derivative_trace_error": 4.831266598857016e-14
+      },
+      "detected_single_port": {
+        "QFI": 0.0006016674333777184,
+        "min_eigenvalue": 1.6910550716508674e-14,
+        "trace_error": 4.440892098500626e-16,
+        "support_threshold": 1e-10,
+        "derivative_trace_error": 4.831267652523881e-14
+      },
+      "detector_efficiency": 0.5,
+      "single_port_purity": 0.9969493234833415,
+      "time_bins": 4,
+      "total_excitation_cutoff": 3,
+      "T": 0.3,
+      "r": 10.0,
+      "K": [
+        1.0,
+        1.0
+      ],
+      "phase": [
+        0.1,
+        0.2
+      ],
+      "alpha": 0.3,
+      "w0": null,
+      "derivative_step": 0.002,
+      "output_dimension": 455,
+      "purity": 0.9967956771081014
+    },
+    {
+      "QFI": 0.0012442740126646363,
+      "min_eigenvalue": -1.3352011169392565e-17,
+      "trace_error": 2.220446049250313e-16,
+      "support_threshold": 1e-12,
+      "derivative_trace_error": 4.831265088094345e-14,
+      "single_port": {
+        "QFI": 0.0012012730029873782,
+        "min_eigenvalue": 1.3524881112241574e-13,
+        "trace_error": 0.0,
+        "support_threshold": 1e-12,
+        "derivative_trace_error": 4.831266598857016e-14
+      },
+      "detected_single_port": {
+        "QFI": 0.0006016674340930653,
+        "min_eigenvalue": 1.6910550716508674e-14,
+        "trace_error": 4.440892098500626e-16,
+        "support_threshold": 1e-12,
+        "derivative_trace_error": 4.831267652523881e-14
+      },
+      "detector_efficiency": 0.5,
+      "single_port_purity": 0.9969493234833415,
+      "time_bins": 4,
+      "total_excitation_cutoff": 3,
+      "T": 0.3,
+      "r": 10.0,
+      "K": [
+        1.0,
+        1.0
+      ],
+      "phase": [
+        0.1,
+        0.2
+      ],
+      "alpha": 0.3,
+      "w0": null,
+      "derivative_step": 0.002,
+      "output_dimension": 455,
+      "purity": 0.9967956771081014
+    },
+    {
+      "QFI": 1.7747702631013218e-05,
+      "min_eigenvalue": -5.55483271422795e-18,
+      "trace_error": 3.6637359812630166e-15,
+      "support_threshold": 1e-11,
+      "derivative_trace_error": 4.561123441917821e-12,
+      "single_port": {
+        "QFI": 1.762154730370614e-05,
+        "min_eigenvalue": 6.538823241302897e-17,
+        "trace_error": 3.1086244689504383e-15,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 4.561123442122962e-12
+      },
+      "detected_single_port": {
+        "QFI": 8.815192762085527e-06,
+        "min_eigenvalue": 8.172452071420911e-18,
+        "trace_error": 2.886579864025407e-15,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 4.5611234418268455e-12
+      },
+      "detector_efficiency": 0.5,
+      "single_port_purity": 0.9994309379591167,
+      "time_bins": 4,
+      "total_excitation_cutoff": 3,
+      "T": 0.05,
+      "r": 10.0,
+      "K": [
+        1.0,
+        1.0
+      ],
+      "phase": [
+        0.1,
+        0.2
+      ],
+      "alpha": 0.3,
+      "w0": 50,
+      "derivative_step": 0.001,
+      "output_dimension": 455,
+      "purity": 0.9985715182392602
+    },
+    {
+      "QFI": 1.7747702337421407e-05,
+      "min_eigenvalue": -5.55483271422795e-18,
+      "trace_error": 3.6637359812630166e-15,
+      "support_threshold": 1e-10,
+      "derivative_trace_error": 4.0597059446910417e-13,
+      "single_port": {
+        "QFI": 1.7621547295937227e-05,
+        "min_eigenvalue": 6.538823241302897e-17,
+        "trace_error": 3.1086244689504383e-15,
+        "support_threshold": 1e-10,
+        "derivative_trace_error": 4.0597059423583924e-13
+      },
+      "detected_single_port": {
+        "QFI": 8.815192715965942e-06,
+        "min_eigenvalue": 8.172452071420911e-18,
+        "trace_error": 2.886579864025407e-15,
+        "support_threshold": 1e-10,
+        "derivative_trace_error": 4.059705941365921e-13
+      },
+      "detector_efficiency": 0.5,
+      "single_port_purity": 0.9994309379591167,
+      "time_bins": 4,
+      "total_excitation_cutoff": 3,
+      "T": 0.05,
+      "r": 10.0,
+      "K": [
+        1.0,
+        1.0
+      ],
+      "phase": [
+        0.1,
+        0.2
+      ],
+      "alpha": 0.3,
+      "w0": 50,
+      "derivative_step": 0.002,
+      "output_dimension": 455,
+      "purity": 0.9985715182392602
+    },
+    {
+      "QFI": 1.7747702650408928e-05,
+      "min_eigenvalue": -5.55483271422795e-18,
+      "trace_error": 3.6637359812630166e-15,
+      "support_threshold": 1e-12,
+      "derivative_trace_error": 4.0597059446910417e-13,
+      "single_port": {
+        "QFI": 1.762154730473862e-05,
+        "min_eigenvalue": 6.538823241302897e-17,
+        "trace_error": 3.1086244689504383e-15,
+        "support_threshold": 1e-12,
+        "derivative_trace_error": 4.0597059423583924e-13
+      },
+      "detected_single_port": {
+        "QFI": 8.815192760278035e-06,
+        "min_eigenvalue": 8.172452071420911e-18,
+        "trace_error": 2.886579864025407e-15,
+        "support_threshold": 1e-12,
+        "derivative_trace_error": 4.059705941365921e-13
+      },
+      "detector_efficiency": 0.5,
+      "single_port_purity": 0.9994309379591167,
+      "time_bins": 4,
+      "total_excitation_cutoff": 3,
+      "T": 0.05,
+      "r": 10.0,
+      "K": [
+        1.0,
+        1.0
+      ],
+      "phase": [
+        0.1,
+        0.2
+      ],
+      "alpha": 0.3,
+      "w0": 50,
+      "derivative_step": 0.002,
+      "output_dimension": 455,
+      "purity": 0.9985715182392602
+    }
+  ],
+  "single_photon_benchmark": {
+    "exact_field_QFI": 0.17897639933930193,
+    "field_QFI": 0.17897639933752335,
+    "system_plus_field_QFI": 0.4178209111581806,
+    "fidelity_steps": [
+      {
+        "step": 0.04,
+        "root_fidelity": 0.9999642053346232,
+        "field_QFI": 0.17897332688365797,
+        "joint_root_overlap": 0.9999164375221039,
+        "system_plus_field_QFI": 0.4178123894799102
+      },
+      {
+        "step": 0.02,
+        "root_fidelity": 0.9999910512184389,
+        "field_QFI": 0.1789756312198243,
+        "joint_root_overlap": 0.9999791090609635,
+        "system_plus_field_QFI": 0.4178187807268863
+      },
+      {
+        "step": 0.01,
+        "root_fidelity": 0.9999977627974085,
+        "field_QFI": 0.17897620731233133,
+        "joint_root_overlap": 0.9999947772452679,
+        "system_plus_field_QFI": 0.41782037856208376
+      }
+    ],
+    "base_trace_error": 1.1102230246251565e-16,
+    "base_min_eigenvalue": 0.28365402649977034
+  },
+  "limitations": "Finite-time prepared-state protocol; no universal nonlinear/non-RWA/dephasing steady-state QFI rate, no dressed bath model, no colored phase bath, no hardware drift data or global numerical error certificate."
+}

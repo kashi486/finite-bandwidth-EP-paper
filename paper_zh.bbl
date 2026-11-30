@@ -1,0 +1,180 @@
+\begin{thebibliography}{10}
+
+\bibitem{ElGanainy2018}
+Ramy El-Ganainy, Konstantinos~G. Makris, Mercedeh Khajavikhan, Ziad~H.
+  Musslimani, Stefan Rotter, and Demetrios~N. Christodoulides.
+\newblock Non-{H}ermitian physics and {PT} symmetry.
+\newblock {\em Nat. Phys.}, 14:11, 2018.
+
+\bibitem{Ozdemir2019}
+{\c{S}}.~K. {\"O}zdemir, S.~Rotter, F.~Nori, and L.~Yang.
+\newblock Parity--time symmetry and exceptional points in photonics.
+\newblock {\em Nat. Mater.}, 18:783, 2019.
+
+\bibitem{MiriAlu2019}
+Mohammad-Ali Miri and Andrea Al{\`u}.
+\newblock Exceptional points in optics and photonics.
+\newblock {\em Science}, 363:eaar7709, 2019.
+
+\bibitem{Heiss2012}
+W.~D. Heiss.
+\newblock The physics of exceptional points.
+\newblock {\em J. Phys. A}, 45:444016, 2012.
+
+\bibitem{MetelmannClerk2015}
+A.~Metelmann and A.~A. Clerk.
+\newblock Nonreciprocal photon transmission and amplification via reservoir
+  engineering.
+\newblock {\em Phys. Rev. X}, 5:021025, 2015.
+
+\bibitem{Zhang2025}
+Hao-Wen Zhang, Dong-Yang Wang, Cheng-Hua Bai, Tian-Xiang Lu, and Shi-Lei Su.
+\newblock Enhancement of quantum sensing in a dissipatively coupled two-mode
+  system.
+\newblock {\em Phys. Rev. A}, 113:023721, 2026.
+
+\bibitem{Garraway1997}
+B.~M. Garraway.
+\newblock Nonperturbative decay of an atomic system in a cavity.
+\newblock {\em Phys. Rev. A}, 55:2290, 1997.
+
+\bibitem{Tamascelli2018}
+D.~Tamascelli, A.~Smirne, S.~F. Huelga, and M.~B. Plenio.
+\newblock Nonperturbative treatment of non-{M}arkovian dynamics of open quantum
+  systems.
+\newblock {\em Phys. Rev. Lett.}, 120:030402, 2018.
+
+\bibitem{Shen2026}
+H.~Z. Shen, X.~C. Zhang, L.~Y. Ning, Zhi-Guang Lu, Yan-Hui Zhou, and Cheng
+  Shang.
+\newblock Higher-order exceptional points induced by non-{M}arkovian
+  environments.
+\newblock {\em Laser Photonics Rev.}, page e71535, 2026.
+
+\bibitem{Longhi2026}
+Stefano Longhi.
+\newblock Non-{M}arkovian exceptional points in waveguide quantum
+  electrodynamics.
+\newblock {\em Adv. Quantum Technol.}, 9:e70277, 2026.
+
+\bibitem{Ali2026}
+Asad Ali, H.~Kuniyil, M.~I. Hussain, M.~T. Rahim, Saif Al-Kuwari, and James~Q.
+  Quach.
+\newblock Reservoir-independent lossless charging and protected storage of an
+  open quantum battery, 2026.
+\newblock arXiv:2606.27403.
+
+\bibitem{Chen2026}
+Yusui Chen, Hang Liu, Kaiqi Xiong, Quanzhen Ding, and Eric Guo.
+\newblock Exceptional points in non-{M}arkovian quantum-state diffusion: {F}rom
+  coefficient dynamics to state signatures, 2026.
+\newblock arXiv:2611.13221.
+
+\bibitem{Holst2026}
+Daniel Holst, Gianmichele Blasi, and Shishir Khandelwal.
+\newblock Non-{M}arkovian exceptional points and information backflow: {A}
+  {H}eisenberg reaction-coordinate approach, 2026.
+\newblock arXiv:2610.26620.
+
+\bibitem{Lin2025}
+Jhen-Dong Lin, Po-Chen Kuo, Neill Lambert, Adam Miranowicz, Franco Nori, and
+  Yueh-Nan Chen.
+\newblock Non-{M}arkovian quantum exceptional points.
+\newblock {\em Nat. Commun.}, 16:1289, 2025.
+
+\bibitem{Wilkey2023}
+Andrew Wilkey, Joseph Suelzer, Yogesh~N. Joglekar, and Gautam Vemuri.
+\newblock Non-{M}arkovian anti-parity-time symmetric systems: {T}heory and
+  experiment.
+\newblock {\em Commun. Phys.}, 6:308, 2023.
+
+\bibitem{ZhangPRL2025}
+Hao-Long Zhang, Pei-Rong Han, Fan Wu, Wen Ning, Zhen-Biao Yang, and Shi-Biao
+  Zheng.
+\newblock Experimental observation of non-{M}arkovian quantum exceptional
+  points.
+\newblock {\em Phys. Rev. Lett.}, 135:230203, 2025.
+
+\bibitem{GhoshBhattacharya2026}
+Aritra Ghosh and M.~Bhattacharya.
+\newblock Non-{M}arkovian renormalization of optomechanical exceptional points.
+\newblock {\em Phys. Rev. A}, 114:013516, 2026.
+
+\bibitem{Mastiukova2026}
+Alena Mastiukova.
+\newblock Reservoir support sets the minimum loss for non-{H}ermitian dynamics,
+  2026.
+\newblock arXiv:2609.13496.
+
+\bibitem{Lidskii1966}
+V.~B. Lidskii.
+\newblock Perturbation theory of non-conjugate operators.
+\newblock {\em USSR Comput. Math. Math. Phys.}, 6:73, 1966.
+
+\bibitem{Moro1997}
+Julio Moro, James~V. Burke, and Michael~L. Overton.
+\newblock On the {L}idskii--{V}ishik--{L}yusternik perturbation theory for
+  eigenvalues of matrices with arbitrary {J}ordan structure.
+\newblock {\em SIAM J. Matrix Anal. Appl.}, 18:793, 1997.
+
+\bibitem{Kato}
+Tosio Kato.
+\newblock {\em Perturbation Theory for Linear Operators}.
+\newblock Springer, Berlin, 1995.
+
+\bibitem{Egusquiza2013}
+I.~L. Egusquiza.
+\newblock Beyond adiabatic elimination: {S}ystematic expansions, 2013.
+\newblock arXiv:1309.0628.
+
+\bibitem{Sanz2015}
+Mikel Sanz, Enrique Solano, and {\'I}{\~n}igo~L. Egusquiza.
+\newblock Beyond adiabatic elimination: {E}ffective {H}amiltonians and singular
+  perturbation.
+\newblock In R.~S. Anderssen et~al., editors, {\em Mathematics for Industry},
+  volume~11. Springer Japan, Tokyo, 2015.
+\newblock arXiv:1503.01369.
+
+\bibitem{Wiersig2014}
+Jan Wiersig.
+\newblock Enhancing the sensitivity of frequency and energy splitting detection
+  by using exceptional points: {A}pplication to microcavity sensors for
+  single-particle detection.
+\newblock {\em Phys. Rev. Lett.}, 112:203901, 2014.
+
+\bibitem{Langbein2018}
+Wolfgang Langbein.
+\newblock No exceptional precision of exceptional-point sensors.
+\newblock {\em Phys. Rev. A}, 98:023805, 2018.
+
+\bibitem{LauClerk2018}
+Hoi-Kwan Lau and Aashish~A. Clerk.
+\newblock Fundamental limits and non-reciprocal approaches in non-{H}ermitian
+  quantum sensing.
+\newblock {\em Nat. Commun.}, 9:4320, 2018.
+
+\bibitem{LoughlinSudhir2024}
+Hudson~A. Loughlin and Vivishek Sudhir.
+\newblock Exceptional-point sensors offer no fundamental signal-to-noise ratio
+  enhancement.
+\newblock {\em Phys. Rev. Lett.}, 132:243601, 2024.
+
+\bibitem{Partanen2019}
+M.~Partanen, J.~Goetz, K.~Y. Tan, K.~Kohvakka, V.~Sevriuk, R.~E. Lake,
+  R.~Kokkoniemi, J.~Ikonen, D.~Hazra, A.~M{\"a}kinen, E.~Hyypp{\"a},
+  L.~Gr{\"o}nberg, V.~Vesterinen, M.~Silveri, and M.~M{\"o}tt{\"o}nen.
+\newblock Optimized heat transfer at exceptional points in quantum circuits.
+\newblock {\em Phys. Rev. B}, 100:134505, 2019.
+
+\bibitem{Harder2018}
+M.~Harder, Y.~Yang, B.~M. Yao, C.~H. Yu, J.~W. Rao, Y.~S. Gui, R.~L. Stamps,
+  and C.-M. Hu.
+\newblock Level attraction due to dissipative magnon-photon coupling.
+\newblock {\em Phys. Rev. Lett.}, 121:137203, 2018.
+
+\bibitem{Sharaf2018}
+Rahman Sharaf, Mojgan Dehghani, Sara Darbari, and Hamidreza Ramezani.
+\newblock The effect of non-{H}ermiticity on adiabatic elimination.
+\newblock {\em Phys. Rev. A}, 97:013854, 2018.
+
+\end{thebibliography}

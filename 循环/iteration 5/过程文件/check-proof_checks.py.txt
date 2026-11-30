@@ -1,0 +1,383 @@
+[proof_checks] PASS: 49/49 checks passed
+{
+ "identities": {
+  "det(N+Y)=-tr(NY)+detY [N traceless nilpotent]": true,
+  "q(M+E)=q(M)+tr(N_M E)+q(E)": true,
+  "tr(N T^2)=trT tr(NT) [Cayley-Hamilton]": true
+ },
+ "reduction_and_series": {
+  "E1": {
+   "A0_is_EP": true,
+   "A1 == T A0": true,
+   "A2 == U A0^2 + T^2 A0": true,
+   "q0 = 0": true,
+   "q1 == z0 tr(NT)": true,
+   "q2 == formula": true,
+   "q_coeffs": [
+    "(0+0i)",
+    "(-5/2-5i)",
+    "(-51/2-41i)",
+    "(-499/2-434i)",
+    "(-9595/4-5135i)"
+   ],
+   "D1=4q1": "(-10-20i)",
+   "D2=4q2": "(-102-164i)",
+   "max|eig(A_eff,K=4) - slow eig(full)| at r=1e4": 3.1685521019653414e-12
+  },
+  "E2_alpha2": {
+   "A0_is_EP": true,
+   "A1 == T A0": true,
+   "A2 == U A0^2 + T^2 A0": true,
+   "q0 = 0": true,
+   "q1 == z0 tr(NT)": true,
+   "q2 == formula": true,
+   "q_coeffs": [
+    "(0+0i)",
+    "(-5/4+0i)",
+    "(-809/64+0i)",
+    "(-1883/16+0i)",
+    "(-143345/128+0i)"
+   ],
+   "D1=4q1": "(-5+0i)",
+   "D2=4q2": "(-809/16+0i)",
+   "max|eig(A_eff,K=4) - slow eig(full)| at r=1e4": 5.282844650692721e-12
+  },
+  "E2_alpha1": {
+   "A0_is_EP": true,
+   "A1 == T A0": true,
+   "A2 == U A0^2 + T^2 A0": true,
+   "q0 = 0": true,
+   "q1 == z0 tr(NT)": true,
+   "q2 == formula": true,
+   "q_coeffs": [
+    "(0+0i)",
+    "(0+0i)",
+    "(0+0i)",
+    "(0+0i)",
+    "(0+0i)"
+   ],
+   "D1=4q1": "(0+0i)",
+   "D2=4q2": "(0+0i)",
+   "max|eig(A_eff,K=4) - slow eig(full)| at r=1e4": 2.3693438303230637e-07
+  },
+  "E3": {
+   "A0_is_EP": true,
+   "A1 == T A0": true,
+   "A2 == U A0^2 + T^2 A0": true,
+   "q0 = 0": true,
+   "q1 == z0 tr(NT)": true,
+   "q2 == formula": true,
+   "q_coeffs": [
+    "(0+0i)",
+    "(0+0i)",
+    "(-25/64+0i)",
+    "(-225/32+0i)",
+    "(-11225/128+0i)"
+   ],
+   "D1=4q1": "(0+0i)",
+   "D2=4q2": "(-25/16+0i)",
+   "max|eig(A_eff,K=4) - slow eig(full)| at r=1e4": 4.982504959220788e-09
+  }
+ },
+ "E3_D2": "(-25/16+0i)",
+ "E3_D2 == -25/16": true,
+ "E1_D2": "(-102-164i)",
+ "scalar_selfenergy": {
+  "all M_k scalar": true,
+  "q(A_eff) == 0 through eps^6": true,
+  "every A_n commutes with B": true,
+  "nilpotent part of A_n = c_n N_B (c_n, exact)": [
+   [
+    "(1+0i)",
+    true
+   ],
+   [
+    "(1+0i)",
+    true
+   ],
+   [
+    "(11+0i)",
+    true
+   ],
+   [
+    "(106+0i)",
+    true
+   ],
+   [
+    "(1011+0i)",
+    true
+   ],
+   [
+    "(9726+0i)",
+    true
+   ],
+   [
+    "(94526+0i)",
+    true
+   ]
+  ]
+ },
+ "restoration": {
+  "degree_bound_respected": true,
+  "reconstruction_exact_at_offgrid_points": {
+   "points": [
+    [
+     "1/7",
+     "-2/5"
+    ],
+    [
+     "3/11",
+     "5/13"
+    ],
+    [
+     "-5/6",
+     "1/9"
+    ],
+    [
+     "2",
+     "-3/2"
+    ]
+   ],
+   "passed": true
+  },
+  "dq/dd at EP": "(-1/2-1i)",
+  "dq/deta at EP": "(-2+1i)",
+  "real Jacobian det (IFT)": "-5/2",
+  "d* = -1 + a1 eps + a2 eps^2": [
+   "-5",
+   "-61/2"
+  ],
+  "eta* = 1 + b1 eps + b2 eps^2": [
+   "0",
+   "1/2"
+  ]
+ },
+ "conventions": {
+  "A0(E1, d=-1, eta=1) == phase-1 H_c(J=k=1, gamma=1/2, delta=-1)": true,
+  "S == gamma * u u^dag with gamma=1/2 (common jump sqrt(2 gamma)(a1+a2))": true,
+  "local amplitude losses (2+eta, 2-eta) == (k+2J, k)": true,
+  "aux: amplitude decay r/2 <-> energy rate kappa'=r ; coupling sqrt(r)/2 == J'": true
+ },
+ "response_bound": {
+  "formula": "C = 4||V||^2 (R + d_min) / (rho_min^2 d_min^2), R = ||B||_2 + 2||V||^2/rho_min (closed form, no grid)",
+  "||B||_2 bracket": [
+   "3.274467278046855",
+   "3.274467278046855"
+  ],
+  "C rigorous lower bound": "10.548934556094",
+  "C rigorous upper bound": "10.548934556094",
+  "numerical r*sup (from verify_all)": 0.56
+ },
+ "omega=1 first-order coefficient == 296/841 exactly": true,
+ "checks": {
+  "n_checks": 49,
+  "n_failed": 0,
+  "all_passed": true,
+  "details": [
+   {
+    "check": "identity det(N+Y) = -tr(NY) + det Y (300 random exact instances)",
+    "passed": true
+   },
+   {
+    "check": "identity q(M+E) = q(M) + tr(N_M E) + q(E) (300 random exact instances)",
+    "passed": true
+   },
+   {
+    "check": "identity tr(N T^2) = trT tr(NT) (300 random exact instances)",
+    "passed": true
+   },
+   {
+    "check": "E1: A0_is_EP",
+    "passed": true
+   },
+   {
+    "check": "E1: A1 == T A0",
+    "passed": true
+   },
+   {
+    "check": "E1: A2 == U A0^2 + T^2 A0",
+    "passed": true
+   },
+   {
+    "check": "E1: q0 = 0",
+    "passed": true
+   },
+   {
+    "check": "E1: q1 == z0 tr(NT)",
+    "passed": true
+   },
+   {
+    "check": "E1: q2 == formula",
+    "passed": true
+   },
+   {
+    "check": "E1: eig(A_eff, K=4) vs full-matrix slow eigenvalues at r=1e4",
+    "passed": true,
+    "value": 3.1685521019653414e-12,
+    "tol": 1e-08
+   },
+   {
+    "check": "E2_alpha2: A0_is_EP",
+    "passed": true
+   },
+   {
+    "check": "E2_alpha2: A1 == T A0",
+    "passed": true
+   },
+   {
+    "check": "E2_alpha2: A2 == U A0^2 + T^2 A0",
+    "passed": true
+   },
+   {
+    "check": "E2_alpha2: q0 = 0",
+    "passed": true
+   },
+   {
+    "check": "E2_alpha2: q1 == z0 tr(NT)",
+    "passed": true
+   },
+   {
+    "check": "E2_alpha2: q2 == formula",
+    "passed": true
+   },
+   {
+    "check": "E2_alpha2: eig(A_eff, K=4) vs full-matrix slow eigenvalues at r=1e4",
+    "passed": true,
+    "value": 5.282844650692721e-12,
+    "tol": 1e-08
+   },
+   {
+    "check": "E2_alpha1: A0_is_EP",
+    "passed": true
+   },
+   {
+    "check": "E2_alpha1: A1 == T A0",
+    "passed": true
+   },
+   {
+    "check": "E2_alpha1: A2 == U A0^2 + T^2 A0",
+    "passed": true
+   },
+   {
+    "check": "E2_alpha1: q0 = 0",
+    "passed": true
+   },
+   {
+    "check": "E2_alpha1: q1 == z0 tr(NT)",
+    "passed": true
+   },
+   {
+    "check": "E2_alpha1: q2 == formula",
+    "passed": true
+   },
+   {
+    "check": "E2_alpha1: eig(A_eff, K=4) vs full-matrix slow eigenvalues at r=1e4",
+    "passed": true,
+    "value": 2.3693438303230637e-07,
+    "tol": 1e-06
+   },
+   {
+    "check": "E3: A0_is_EP",
+    "passed": true
+   },
+   {
+    "check": "E3: A1 == T A0",
+    "passed": true
+   },
+   {
+    "check": "E3: A2 == U A0^2 + T^2 A0",
+    "passed": true
+   },
+   {
+    "check": "E3: q0 = 0",
+    "passed": true
+   },
+   {
+    "check": "E3: q1 == z0 tr(NT)",
+    "passed": true
+   },
+   {
+    "check": "E3: q2 == formula",
+    "passed": true
+   },
+   {
+    "check": "E3: eig(A_eff, K=4) vs full-matrix slow eigenvalues at r=1e4",
+    "passed": true,
+    "value": 4.982504959220788e-09,
+    "tol": 1e-08
+   },
+   {
+    "check": "E3: Delta_2 == -25/16",
+    "passed": true
+   },
+   {
+    "check": "E1: Delta_2 == -102-164i",
+    "passed": true
+   },
+   {
+    "check": "E2(alpha=1): all M_k scalar",
+    "passed": true
+   },
+   {
+    "check": "E2(alpha=1): q(A_eff) == 0 through eps^6",
+    "passed": true
+   },
+   {
+    "check": "E2(alpha=1): every A_n commutes with B",
+    "passed": true
+   },
+   {
+    "check": "E2(alpha=1): nilpotent part of every A_n is proportional to N_B",
+    "passed": true
+   },
+   {
+    "check": "restoration: interpolated q_n(x,y) respect the degree bound j+k <= n+2",
+    "passed": true
+   },
+   {
+    "check": "restoration: interpolated q_n(x,y) reproduce the exact series at 4 off-grid points",
+    "passed": true
+   },
+   {
+    "check": "restoration: real Jacobian det == -5/2",
+    "passed": true
+   },
+   {
+    "check": "restoration: d* = -1 - 5 eps - 61/2 eps^2",
+    "passed": true
+   },
+   {
+    "check": "restoration: eta* = 1 + 0 eps + 1/2 eps^2",
+    "passed": true
+   },
+   {
+    "check": "conventions: A0(E1) == phase-1 H_c",
+    "passed": true
+   },
+   {
+    "check": "conventions: S == gamma u u^dag",
+    "passed": true
+   },
+   {
+    "check": "response bound: C bracket width < 1e-20",
+    "passed": true
+   },
+   {
+    "check": "response bound: C_upper <= 10.549 (value quoted in the paper)",
+    "passed": true
+   },
+   {
+    "check": "response bound: C_lower >= 10.548 (paper's 10.549 is a correct 4-digit rounding)",
+    "passed": true
+   },
+   {
+    "check": "response bound: numerical r*sup = 0.560 lies below C",
+    "passed": true
+   },
+   {
+    "check": "omega=1: first-order response coefficient == 296/841 exactly",
+    "passed": true
+   }
+  ]
+ }
+}

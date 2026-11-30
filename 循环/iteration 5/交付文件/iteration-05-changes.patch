@@ -1,0 +1,692 @@
+--- before/paper.tex
++++ after/paper.tex
+@@ -19,7 +19,7 @@
+ \affiliation{[Affiliation]}
+ 
+ \begin{abstract}
+-Exceptional points (EPs) of passive coupled resonators are usually designed with Markovian effective generators, although the reservoir that produces the dissipation always has a finite bandwidth $r$. We show that the two slow poles near a second-order EP split as $(z_+-z_-)^2=4\eps z_0\tr(NT)+\Delta_2\eps^2+O(\eps^3)$ with $\eps=1/r$, where $z_0$ is the Markovian EP eigenvalue, $N$ its nilpotent part, $T$ the scaled first time moment of the memory kernel, $\eps T=\int_0^\infty tK(t)\,dt$, and $\Delta_2$ is given in closed form. Square-root unfolding therefore occurs if and only if $\tr(NT)\neq0$. For a specified single correlation time, this number is fixed by the Markovian generator and the reservoir-induced loss matrix $S$, rather than by the generator alone. Unequal memory times can distinguish reservoirs with the same Markovian generator and the same $S$. Near $\tr(NT)=0$ the splitting follows a universal crossover, and an anti-$\mathcal{PT}$ symmetry turns its zero into an exact EP of the finite-bandwidth model. For sensing with a coherent probe and vacuum or equal-occupation thermal inputs, the real-frequency response and the quantum Fisher information rate for a Hamiltonian parameter change only at $O(r^{-1})$, uniformly in frequency under a fixed positive damping bound, and the latter does not diverge as the EP is approached. We also state the requirements for a superconducting implementation.
++Exceptional points (EPs) of passive coupled resonators are usually designed with Markovian effective generators, although the reservoir that produces the dissipation always has a finite bandwidth $r$. We show that the two slow poles near a second-order EP split as $(z_+-z_-)^2=4\eps z_0\tr(NT)+\Delta_2\eps^2+O(\eps^3)$ with $\eps=1/r$, where $z_0$ is the Markovian EP eigenvalue, $N$ its nilpotent part, $T$ the scaled first time moment of the memory kernel, $\eps T=\int_0^\infty tK(t)\,dt$, and $\Delta_2$ is given in closed form. Square-root unfolding therefore occurs if and only if $\tr(NT)\neq0$. For a specified single correlation time, this number is fixed by the Markovian generator and the reservoir-induced loss matrix $S$, rather than by the generator alone. Unequal memory times can distinguish reservoirs with the same Markovian generator and the same $S$. Near $\tr(NT)=0$ the splitting follows a universal crossover, and an anti-$\mathcal{PT}$ symmetry turns its zero into an exact EP of the finite-bandwidth model. For sensing with a coherent probe and vacuum or equal-occupation thermal inputs, the real-frequency response and the quantum Fisher information rate for a Hamiltonian parameter change only at $O(r^{-1})$, uniformly in frequency under a fixed finite Markovian resolvent bound, and the latter does not diverge as the EP is approached. We also state the requirements for a superconducting implementation.
+ \end{abstract}
+ 
+ \maketitle
+@@ -278,7 +278,28 @@
+ \end{equation}
+ where $R=\|B\|_2+2\|V\|_2^2/\rho_{\min}$ and $\rho_{\min}=\min_\ell\rho_\ell$ (Appendix~\ref{app:proofs}). For E1, $C=10.549$, while the actual deviation is $r\sup_\omega\|\chi_r-\chi_\infty\|_2\to0.560$ [Fig.~\ref{fig:resp}(b)]. At $r=10^6$, for example, the pole splitting is $4.7\times10^{-3}$ but the largest response deviation is only $5.6\times10^{-7}$. A finite bandwidth thus changes the EP line shape only at $O(r^{-1})$, while it moves the poles at $O(r^{-1/2})$. Whether the spectral correction is resolvable depends on the measurement precision; extracting the poles, for example from ring-down transients, is one alternative, whose demands we estimate in Sec.~\ref{sec:platforms}. This is consistent with the finite-time estimates of Ref.~\cite{Mastiukova2026}.
+ 
+-The assumption $d_{\min}>0$ can be relaxed. If only $D+S\succeq s_{\min}\mathbb 1$ with $s_{\min}>0$, that is, if every mode is damped either locally or through the reservoir, then Eq.~\eqref{eq:respbound} holds for all $r\ge r_0=2(R+s_{\min}/2)/\rho_{\min}$ with $d_{\min}$ replaced by $s_{\min}/2$ (Appendix~\ref{app:proofs}). For high-$Q$ resonators with $D\to0$ the bound is then controlled by the reservoir-induced damping; for example, with $D=0$, $B=\sigma_x$, and $S=\mathbb 1/2$ the bound gives $C=72$, while the actual value is $r\sup_\omega\|\chi_r-\chi_\infty\|_2\to3.2$. The condition $D+S\succ0$ is sufficient but not necessary. A zero eigenvalue of $D+S$ alone does not create a real-axis pole, because the Hamiltonian can transfer a lossless direction into lossy ones: for $h=\sigma_x$ and $D+S=\mathrm{diag}(2,0)$, $A_0$ has a second-order EP at $-i$ and $\chi_\infty$ is bounded on the real axis. A real-axis pole, i.e.\ a genuinely dark mode, exists if and only if some $v\neq0$ satisfies both $(D+S)v=0$ and $hv=\omega v$ with real $\omega$; in that case no uniform bound exists. When $D+S$ is singular without such a mode, $\chi_\infty$ is bounded but our explicit constant does not apply. Local losses with their own finite bandwidth are included through additional, locally coupled pseudomodes, so $D$ need only represent the genuinely broadband part of the local loss.
++The assumption $d_{\min}>0$ can be relaxed. If only $D+S\succeq s_{\min}\mathbb 1$ with $s_{\min}>0$, that is, if every mode is damped either locally or through the reservoir, then Eq.~\eqref{eq:respbound} holds for all $r\ge r_0=2(R+s_{\min}/2)/\rho_{\min}$ with $d_{\min}$ replaced by $s_{\min}/2$ (Appendix~\ref{app:proofs}). For high-$Q$ resonators with $D\to0$ the bound is then controlled by the reservoir-induced damping; for example, with $D=0$, $B=\sigma_x$, and $S=\mathbb 1/2$ the bound gives $C=72$, while the actual value is $r\sup_\omega\|\chi_r-\chi_\infty\|_2\to3.2$. The condition $D+S\succ0$ is sufficient but not necessary. A zero eigenvalue of $D+S$ alone does not create a real-axis pole, because the Hamiltonian can transfer a lossless direction into lossy ones: for $h=\sigma_x$ and $D+S=\mathrm{diag}(2,0)$, $A_0$ has a second-order EP at $-i$ and $\chi_\infty$ is bounded on the real axis. A real-axis pole, i.e.\ a genuinely dark mode, exists if and only if some $v\neq0$ satisfies both $(D+S)v=0$ and $hv=\omega v$ with real $\omega$; in that case the individual full responses are singular, so a finite-resolvent bound requires restriction to the damped subspace. The dark-mode contribution is bandwidth independent and may cancel in a response difference; its presence alone does not rule out a bound for a projected observable. When $D+S$ is singular without such a mode, a resolvent estimate supplies a bound even though Eq.~\eqref{eq:respbound} does not apply directly. Let
++\begin{equation}
++\begin{aligned}
++ M&\ge\sup_{\omega\in\mathbb R}\|\chi_\infty(\omega)\|_2,\qquad M<\infty,\\
++ a&=4\|V\|_2^2/\rho_{\min}^2,\qquad b=1+\|A_0\|_2M.
++\end{aligned}
++\end{equation}
++For $r\ge r_M=2ab$, the following estimates hold:
++\begin{equation}
++\begin{aligned}
++ \sup_\omega\|\chi_r\|_2&\le K_M=2M,\\
++ \sup_\omega\|\chi_r-\chi_\infty\|_2&\le C_M/r,\qquad C_M=2abM.
++\end{aligned}
++ \label{eq:resolventbound}
++\end{equation}
++The constant $M$ must bound the full real axis; a finite-grid maximum alone does not certify it. For a fixed passive model, such an $M$ exists precisely when there is no real-axis dark mode. For example, $h=\sigma_x$, $D=\mathrm{diag}(1,0)$, $V=(1/\sqrt2,0)^T$ and $P=1$ give $S=\mathrm{diag}(1,0)$ and a Markovian EP at $-i$, although $D+S$ is singular. Here
++\begin{equation}
++ \|\chi_\infty(\omega)\|_2
++ =\frac{\sqrt{\omega^2+2}+1}{\omega^2+1}
++ \le1+\sqrt2.
++\end{equation}
++Thus $M=1+\sqrt2$ is certified analytically, $r_M\simeq27.31$ and $C_M\simeq65.94$ in units of $J$. Numerical checks at $r=30,100,300,1000$ satisfy Eq.~\eqref{eq:resolventbound}; the frequency grids test the bound, while its uniform validity follows from the proof in Appendix~\ref{app:proofs}. Local losses with their own finite bandwidth are included through additional, locally coupled pseudomodes, so $D$ need only represent the genuinely broadband part of the local loss.
+ 
+ \subsection{Responsivity of the pole splitting}
+ 
+@@ -311,11 +332,12 @@
+ \end{aligned}\label{eq:fisherbound}
+ \end{equation}
+ with $C$ from Eq.~\eqref{eq:respbound}, and $F_Q\le16\kappa_p\|E\|^2|\alpha|^2/d_{\min}^3$ for all parameters, the EP included. For thermal inputs with a common, $\delta$-independent occupation $\bar n$ in every channel, both are divided by $2\bar n+1$. The Fisher information of any specific measurement does not exceed the corresponding QFI.
++The same conclusions hold under Eq.~\eqref{eq:resolventbound} for $r\ge r_M$: in Eq.~\eqref{eq:fisherbound}, replace $C/d_{\min}^2$ by $C_MK_M^2$ and $C/d_{\min}^3$ by $C_MK_M^3$, and the absolute QFI bound becomes $16\kappa_p\|E\|^2|\alpha|^2K_M^3$. This extension retains the same probe, channel and noise assumptions. It requires a uniform $M$ in any parameter family for which a uniform statement is made; stability at each point alone does not give a parameter-independent bound.
+ \end{proposition}
+ 
+ The key step of the proof (Appendix~\ref{app:proofs}) is that the probe and the parameter both act on the system block, whose resolvent is exactly $\chi_r$, and that unitarity of $S$ turns $\|\partial_\delta S\,e_p\|^2$ into $-2\,\mathrm{Im}(w\dg\chi_rw)$.
+ 
+-Two consequences follow. First, the QFI does not diverge as the EP is approached, even though the eigenvalue responsivity $|\partial_\delta(z_+-z_-)|$ diverges as $\delta^{-1/2}$ [Fig.~\ref{fig:noise}(b)]. There is no singular EP enhancement in this probe model, consistent with the distinction between eigenvalue responsivity and statistical precision~\cite{Langbein2018,LauClerk2018}; whether a finite advantage exists relative to some non-EP operating point would require a specified baseline and is not addressed here. Related noise cancellations in self-excited EP sensors are analyzed in Ref.~\cite{LoughlinSudhir2024}. Second, finite bandwidth changes the QFI only at $O(r^{-1})$, uniformly in the probe frequency [Fig.~\ref{fig:noise}(a)]. The square-root pole splitting therefore does not produce a corresponding $O(r^{-1/2})$ correction to the QFI for estimating $\delta$. This statement concerns the estimation of $\delta$; it does not imply that the bandwidth itself, or its $O(r^{-1})$ effects, cannot be detected with enough probe photons. For a steady-state measurement of duration $\tau$, the Cram\'er--Rao bound $\Delta\delta\ge(\tau F_Q)^{-1/2}$ inherits the $O(r^{-1})$ relative correction where $F_{Q,\infty}>0$.
++Two consequences follow. First, the QFI does not diverge as the EP is approached, even though the eigenvalue responsivity $|\partial_\delta(z_+-z_-)|$ diverges as $\delta^{-1/2}$ [Fig.~\ref{fig:noise}(b)]. There is no singular EP enhancement in this probe model, consistent with the distinction between eigenvalue responsivity and statistical precision~\cite{Langbein2018,LauClerk2018}; whether a finite advantage exists relative to some non-EP operating point would require a specified baseline and is not addressed here. Related noise cancellations in self-excited EP sensors are analyzed in Ref.~\cite{LoughlinSudhir2024}. Second, finite bandwidth changes the QFI only at $O(r^{-1})$, uniformly in the probe frequency [Fig.~\ref{fig:noise}(a)]. The square-root pole splitting therefore does not produce a corresponding $O(r^{-1/2})$ correction to the QFI for estimating $\delta$. This statement concerns the estimation of $\delta$; it does not imply that the bandwidth itself, or its $O(r^{-1})$ effects, cannot be detected with enough probe photons. It is a single-parameter bound with all other model parameters calibrated. If unknown drift is fitted as a nuisance parameter, the attainable information must be recomputed for that statistical model; the conditional QFI is not a calibration guarantee. For a steady-state measurement of duration $\tau$, the Cram\'er--Rao bound $\Delta\delta\ge(\tau F_Q)^{-1/2}$ inherits the $O(r^{-1})$ relative correction where $F_{Q,\infty}>0$.
+ 
+ \textit{Unequal channel temperatures.}---A refrigerator-damped auxiliary resonator generally has an effective temperature different from that of the probe lines. Let the system channels carry thermal occupation $n_s$ and the auxiliary channels $n_a$, and let $\nu_{s,a}=2n_{s,a}+1$. The output covariance $S\,\mathrm{diag}(\nu_c)\,S\dg$ then depends on $\delta$, and the QFI of the Gaussian output splits into a displacement part, proportional to $|\alpha|^2$, and a covariance part, independent of $|\alpha|^2$, which becomes small per probe photon as the flux increases within the linear model. This flux limit cannot be applied to a Kerr device without checking its occupation-dependent response; averaging at fixed low occupation avoids that additional extrapolation. The displacement part is (Appendix~\ref{app:proofs})
+ \begin{equation}
+@@ -353,16 +375,27 @@
+ \end{ruledtabular}
+ \end{table}
+ 
+-\textit{Superconducting circuits.} Reference~\cite{Partanen2019} demonstrated a microwave resonator whose damping is tunable over about two orders of magnitude by a quantum-circuit refrigerator, capacitively coupled with $g/2\pi=7.2$~MHz to a second resonator of linewidth $2\pi\times(190$--$260)$~kHz. Our proposal requires three resonators instead: two system resonators and one damped auxiliary resonator. With $\kappa_a/2\pi=100$~MHz and $J/2\pi=1$~MHz, E1 gives $r=100$ and requires $g_{1,2}/2\pi=5$~MHz, as well as engineered local energy decay rates of $6$ and $2$~MHz on the system resonators. The predicted splitting at the nominal EP is $2\pi\times0.50$~MHz, about $0.2$ of the common pole decay rate. It may be inferred from calibrated complex spectra or from transient data; the pole separation alone does not imply two resolved spectral peaks. As an estimate of the demands, consider the port-1 impulse response of the full model at the nominal EP of E1. Near an EP its slow part is exactly $e^{-i\bar zt}\big[a\cos(\sqrt\Delta t/2)+b\sin(\sqrt\Delta t/2)/(\sqrt\Delta/2)\big]$, with $\bar z=(z_++z_-)/2$ and complex $\Delta$; both functions are even in $\sqrt\Delta$ and hence analytic in $\Delta$ ($\Delta=-0.111-0.218i$ at $r=100$). We restrict both the fit and the Fisher-information integral to $40/r\le Jt\le4.8$, after the fast auxiliary transient. On this window the two-pole form agrees with the full signal to relative root-mean-square error below $5\times10^{-9}$ for $r=30,100$. For circular complex white noise with covariance $\langle\xi(t)\xi^*(t')\rangle=N\delta(t-t')$, define the integrated signal-to-noise ratio as $\int|s(t)|^2dt/N$ over the retained window. The local Cram\'er--Rao bound for $[\operatorname{Var}(\operatorname{Re}\Delta)+\operatorname{Var}(\operatorname{Im}\Delta)]^{1/2}/|\Delta|=10\%$ requires about $54$~dB at $r=100$ and $36$~dB at $r=30$ if $\bar z$, $a$, and $b$ are known, and $80$~dB and $75$~dB if their real and imaginary parts are fitted jointly. These are conditional lower bounds for the specified tail measurement, not demonstrated estimator performance or total incident-probe resource requirements. For this impulse-response shape, the retained tail contains only $0.17\%$ of the regular ring-down energy at $r=30$ and $5.65\%$ at $r=100$ over $0\le Jt\le4.8$; the prompt scattering term is excluded. The quoted tail SNR therefore does not compare total measurement resources across bandwidths. Local nonlinear least-squares simulations with 200 independent noise realizations per configuration give a relative RMS error of $9.5\%$ at $r=30$ and $10.5\%$ at $r=100$ for the joint fits at their predicted $10\%$ thresholds. These simulations use nearby calibrated initial guesses and do not establish global identifiability or robustness to drift and colored noise (Appendix~\ref{app:ringdown}). These single-port estimates indicate that pole extraction requires extensive averaging and careful calibration; other ports or initial states may be more favorable. The EP displacement is $2\pi\times53$~kHz in detuning. Testing the $r^{-1/2}$ law along the path of this paper requires varying $\kappa_a$ by orders of magnitude at fixed $g^2/\kappa_a$, which demands tunable couplers without parasitic frequency shifts and is challenging. A test that avoids this path compares, at each fixed configuration, the measured $\Delta$ with the parameter-free prediction of Theorem~\ref{thm:unfold}, or with the exact $F_r$, computed from independently calibrated $B$, $V$, and $\kappa_a$. Tuning $\kappa_a$ at fixed $g$ then changes $S$ and the Markovian EP, which must be retuned at each step. The measured linewidth of a refrigerator-damped resonator may include dephasing~\cite{Partanen2019}, so its energy decay rate must be calibrated separately. For the proposed test, one must also characterize the system-mode phase-noise rates, Kerr coefficients, and background occupation. Spectra should be compared across probe powers and extrapolated to the vacuum linear-response regime where accessible. A small power shift relative to the linewidth alone is insufficient to certify the much smaller memory-induced discriminant; its power dependence must be below the target splitting error. Accumulating signal by repeated low-occupation measurements is compatible with this check, whereas increasing instantaneous probe power can change the model being tested. The individual ingredients of this proposal have been demonstrated separately, and non-Markovian EPs have been observed in a related circuit~\cite{ZhangPRL2025}, but we are not aware of a device that combines them in the required configuration; whether this operating point can be reached remains to be established experimentally.
++\textit{Superconducting circuits.} Reference~\cite{Partanen2019} demonstrated a microwave resonator whose damping is tunable over about two orders of magnitude by a quantum-circuit refrigerator, capacitively coupled with $g/2\pi=7.2$~MHz to a second resonator of linewidth $2\pi\times(190$--$260)$~kHz. Our proposal requires three resonators instead: two system resonators and one damped auxiliary resonator. With $\kappa_a/2\pi=100$~MHz and $J/2\pi=1$~MHz, E1 gives $r=100$ and requires $g_{1,2}/2\pi=5$~MHz, as well as engineered local energy decay rates of $6$ and $2$~MHz on the system resonators. The predicted splitting at the nominal EP is $2\pi\times0.50$~MHz, about $0.2$ of the common pole decay rate. It may be inferred from calibrated complex spectra or from transient data; the pole separation alone does not imply two resolved spectral peaks. As an estimate of the demands, consider the port-1 impulse response of the full model at the nominal EP of E1. Near an EP its slow part is exactly $e^{-i\bar zt}\big[a\cos(\sqrt\Delta t/2)+b\sin(\sqrt\Delta t/2)/(\sqrt\Delta/2)\big]$, with $\bar z=(z_++z_-)/2$ and complex $\Delta$; both functions are even in $\sqrt\Delta$ and hence analytic in $\Delta$ ($\Delta=-0.111-0.218i$ at $r=100$). We restrict both the fit and the Fisher-information integral to $40/r\le Jt\le4.8$, after the fast auxiliary transient. On this window the two-pole form agrees with the full signal to relative root-mean-square error below $5\times10^{-9}$ for $r=30,100$. For circular complex white noise with covariance $\langle\xi(t)\xi^*(t')\rangle=N\delta(t-t')$, define the integrated signal-to-noise ratio as $\int|s(t)|^2dt/N$ over the retained window. The local Cram\'er--Rao bound for $[\operatorname{Var}(\operatorname{Re}\Delta)+\operatorname{Var}(\operatorname{Im}\Delta)]^{1/2}/|\Delta|=10\%$ requires about $54$~dB at $r=100$ and $36$~dB at $r=30$ if $\bar z$, $a$, and $b$ are known, and $80$~dB and $75$~dB if their real and imaginary parts are fitted jointly. These are conditional lower bounds for the specified tail measurement, not demonstrated estimator performance or total incident-probe resource requirements. For this impulse-response shape, the retained tail contains only $0.17\%$ of the regular ring-down energy at $r=30$ and $5.65\%$ at $r=100$ over $0\le Jt\le4.8$; the prompt scattering term is excluded. The quoted tail SNR therefore does not compare total measurement resources across bandwidths. Local nonlinear least-squares simulations with 200 independent noise realizations per configuration give a relative RMS error of $9.5\%$ at $r=30$ and $10.5\%$ at $r=100$ for the joint fits at their predicted $10\%$ thresholds. These simulations use nearby calibrated initial guesses and do not establish global identifiability or robustness to drift and colored noise (Appendix~\ref{app:ringdown}). These single-port estimates indicate that pole extraction requires extensive averaging and careful calibration; other ports or initial states may be more favorable. Averaging reduces the assumed white noise but does not by itself remove a residual calibration error. For E1, the squared splitting is, to leading order,
++\begin{equation}
++ \Delta=(-10-20i)/r+(-2-4i)u+(-8+4i)v+\cdots,
++ \label{eq:calibrationleading}
++\end{equation}
++where $u=d+1$ and $v=\eta-1$ are control errors. The memory term is identical to a detuning error $u=5/r$ at this order. If $u,v$ have zero mean and covariance $\mathcal C_c$, their leading RMS contribution to $\Delta$, relative to the memory signal, is
++\begin{equation}
++ \frac{\sqrt{\mathbb E|\delta\Delta|^2}}{|\Delta_{\rm mem}|}
++ =\frac r5\sqrt{\sigma_d^2+4\sigma_\eta^2}.
++ \label{eq:calibrationrms}
++\end{equation}
++For a $10\%$ calibration-error budget at $r=100$, the leading single-error limits are $\sigma_d\lesssim0.005$ or $\sigma_\eta\lesssim0.0025$; the full-model local derivatives give $0.00536$ and $0.00268$. With $J/2\pi=1$~MHz, these correspond to approximately $5.4$~kHz of detuning uncertainty or $2.7$~kHz in the amplitude-loss imbalance parameter, each considered separately. These are required tolerances, not measured drift levels, and biases must be budgeted separately. A measurement of $\Delta$ alone cannot distinguish bandwidth from two unconstrained control drifts locally (Appendix~\ref{app:calibration}). Independent calibration or additional observables are therefore needed to attribute a measured splitting to memory. The EP displacement is $2\pi\times53$~kHz in detuning. Testing the $r^{-1/2}$ law along the path of this paper requires varying $\kappa_a$ by orders of magnitude at fixed $g^2/\kappa_a$, which demands tunable couplers without parasitic frequency shifts and is challenging. A test that avoids this path compares, at each fixed configuration, the measured $\Delta$ with the parameter-free prediction of Theorem~\ref{thm:unfold}, or with the exact $F_r$, computed from independently calibrated $B$, $V$, and $\kappa_a$. Tuning $\kappa_a$ at fixed $g$ then changes $S$ and the Markovian EP, which must be retuned at each step. The measured linewidth of a refrigerator-damped resonator may include dephasing~\cite{Partanen2019}, so its energy decay rate must be calibrated separately. For the proposed test, one must also characterize the system-mode phase-noise rates, Kerr coefficients, and background occupation. Spectra should be compared across probe powers and extrapolated to the vacuum linear-response regime where accessible. A small power shift relative to the linewidth alone is insufficient to certify the much smaller memory-induced discriminant; its power dependence must be below the target splitting error. Accumulating signal by repeated low-occupation measurements is compatible with this check, whereas increasing instantaneous probe power can change the model being tested. The individual ingredients of this proposal have been demonstrated separately, and non-Markovian EPs have been observed in a related circuit~\cite{ZhangPRL2025}, but we are not aware of a device that combines them in the required configuration; whether this operating point can be reached remains to be established experimentally.
+ 
+ \textit{Cavity magnonics.} In dissipatively coupled cavity magnonics~\cite{Harder2018} the cavity has loaded damping $\beta_L=8.49\times10^{-3}$ at $\omega_c/2\pi=13.205$~GHz, that is, an energy linewidth $2\beta_L\omega_c/2\pi\approx224$~MHz in our convention. The reported couplings describe magnon--photon coupling in a different geometry, so a concrete three-mode design would be needed for a quantitative mapping. As a scale estimate only, a coherent coupling $g/2\pi=17$~MHz to such a cavity would give $J/2\pi\approx5.2$~MHz and $r\approx43$, where the asymptotic formula underestimates the exact splitting by $11\%$ and the exact reduction~\eqref{eq:riccati} should be used.
+ 
+ %======================================================================
+ \section{Conclusion}\label{sec:conclusion}
+ 
+-A finite-bandwidth reservoir carries three layers of information about an EP. The zeroth memory moment $S$ fixes the Markovian generator and the EP location. The first moment $T$ decides, through the single number $\tr(NT)$, whether the EP unfolds as $r^{-1/2}$. Higher moments always enter $\Delta_2$ but control the leading behavior only when $\tr(NT)=0$. Because $\tr(NT)$ is basis independent and, for a single correlation time, fixed by $A_0$ and $S$, statements such as ``common reservoirs destroy the EP while independent ones preserve it'' do not hold in general; the decisive property is the anisotropy of the memory relative to the EP eigenvector structure. For applications, the square-root responsivity of an EP survives a finite bandwidth after an $O(r^{-1})$ recalibration of the operating point, the QFI rate for a Hamiltonian parameter, with a coherent probe, vacuum or equal-occupation thermal inputs, and a fixed positive damping bound, does not diverge at the EP and depends on the bandwidth only at $O(r^{-1})$, and the contraction $\tr(NT)$ can be inferred from the leading pole splitting or restored-EP displacement when the remaining parameters are calibrated and the relevant poles are observable. This does not reconstruct the full memory matrix, as the isospectral E3 example shows.
+-
+-Our analysis covers second-order EPs and reservoirs that are sums of Lorentzians, in the large-bandwidth regime $r\gg\|B\|,\|V\|^2$. The leading criterion holds for any number of system modes, and the pole and response statements are temperature independent for linear bosonic reservoirs. The results also cover detuned auxiliary modes [Eq.~\eqref{eq:kappadetuned}], vanishing local loss as long as $D+S\succ0$, and unequal temperatures of the system and auxiliary channels [Eq.~\eqref{eq:fdisp}]. Appendixes~\ref{app:cr} and \ref{app:nonlinear} bound the residual counter-rotating response in a fixed-damping model, establish the white-dephasing first-moment replacement, and test Kerr mean response with explicit occupation and cutoff checks. These results do not extend the QFI theorem to Kerr or dephasing noise. We have not treated higher-order EPs, reservoirs with a divergent first memory moment, device-specific dressed dissipation beyond the RWA, general colored phase noise in a coupled system, nonlinear quantum sensing, active or nonreciprocal sensors, or nonclassical probes, and the implementation parameters of Sec.~\ref{sec:platforms} remain to be tested experimentally. Adiabatic elimination near EPs in coupled waveguides was studied in Ref.~\cite{Sharaf2018}.
++A finite-bandwidth reservoir carries three layers of information about an EP. The zeroth memory moment $S$ fixes the Markovian generator and the EP location. The first moment $T$ decides, through the single number $\tr(NT)$, whether the EP unfolds as $r^{-1/2}$. Higher moments always enter $\Delta_2$ but control the leading behavior only when $\tr(NT)=0$. Because $\tr(NT)$ is basis independent and, for a single correlation time, fixed by $A_0$ and $S$, statements such as ``common reservoirs destroy the EP while independent ones preserve it'' do not hold in general; the decisive property is the anisotropy of the memory relative to the EP eigenvector structure. For applications, the square-root responsivity of an EP survives a finite bandwidth after an $O(r^{-1})$ recalibration of the operating point, the QFI rate for a Hamiltonian parameter, with a coherent probe, vacuum or equal-occupation thermal inputs, and a fixed finite Markovian resolvent bound, does not diverge at the EP and depends on the bandwidth only at $O(r^{-1})$, and the contraction $\tr(NT)$ can be inferred from the leading pole splitting or restored-EP displacement when the remaining parameters are calibrated and the relevant poles are observable. This does not reconstruct the full memory matrix, as the isospectral E3 example shows.
++
++Our analysis covers second-order EPs and reservoirs that are sums of Lorentzians, in the large-bandwidth regime $r\gg\|B\|,\|V\|^2$. The leading criterion holds for any number of system modes, and the pole and response statements are temperature independent for linear bosonic reservoirs. The results also cover detuned auxiliary modes [Eq.~\eqref{eq:kappadetuned}], vanishing local loss, including singular $D+S$ when there is no real-axis dark mode [Eq.~\eqref{eq:resolventbound}], and unequal temperatures of the system and auxiliary channels [Eq.~\eqref{eq:fdisp}]. Appendixes~\ref{app:cr} and \ref{app:nonlinear} bound the residual counter-rotating response in a fixed-damping model, establish the white-dephasing first-moment replacement, and test Kerr mean response with explicit occupation and cutoff checks. These results do not extend the QFI theorem to Kerr or dephasing noise. The calibration analysis also separates random readout noise from control uncertainty: an uncalibrated squared splitting alone does not identify memory in the presence of two free control drifts. We have not treated higher-order EPs, reservoirs with a divergent first memory moment, device-specific dressed dissipation beyond the RWA, general colored phase noise in a coupled system, nonlinear quantum sensing, active or nonreciprocal sensors, or nonclassical probes, and the implementation parameters of Sec.~\ref{sec:platforms} remain to be tested experimentally. Adiabatic elimination near EPs in coupled waveguides was studied in Ref.~\cite{Sharaf2018}.
+ 
+ \begin{acknowledgments}
+ [Acknowledgments and funding.] 
+@@ -492,6 +525,31 @@
+ 
+ For the Monte Carlo check we use 801 equally spaced samples and independent circular complex noise with sample variance $N/\delta t$, where $\delta t$ is the sample interval. This is a discretized white-noise experiment. We initialize $\Delta$ at $0.9$ of its true value; for the joint fit we additionally offset $\bar z$ by $(0.002-0.002i)J$ and multiply the fitted complex amplitudes by $1.001$. Thus this is a local calibration test. A damped Gauss--Newton fit estimates either the two real components of $\Delta$ or all eight real parameters. We run 200 realizations for each of $r=30,100$, the two nuisance-parameter settings, and SNR factors $1,10$ relative to the local $10\%$ bound, using seed 20261129. All 1600 fits converge under the stated stopping rule. Their mean-square errors divided by the corresponding Fisher bounds range from $0.88$ to $1.14$; this finite-sample agreement does not prove exact efficiency or attainability under systematic noise. Increasing SNR by ten gives relative RMS errors of approximately $3\%$. These tests validate the local statistical calculation under its assumed noise model, not a total incident-photon budget.
+ 
++\subsection{Calibration error and local identifiability}\label{app:calibration}
++
++The E1 expansion about the nominal controls follows from Eq.~\eqref{eq:qseries}:
++\begin{equation}
++\begin{aligned}
++ \Delta={}&(-10-20i)\eps+(-2-4i)u+(-8+4i)v\\
++ &+O\!\left(\eps^2+\eps\|(u,v)\|+\|(u,v)\|^2\right).
++\end{aligned}
++\end{equation}
++The Jacobian of $(\operatorname{Re}\Delta,\operatorname{Im}\Delta)$ with respect to $(u,v)$ is
++\begin{equation}
++ J_c=\begin{pmatrix}-2&-8\\-4&4\end{pmatrix},\qquad
++ J_c^TJ_c=\mathrm{diag}(20,80).
++\end{equation}
++For zero-mean errors with covariance $\mathcal C_c$, $\mathbb E|\delta\Delta|^2=\tr(J_c\mathcal C_cJ_c^T)$ at leading order. The orthogonality of the columns gives Eq.~\eqref{eq:calibrationrms}, including correlated control errors; it does not remove a nonzero mean error. At finite $r$, both the Jacobian and the reference memory signal must be taken from the full model if higher-order corrections matter.
++
++The leading bandwidth column is $(-10,-20)^T=5J_c(1,0)^T$, so the three-parameter Jacobian for $(u,v,\eps)$ has a null direction $(-5,0,1)^T$. The ambiguity persists locally at finite large $r$. Since $\det J_c=-40\neq0$, the real implicit-function theorem gives compensating control changes that keep the complex $\Delta$ fixed while $\eps$ changes. Numerically, E1 at $(r,d,\eta)=(100,-1,1)$ and at $(110,-0.9946851762,1.0000407079)$ has the same squared slow-pole splitting to the displayed control precision; using the unrounded controls gives a residual below $5\times10^{-15}$ in the numerical calculation. This is a degeneracy of the squared-splitting observable, not a claim that the full spectra or pole centers coincide. A local Gaussian measurement of the two components of $\Delta$ with fixed covariance therefore has a rank-at-most-two Fisher matrix for these three parameters, and zero information for $\eps$ after projecting out two unconstrained control errors. Additional data, calibrated controls or a specified drift prior can remove this ambiguity.
++
++More generally, Eq.~\eqref{eq:qadd} gives a deterministic error budget for a perturbation $\delta A$ of a $2\times2$ effective generator $A$. With $N_A=A-\tr(A)\mathbb 1/2$ and the Frobenius norm,
++\begin{equation}
++ |4q(A+\delta A)-4q(A)|
++ \le4\|N_A\|_F\|\delta A\|_F+2\|\delta A\|_F^2.
++\end{equation}
++Here $|\tr(N_A\delta A)|\le\|N_A\|_F\|\delta A\|_F$ and $|q(\delta A)|\le\|\delta A\|_F^2/2$ follow from Cauchy--Schwarz and the traceless projection. The bound concerns the effective generator: an uncertainty in a raw device parameter must first be propagated through the reduction. It supplies a conservative calibration criterion but does not replace device-specific drift measurements.
++
+ \subsection{Uniform response bound, Eq.~\eqref{eq:respbound}}
+ 
+ \textit{Idea.} The resolvent identity writes the deviation as a product of two responses and the self-energy error,
+@@ -538,6 +596,23 @@
+ The function $|\omega|b(\omega)^2$ increases on $[0,R+d_{\min}]$ and decreases beyond, so its maximum is $(R+d_{\min})/d_{\min}^2$, which gives Eq.~\eqref{eq:respbound}. No smallness of $\eps$ is assumed.
+ 
+ \textit{Refinement without local loss.} Suppose only $D+S\succeq s_{\min}\mathbb 1$. For $|\omega|\le\Omega$, each diagonal entry in Step 2 satisfies $(\rho_\ell/2)/(\eps^2\omega^2+\rho_\ell^2/4)\ge\theta\cdot2/\rho_\ell$ with $\theta=\rho_{\min}^2/(4\eps^2\Omega^2+\rho_{\min}^2)$, so $-\mathrm{Im}\,\Sigma_r(\omega)\succeq\theta S$ and $-\mathrm{Im}\,M_r\succeq D+\theta S\succeq\theta s_{\min}$. Also $-\mathrm{Im}\,M_\infty=D+S\succeq s_{\min}$. Choosing $\Omega=R+s_{\min}/2$ and $r\ge2\Omega/\rho_{\min}$ gives $\theta\ge1/2$, so Steps 2--4 hold with $d_{\min}$ replaced by $s_{\min}/2$; Step 3 covers $|\omega|>\Omega$.
++
++\subsection{Resolvent bound without a strictly positive loss matrix}
++
++For a passive $A_0=h-i(D+S)$, a real eigenvalue $\omega$ requires an eigenvector $v$ with $(D+S)v=0$ and $hv=\omega v$: taking the imaginary part of $v\dg A_0v$ proves necessity, and substitution proves sufficiency. If there is no such mode, $\chi_\infty$ is continuous on the real axis and tends to zero at infinity, so its supremum is finite. The full passive matrix $A_r$ has no real eigenvalue either. Indeed, a real eigenvector would have zero auxiliary component because $P>0$, and its system component would satisfy $Dv=0$, $V\dg v=0$ and $hv=\omega v$, giving the same dark mode.
++
++Let $E_r(\omega)=\Sigma_r(\omega)+iS$. Step 1 of the preceding proof gives $\|E_r(\omega)\|_2\le a|\omega|/r$, while $\omega\chi_\infty=\mathbb 1+A_0\chi_\infty$ gives $|\omega|\|\chi_\infty\|_2\le b$. Hence $\|E_r\chi_\infty\|_2\le ab/r$. The factorization
++\begin{equation}
++ \chi_r=\chi_\infty(\mathbb 1-E_r\chi_\infty)^{-1}
++\end{equation}
++and the Neumann estimate imply, whenever $ab/r<1$,
++\begin{equation}
++\begin{aligned}
++ \|\chi_r\|_2&\le\frac{M}{1-ab/r},\\
++ \|\chi_r-\chi_\infty\|_2&\le\frac{abM}{r(1-ab/r)}.
++\end{aligned}
++\end{equation}
++For $r\ge2ab$ these are Eq.~\eqref{eq:resolventbound}. In the singular-loss example, inversion of the $2\times2$ matrix gives the stated norm, which decreases with $|\omega|$, and $\|A_0\|_2=1+\sqrt2$. The proof of Eq.~\eqref{eq:fisherbound} only uses a common response bound and a response-difference bound. Taking these to be $K_M$ and $C_M/r$ proves the extension stated after Proposition~\ref{prop:noise}. Neither constant is assumed uniform as a dark-mode limit is approached.
+ 
+ \subsection{Proof of Proposition~\ref{prop:noise}}
+ 
+@@ -583,7 +658,7 @@
+ 
+ Slow poles are zeros of $F_r(z)=\det[z-B-\Sigma_r(z)]$, which involves only $O(1)$ quantities. They are found by Newton iteration started from Theorem~\ref{thm:unfold}. A root is accepted only if the step falls below $\max(10^{-13}|z|,10\epsilon_F/|F_r'|)$ within the iteration limit, where $\epsilon_F\approx10^{-15}$ is the round-off error of $F_r$, and if $|F_r|\le10^{-10}$. The second root is obtained by deflation and then polished on the undeflated $F_r$ with the same test. Root pairs whose implied splitting is below $10^{-7}$ are reported as unresolved at working precision; this does not certify an exact double root (E2 with $\alpha=1+10^{-10}$ at $r=10^6$ has a genuine splitting of $3\times10^{-8}$), and exact degeneracy is asserted only where it is proved (E2 with $\alpha=1$). All roots were cross-checked against eigenvalues of the full matrix~\eqref{eq:model} for $r\le10^4$; the deviation is below $10^{-11}$ for E1 and E2 ($\alpha=2$) and $4\times10^{-9}$ for E3, consistent with the conditioning of nearly defective eigenvalues. Restored EPs solve $F_r=F_r'=0$ and are confirmed by a single vanishing singular value of $A_r-z^*$.
+ 
+-The identities in the proof of Theorem~\ref{thm:unfold}, the coefficients $A_1$, $A_2$, and $\Delta_2$ for E1--E3, the exact degeneracy of E2 with $\alpha=1$ through $O(\eps^6)$, and the coefficients in Eq.~\eqref{eq:dstar} were verified in exact rational arithmetic. The constant $C=10.548934556\ldots$ for E1 was evaluated from its closed form with rigorous rational bounds. The response supremum was computed on $|\omega|\le30$ and made global with the tail bound of Appendix~\ref{app:proofs}. Equation~\eqref{eq:fisher} and the unitarity of $S$ were checked against the full $(2+m)$-mode scattering matrix to a relative precision of $10^{-8}$. For a passive three-mode example, Eq.~\eqref{eq:nmode} agrees with the full model to $3\times10^{-5}$ at $r=10^6$. The code (Python with NumPy and Matplotlib) registers 208 checks with explicit tolerances and stops with an error if any fails. Five additional regression tests check the exact-EP limits, analytic derivatives, noiseless fitting, and the counter-rotating expansion; five further tests check the physical-correction models in Appendixes~\ref{app:cr} and \ref{app:nonlinear}; the local Monte Carlo and calibration calculations are described in Appendixes~\ref{app:ringdown} and \ref{app:cr}. The extensions in Sec.~\ref{sec:model} and Sec.~\ref{sec:sensing} were checked against the full model: Eq.~\eqref{eq:kappadetuned} for a common detuning and for unequal detunings (relative error below $2\times10^{-3}$ at $r=10^5$), the bound without local loss for $r\ge r_0$, and Eq.~\eqref{eq:fdisp} against the full scattering matrix with unequal occupations (relative precision $5\times10^{-9}$). In addition, 59 statements were formalized in Lean~4 with Mathlib and checked by the Lean kernel, without unproved steps and with only the standard axioms. They comprise Lemma~\ref{lem:q}; the expansion of $q(\Aeff)$ in Theorem~\ref{thm:unfold}, including Eqs.~\eqref{eq:delta2} and \eqref{eq:zerocontraction}; the Riccati fixed-point form and the coefficients in Eq.~\eqref{eq:aeff} for arbitrary $n$ and $m$; the block triangularization of Sec.~\ref{sec:criterion} and the resulting factorization of $\det(z-A_r)$; Corollary~\ref{cor:uniform} and its counterexample; the spectral symmetry and the reality of $\Delta$ in Proposition~\ref{prop:sym}; the exact values for E1 and E3; the first- and second-order restoration coefficients in Eq.~\eqref{eq:dstar}, through $O(\eps^2)$ of the second-order effective generator; the four estimates in the proof of Eq.~\eqref{eq:respbound}; the matrix identities in the proof of Proposition~\ref{prop:noise}, including those for unequal temperatures; and the first-order coefficient with detuned auxiliary modes. Not formalized are the existence and analyticity of $X(\eps)$, the continuity argument that isolates the slow pair, the uniform estimates of Proposition~\ref{prop:cross}, Proposition~\ref{prop:sense}, the final assembly of the bounds~\eqref{eq:respbound} and \eqref{eq:fisherbound}, and the quantum-information facts used in Proposition~\ref{prop:noise}.
++The identities in the proof of Theorem~\ref{thm:unfold}, the coefficients $A_1$, $A_2$, and $\Delta_2$ for E1--E3, the exact degeneracy of E2 with $\alpha=1$ through $O(\eps^6)$, and the coefficients in Eq.~\eqref{eq:dstar} were verified in exact rational arithmetic. The constant $C=10.548934556\ldots$ for E1 was evaluated from its closed form with rigorous rational bounds. The response supremum was computed on $|\omega|\le30$ and made global with the tail bound of Appendix~\ref{app:proofs}. Equation~\eqref{eq:fisher} and the unitarity of $S$ were checked against the full $(2+m)$-mode scattering matrix to a relative precision of $10^{-8}$. For a passive three-mode example, Eq.~\eqref{eq:nmode} agrees with the full model to $3\times10^{-5}$ at $r=10^6$. The code (Python with NumPy and Matplotlib) registers 208 checks with explicit tolerances and stops with an error if any fails. Five additional regression tests check the exact-EP limits, analytic derivatives, noiseless fitting, and the counter-rotating expansion; five further tests check the physical-correction models in Appendixes~\ref{app:cr} and \ref{app:nonlinear}; five round-five tests check the singular-loss response and QFI bounds, exclusion of a dark mode, control-error propagation, local splitting ambiguity and a deterministic discriminant-error bound; the local Monte Carlo and calibration calculations are described in Appendixes~\ref{app:ringdown} and \ref{app:cr}. The extensions in Sec.~\ref{sec:model} and Sec.~\ref{sec:sensing} were checked against the full model: Eq.~\eqref{eq:kappadetuned} for a common detuning and for unequal detunings (relative error below $2\times10^{-3}$ at $r=10^5$), the bound without local loss for $r\ge r_0$, and Eq.~\eqref{eq:fdisp} against the full scattering matrix with unequal occupations (relative precision $5\times10^{-9}$). In addition, 59 statements were formalized in Lean~4 with Mathlib and checked by the Lean kernel, without unproved steps and with only the standard axioms. They comprise Lemma~\ref{lem:q}; the expansion of $q(\Aeff)$ in Theorem~\ref{thm:unfold}, including Eqs.~\eqref{eq:delta2} and \eqref{eq:zerocontraction}; the Riccati fixed-point form and the coefficients in Eq.~\eqref{eq:aeff} for arbitrary $n$ and $m$; the block triangularization of Sec.~\ref{sec:criterion} and the resulting factorization of $\det(z-A_r)$; Corollary~\ref{cor:uniform} and its counterexample; the spectral symmetry and the reality of $\Delta$ in Proposition~\ref{prop:sym}; the exact values for E1 and E3; the first- and second-order restoration coefficients in Eq.~\eqref{eq:dstar}, through $O(\eps^2)$ of the second-order effective generator; the four estimates in the proof of Eq.~\eqref{eq:respbound}; the matrix identities in the proof of Proposition~\ref{prop:noise}, including those for unequal temperatures; and the first-order coefficient with detuned auxiliary modes. The new resolvent extension and calibration analysis are not included in those Lean proofs. Not formalized are the existence and analyticity of $X(\eps)$, the continuity argument that isolates the slow pair, the uniform estimates of Proposition~\ref{prop:cross}, Proposition~\ref{prop:sense}, the final assembly of the bounds~\eqref{eq:respbound} and \eqref{eq:fisherbound}, and the quantum-information facts used in Proposition~\ref{prop:noise}.
+ 
+ \bibliography{refs}
+ 
+--- before/README.md
++++ after/README.md
+@@ -1,6 +1,6 @@
+ # 论文初稿：有限带宽如何展开异常点
+ 
+-- 稿件：`paper.tex` 与 `paper.pdf`，英文，REVTeX/PRA 格式，共 9 页。
++- 稿件：`paper.tex` 与 `paper.pdf`，英文，REVTeX/PRA 格式。当前英文稿已完成第五轮迭代；中文稿尚未同步第四、第五轮及其间的参考文献更新。
+ - 参考文献：`refs.bib`（BibTeX，按 APS 建议带文章标题）。编译方法：`pdflatex paper && bibtex paper && pdflatex paper && pdflatex paper`；中文版用 `xelatex paper_zh && bibtex paper_zh && xelatex paper_zh && xelatex paper_zh`。
+ - 结构（2026-11-25 重写）：引言、模型、展开判据、算例、交叉与精确 EP、恢复 EP、对传感的意义、实现方案的参数要求、结论，附录 A 为证明，附录 B 为数值方法。重写前的版本保存在 `archive/`。
+ - 模型锁定：`model.md`（G1 待你确认）。
+@@ -18,7 +18,7 @@
+   | `checks.py` | 统一的通过/失败判定（明确容差，失败时非零退出） | 被三个检验脚本调用 |
+ 
+ - 投稿相关：`cover_letter.md`。
+-- Lean 4 形式化：`lean/` 目录，共 59 个定理已由 Lean 内核检查通过，覆盖论文中全部代数步骤与各个估计；对应表和仍未形式化的部分见 `lean/README.md`。`lean/.lake/` 是 Mathlib 及其缓存（约 7.5 GB），可删除，重新运行 `lake exe cache get` 即可恢复。
++- Lean 4 形式化：`lean/` 目录，共 59 个定理已由 Lean 内核检查通过，覆盖论文中已列明的一部分代数步骤与估计；新增解析论证不自动视为形式化证明；对应表和仍未形式化的部分见 `lean/README.md`。`lean/.lake/` 是 Mathlib 及其缓存（约 7.5 GB），可删除，重新运行 `lake exe cache get` 即可恢复。
+ 
+ 每个检验脚本都把检查项连同容差写进各自 json 的 `checks` 字段：verify_all 74 项、proof_checks 49 项、extensions 41 项、noise_sensing 25 项、robustness 19 项，共 208 项。任何一项失败，脚本都会以非零状态退出。脚本会自动创建缺失的 `results/` 与 `figures/` 目录，`verify_all.py` 的终端输出同时写入 `results/verify_log.txt`。
+ 
+@@ -35,12 +35,12 @@
+ | 定理 1(i)：(z₊−z₋)² = 4ε z₀ tr(NT) + O(ε²) | 解析证明（不变流形 / Riccati 精确约化加 q 的加法公式），外加三个算例的数值验证：E1 → −10−20i，E2 → −10(1−α⁻¹)，斜率 −0.500 | 已验证 |
+ | 定理 1(ii)：零收缩时，r(z₊−z₋) → ±z₀√(disc T + 4tr(NU)) | 解析证明；E3 的预测值 5/4，数值得到 1.2502，斜率 −1.000 | 已验证 |
+ | 推论：单一关联时间下 κ₁ = (2/ρ) z₀ tr(NS)，由 A₀ 与储库损耗矩阵 S 共同决定（只共享 A₀ 不够，文中给出反例） | 解析恒等式；数值上 ‖T − 2S‖ = 0 | 已验证 |
+-| 自能为标量时，EP 在任意有限 r 下都精确保留 | 解析证明；E2 在 α = 1 时 F 的残差为 10⁻³¹ | 已验证 |
++| 自能为标量时，EP 在充分大的有限 r 下精确保留 | 解析证明；E2 在 α = 1 时 F 的残差为 10⁻³¹ | 已验证 |
+ | 恢复分支二阶：d* = −1 − 5ε − (61/2)ε²，η* = 1 + ε²/2 | 用精确有理数逐阶解出，并由隐函数定理保证（实 Jacobian 行列式为 −5/2）；数值求解结果吻合 | 已验证 |
+ | 证明中的代数恒等式与展开系数（A₁ = TA₀，A₂ = UA₀² + T²A₀，Δ₂ 公式） | `code/proof_checks.py`：精确高斯有理数运算，恒等式各在 300 个随机实例上检验；E1–E3 的级数展开到 ε⁴ | 已验证 |
+ | 响应误差的频率一致界：若 D ⪰ d_min𝟙 且 d_min > 0，则对任意 r > 0 有 sup_{ω∈ℝ}‖χ_r(ω) − χ∞(ω)‖₂ ≤ C/r，其中 C = 4‖V‖²(R + d_min)/(ρ_min² d_min²)，R = ‖B‖ + 2‖V‖²/ρ_min；C 与 ω、r 均无关 | 严格证明（数值域估计加预解式恒等式，不需要 ε 很小）；E1 的 C = 10.549，与 proof_checks 的格点计算一致；数值上 r·sup 约为 0.56 | 已验证 |
+ | 恢复点是完整模型的二阶 EP | 全矩阵只有一个奇异值小于 10⁻¹⁴，且 F″ ≈ 2 | 已验证 |
+-| 实频响应关于 ε 解析，偏差为 Θ(r⁻¹) | 解析论证；数值上 r·sup → 0.560，ω = 1 处为 296/841（精确） | 已验证 |
++| 实频响应在每个固定实频率处关于 ε 解析，偏差为 O(r⁻¹)，E1 中达到 Θ(r⁻¹) | 解析论证；数值上 r·sup → 0.560，ω = 1 处为 296/841（精确） | 已验证 |
+ | n 模推广：κ₁ = z₀ y†Tx（y、x 为 Jordan 归一化的左右向量） | Lidskii 定理加精确约化；三模被动算例在 r = 10⁶ 时与预测的相对偏差为 3×10⁻⁵ | 已验证 |
+ | 一致交叉：r²Δ = 4κ₁r + Δ₂ + O(1/r) 对参数一致成立，标度函数为 √\|1+x\|，x = 4κ₁r/Δ₂ | 联合解析性加 Cauchy 估计；θ 族数值上 r·sup 余项为 172、157、155（对应 r = 10²、10³、10⁴），数据塌缩到同一曲线 | 已验证 |
+ | 有限带宽模型自身的精确 EP，出现在 x = −1 + O(1/r) | 命题 3（反 PT 对称性）：G = diag(σ_z, Γ_a) 满足 G A_r G⁻¹ = −Ā_r，于是谱关于 z ↦ −z̄ 对称，慢极点对自映，Δ 为实数；再由介值定理和交叉命题得到零点，且 A_eff 非标量，所以零点是 EP 而不是对角简并。数值上对称残差恰为 0；二分法得到 x = −1.218、−1.018、−1.0018；A_r − z* 只有一个奇异值小于 2×10⁻¹³ | 已证明，已验证 |
+@@ -82,5 +82,21 @@
+ 
+ - 只处理二阶 EP；主判据已推广到 n 模，但第二阶系数 Δ₂ 只对两模给出。
+ - 储库为洛伦兹谱之和；对极点和响应的结论与温度无关。
+-- 噪声分析只针对相干探测、真空或同温热输入的无源传感器；不涉及有源、非互易、各通道温度不同或非经典探测光的情形。
++- 噪声分析只针对相干探测、真空或同温热输入的无源传感器；不涉及有源、非互易或非经典探测光的情形。不同温输入只给出位移部分，不是完整热输出 QFI；Kerr、纯退相干及非 RWA 的完整输出 QFI 仍未求解。
+ - 第 V 节的精确 EP 需要反 PT 对称性（命题 3）；没有这种对称性时，还需要再加一个实控制量。
++
++## 第五轮更新（2026-11-29）
++
++英文稿补充了无实轴暗模时的全频响应一致界，即使 D+S 为奇异矩阵也适用。M 必须是 Markov 预解式范数在整个实轴上的认证上界，不可仅取扫描网格最大值；本文奇异损耗算例有解析 M=1+sqrt(2)。同一证明把既有相干探针 QFI 的 O(1/r) 结论扩展到此情形，保持原有量子噪声与通道假设。
++
++E1 的平方分裂一阶项为 (-10-20i)/r+(-2-4i)u+(-8+4i)v。有限带宽与失谐误差一阶同向；只凭一个复平方分裂，不能同时辨认带宽和两个未知控制漂移。新增校准误差传播、有限带宽局部反例及有效生成元扰动的判别式上界。数值容差是实验要求，不是实测稳定性。
++
++新增复现命令（NumPy 即可）：
++
++```bash
++python3 code/test_round5.py
++python3 code/calibration_bounds.py
++python3 -m unittest discover -s code -p 'test_*.py' -v
++```
++
++新脚本写入 results/calibration_bounds.json。第五轮重新执行原有 208 项数值/代数检查及全部 15 项回归测试；原图保留。未重新执行 1600 次振铃 Monte Carlo、完整第四轮 Kerr 截断扫描或 Lean 内核检查。其旧结果随源码保留，但不是本轮新增验证。新增证明明确不列入原有 59 条 Lean 结果。完整复现说明见 ROUND5_REPRODUCIBILITY.txt。
+--- /dev/null
++++ after/code/calibration_bounds.py
+@@ -0,0 +1,124 @@
++"""Round 5: a no-dark-mode response bound and E1 calibration identifiability.
++
++Rates and controls are in J units; flux is one. M supplied to response_constants
++must be a certified upper bound on sup_real_w ||(w-A0)^-1||, not a grid maximum.
++The singular-loss example has the analytic certificate M=1+sqrt(2).
++Finite frequency grids below check the analytic bound but do not prove a supremum.
++Calibration errors describe the squared splitting alone, not a full spectrum.
++"""
++from pathlib import Path
++import json
++import numpy as np
++from fbep import Model, common_aux, sx
++
++
++def response_constants(model, M):
++    if not np.isfinite(M) or M <= 0:
++        raise ValueError('A finite positive certified resolvent bound M is required')
++    a=4*np.linalg.norm(model.V,2)**2/np.min(model.rho)**2
++    b=1+np.linalg.norm(model.A0,2)*M
++    return {'M':float(M),'a':float(a),'b':float(b),'r0':float(2*a*b),
++            'C':float(2*a*b*M),'K':float(2*M)}
++
++
++def qfi(model,r,w):
++    """Vacuum coherent-probe QFI rates for local port 1, E=diag(1/2,-1/2)."""
++    X=np.linalg.inv(w*np.eye(2)-model.A0) if np.isinf(r) else np.linalg.inv(w*np.eye(2)-model.B-model.Sigma(w,r))
++    k=-model.B[0,0].imag
++    E=np.diag([.5,-.5]);v=np.sqrt(2*k)*E@X[:,0]
++    F=8*np.vdot(v,-(X-X.conj().T)/(2j)@v).real
++    Fp=16*k*k*abs((X@E@X)[0,0])**2
++    return float(F),float(Fp)
++
++
++def squared_split(d,eta,r):
++    model=common_aux(d,eta)
++    if np.isinf(r):
++        return np.trace(model.A0)**2-4*np.linalg.det(model.A0)
++    eig=np.linalg.eigvals(model.full(r))
++    eig=eig[np.argsort(abs(eig+2.5j))[:2]]
++    return (eig[0]-eig[1])**2
++
++
++def control_jacobian(r,d=-1.,eta=1.,step=1e-5):
++    cols=[]
++    for dd,de in [(step,0),(0,step)]:
++        v=(squared_split(d+dd,eta+de,r)-squared_split(d-dd,eta-de,r))/(2*step)
++        cols.append([v.real,v.imag])
++    return np.array(cols).T
++
++
++def joint_jacobian(r):
++    eps=1/r;h=eps*1e-4
++    v=(squared_split(-1,1,1/(eps+h))-squared_split(-1,1,1/(eps-h)))/(2*h)
++    return np.column_stack([control_jacobian(r),[v.real,v.imag]])
++
++
++def calibration_rms(covariance,r):
++    """Leading zero-mean RMS discriminant contamination / |(-10-20i)/r|."""
++    J=np.array([[-2.,-8.],[-4.,4.]])
++    return float(np.sqrt(np.trace(J@covariance@J.T))/abs((-10-20j)/r))
++
++
++def match_split(target,r,initial):
++    controls=np.array(initial,dtype=float)
++    for _ in range(15):
++        diff=squared_split(*controls,r)-target
++        if abs(diff)<1e-11: return controls
++        J=control_jacobian(r,*controls)
++        controls-=np.linalg.solve(J,[diff.real,diff.imag])
++    raise RuntimeError('Local splitting-matching iteration did not converge')
++
++
++def discriminant_error_bound(A,delta_A):
++    N=A-np.trace(A)*np.eye(2)/2
++    e=np.linalg.norm(delta_A,'fro')
++    return float(4*np.linalg.norm(N,'fro')*e+2*e*e)
++
++
++def main():
++    model=Model(sx-1j*np.diag([1,0]),[[1/np.sqrt(2)],[0]],[1],name='singular-loss EP')
++    M=1+np.sqrt(2);c=response_constants(model,M)
++    grid=np.r_[np.linspace(-30,30,1201),-np.geomspace(31,1e6,80),np.geomspace(31,1e6,80)]
++    scans=[]
++    for r in [30.,100.,300.,1000.]:
++        maxdiff=maxFdiff=maxPdiff=0.
++        for w in grid:
++            X0=np.linalg.inv(w*np.eye(2)-model.A0)
++            X=np.linalg.inv(w*np.eye(2)-model.B-model.Sigma(w,r))
++            assert np.linalg.norm(X0,2)<=M+1e-12
++            maxdiff=max(maxdiff,np.linalg.norm(X-X0,2))
++            F,Fp=qfi(model,r,w);Fi,Fpi=qfi(model,np.inf,w)
++            maxFdiff=max(maxFdiff,abs(F-Fi));maxPdiff=max(maxPdiff,abs(Fp-Fpi))
++        assert r>=c['r0'] and maxdiff<=c['C']/r
++        assert maxFdiff<=48*.25*c['K']**2*c['C']/r
++        assert maxPdiff<=64*.25*c['K']**3*c['C']/r
++        scans.append({'r':r,'r_times_grid_max_response_error':float(r*maxdiff),
++                      'r_times_grid_max_QFI_error':float(r*maxFdiff),
++                      'r_times_grid_max_port_FI_error':float(r*maxPdiff),
++                      'largest_full_pole_imaginary_part':float(np.linalg.eigvals(model.full(r)).imag.max())})
++    calibration=[]
++    for r in [30.,100.,300.,1000.]:
++        J=joint_jacobian(r)
++        mimic=np.linalg.solve(J[:,:2],J[:,2])
++        calibration.append({'r':r,'joint_jacobian':J.tolist(),'rank':int(np.linalg.matrix_rank(J,tol=1e-6)),
++                            'equivalent_control_shift_per_epsilon':mimic.tolist(),
++                            'normalized_null_direction':[-float(mimic[0]),-float(mimic[1]),1.],
++                            '10pct_leading_sigma_d_if_eta_known':.5/r,
++                            '10pct_leading_sigma_eta_if_d_known':.25/r,
++                            '10pct_local_exact_sigma_d_if_eta_known':float(.1*abs(squared_split(-1,1,r))/np.linalg.norm(J[:,0])),
++                            '10pct_local_exact_sigma_eta_if_d_known':float(.1*abs(squared_split(-1,1,r))/np.linalg.norm(J[:,1]))})
++    target=squared_split(-1,1,100)
++    controls=match_split(target,110,[-1,1])
++    output={'assumptions':'Linear passive RWA, real positive P; vacuum coherent probe for QFI; squared splitting only for calibration.',
++            'singular_loss_example':{'certified_constants':c,'scans':scans,
++                'supremum_certificate':'||chi_inf(w)||=(sqrt(w^2+2)+1)/(w^2+1), decreasing with |w|; M=1+sqrt(2).'},
++            'E1_calibration':calibration,'finite_r_matching_example':{'reference_r':100,'new_r':110,'new_controls':controls.tolist(),
++                'target_split_squared':[float(target.real),float(target.imag)],'residual':float(abs(squared_split(*controls,110)-target))},
++            'limitations':'Grids check bounds; no device drift data, total photon budget, colored-noise or nonlinear QFI, global identifiability, or new Lean verification.'}
++    path=Path(__file__).resolve().parents[1]/'results/calibration_bounds.json'
++    path.write_text(json.dumps(output,indent=2)+'\n')
++    print(json.dumps(output,indent=2))
++
++
++if __name__=='__main__': main()
+--- /dev/null
++++ after/code/test_round5.py
+@@ -0,0 +1,90 @@
++"""Independent numerical checks of the round-5 response and calibration claims."""
++import importlib.util
++import unittest
++import numpy as np
++from fbep import Model, common_aux, sx
++
++
++class Round5Checks(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        spec = importlib.util.find_spec('calibration_bounds')
++        assert spec is not None, 'Round-5 bound/calibration implementation is not yet present'
++        import calibration_bounds
++        cls.cb = calibration_bounds
++
++    def test_singular_loss_EP_resolvent_and_QFI(self):
++        m = Model(sx-1j*np.diag([1,0]), [[1/np.sqrt(2)],[0]], [1])
++        M = 1+np.sqrt(2)
++        constants = self.cb.response_constants(m, M)
++        self.assertAlmostEqual(np.linalg.det(m.A0+1j*np.eye(2)).real, 0, places=12)
++        self.assertAlmostEqual(np.linalg.eigvalsh(np.diag([1,0])+m.S)[0], 0)
++        for r in [30.,100.,300.]:
++            for w in np.r_[np.linspace(-20,20,121), [-1e6,1e6]]:
++                X0 = np.linalg.inv(w*np.eye(2)-m.A0)
++                X = np.linalg.inv(w*np.eye(2)-m.B-m.Sigma(w,r))
++                self.assertLessEqual(np.linalg.norm(X0,2), M+1e-12)
++                self.assertLessEqual(np.linalg.norm(X-X0,2), constants['C']/r)
++                self.assertLessEqual(np.linalg.norm(X,2), constants['K'])
++                F, Fp = self.cb.qfi(m,r,w)
++                Fi, Fpi = self.cb.qfi(m,np.inf,w)
++                E = np.diag([.5,-.5])
++                L = np.diag([np.sqrt(2),0,np.sqrt(r)])
++                G = np.linalg.inv(w*np.eye(3)-m.full(r))
++                P = np.zeros((3,3),complex); P[:2,:2]=E
++                dS = -1j*L.T@G@P@G@L
++                self.assertAlmostEqual(F,4*np.vdot(dS[:,0],dS[:,0]).real,places=11)
++                self.assertLessEqual(abs(F-Fi),48*.25*constants['K']**2*constants['C']/r)
++                self.assertLessEqual(abs(Fp-Fpi),64*.25*constants['K']**3*constants['C']/r)
++
++    def test_dark_mode_is_outside_finite_M_hypothesis(self):
++        m = Model(-1j*np.diag([1,0]), [[1/np.sqrt(2)],[0]], [1])
++        self.assertEqual(np.linalg.det(m.A0),0)
++        with self.assertRaises(ValueError): self.cb.response_constants(m,np.inf)
++        # A common exact dark pole does not make every projected observable singular.
++        w=.7; r=100.; bright=Model(np.diag([-1j,w]),[[1/np.sqrt(2)],[0]],[1])
++        self.assertAlmostEqual(np.linalg.det(w*np.eye(2)-bright.A0),0)
++        projected=1/(w-bright.B[0,0]-bright.Sigma(w,r)[0,0])
++        projected_inf=1/(w-bright.A0[0,0])
++        self.assertTrue(np.isfinite(projected))
++        self.assertLess(abs(projected-projected_inf),1/r)
++
++
++    def test_E1_calibration_jacobian_from_independent_differences(self):
++        h=1e-6
++        def disc(d,eta):
++            A=common_aux(d,eta).A0
++            return np.trace(A)**2-4*np.linalg.det(A)
++        cols=[]
++        for dd,de in [(h,0),(0,h)]:
++            a=(disc(-1+dd,1+de)-disc(-1-dd,1-de))/(2*h)
++            cols.append([a.real,a.imag])
++        J=np.array(cols).T
++        np.testing.assert_allclose(J,[[-2,-8],[-4,4]],atol=2e-9)
++        np.testing.assert_allclose(self.cb.control_jacobian(np.inf),J,atol=2e-9)
++        cov=np.diag([.003**2,.001**2])
++        self.assertAlmostEqual(self.cb.calibration_rms(cov,100),100*np.sqrt(.003**2+4*.001**2)/5,places=12)
++        correlated=np.array([[.003**2,1e-6],[1e-6,.001**2]])
++        expected=np.sqrt(np.trace(J@correlated@J.T))/abs((-10-20j)/100)
++        self.assertAlmostEqual(self.cb.calibration_rms(correlated,100),expected,places=10)
++
++    def test_finite_bandwidth_splitting_is_locally_confounded(self):
++        target=self.cb.squared_split(-1,1,100)
++        controls=self.cb.match_split(target,110,[-1,1])
++        self.assertGreater(np.linalg.norm(controls-[-1,1]),1e-4)
++        self.assertLess(abs(self.cb.squared_split(*controls,110)-target),1e-9)
++        J=self.cb.joint_jacobian(100)
++        self.assertEqual(np.linalg.matrix_rank(J,tol=1e-6),2)
++        v=J[:,2]
++        self.assertLess(np.linalg.norm(v-J[:,:2]@np.linalg.solve(J[:,:2],v)),1e-10)
++
++    def test_discriminant_error_bound_against_direct_determinants(self):
++        rng=np.random.default_rng(20261129)
++        for _ in range(50):
++            A=rng.normal(size=(2,2))+1j*rng.normal(size=(2,2))
++            da=.03*(rng.normal(size=(2,2))+1j*rng.normal(size=(2,2)))
++            disc=lambda x: np.trace(x)**2-4*np.linalg.det(x)
++            self.assertLessEqual(abs(disc(A+da)-disc(A)),self.cb.discriminant_error_bound(A,da)+1e-12)
++
++
++if __name__=='__main__': unittest.main(verbosity=2)
+--- /dev/null
++++ after/results/calibration_bounds.json
+@@ -0,0 +1,176 @@
++{
++  "assumptions": "Linear passive RWA, real positive P; vacuum coherent probe for QFI; squared splitting only for calibration.",
++  "singular_loss_example": {
++    "certified_constants": {
++      "M": 2.414213562373095,
++      "a": 1.9999999999999996,
++      "b": 6.82842712474619,
++      "r0": 27.313708498984752,
++      "C": 65.94112549695426,
++      "K": 4.82842712474619
++    },
++    "scans": [
++      {
++        "r": 30.0,
++        "r_times_grid_max_response_error": 0.999898827076536,
++        "r_times_grid_max_QFI_error": 2.597476705144972,
++        "r_times_grid_max_port_FI_error": 1.2832525207793588,
++        "largest_full_pole_imaginary_part": -0.7903375199461614
++      },
++      {
++        "r": 100.0,
++        "r_times_grid_max_response_error": 0.9999500037496787,
++        "r_times_grid_max_QFI_error": 2.632972188961036,
++        "r_times_grid_max_port_FI_error": 1.3117653862008805,
++        "largest_full_pole_imaginary_part": -0.8751391100248888
++      },
++      {
++        "r": 300.0,
++        "r_times_grid_max_response_error": 0.9999944444907017,
++        "r_times_grid_max_QFI_error": 2.6430816536238577,
++        "r_times_grid_max_port_FI_error": 1.3199600693609925,
++        "largest_full_pole_imaginary_part": -0.9242978021482586
++      },
++      {
++        "r": 1000.0,
++        "r_times_grid_max_response_error": 0.9999995000003479,
++        "r_times_grid_max_QFI_error": 2.6466161070857197,
++        "r_times_grid_max_port_FI_error": 1.3228330700867375,
++        "largest_full_pole_imaginary_part": -0.957153752785318
++      }
++    ],
++    "supremum_certificate": "||chi_inf(w)||=(sqrt(w^2+2)+1)/(w^2+1), decreasing with |w|; M=1+sqrt(2)."
++  },
++  "E1_calibration": [
++    {
++      "r": 30.0,
++      "joint_jacobian": [
++        [
++          -2.1817531081547155,
++          -8.968209357157473,
++          -22.269203026314965
++        ],
++        [
++          -4.484104678526001,
++          4.3635062176416985,
++          -42.943814202850426
++        ]
++      ],
++      "rank": 2,
++      "equivalent_control_shift_per_epsilon": [
++        9.697515590486828,
++        0.1239509695995598
++      ],
++      "normalized_null_direction": [
++        -9.697515590486828,
++        -0.1239509695995598,
++        1.0
++      ],
++      "10pct_leading_sigma_d_if_eta_known": 0.016666666666666666,
++      "10pct_leading_sigma_eta_if_d_known": 0.008333333333333333,
++      "10pct_local_exact_sigma_d_if_eta_known": 0.021653500386017637,
++      "10pct_local_exact_sigma_eta_if_d_known": 0.010826750192273105
++    },
++    {
++      "r": 100.0,
++      "joint_jacobian": [
++        [
++          -2.043881350446974,
++          -8.185670200780425,
++          -12.382682845507585
++        ],
++        [
++          -4.092835101368596,
++          4.0877627004096135,
++          -23.898058726906644
++        ]
++      ],
++      "rank": 2,
++      "equivalent_control_shift_per_epsilon": [
++        5.882795069699892,
++        0.04385074224128249
++      ],
++      "normalized_null_direction": [
++        -5.882795069699892,
++        -0.04385074224128249,
++        1.0
++      ],
++      "10pct_leading_sigma_d_if_eta_known": 0.005,
++      "10pct_leading_sigma_eta_if_d_known": 0.0025,
++      "10pct_local_exact_sigma_d_if_eta_known": 0.005357628485216591,
++      "10pct_local_exact_sigma_eta_if_d_known": 0.002678814243184195
++    },
++    {
++      "r": 300.0,
++      "joint_jacobian": [
++        [
++          -2.013743545091831,
++          -8.055932437450036,
++          -10.714744702676471
++        ],
++        [
++          -4.02796622119561,
++          4.027487088104075,
++          -21.154409373225214
++        ]
++      ],
++      "rank": 2,
++      "equivalent_control_shift_per_epsilon": [
++        5.2656659763692275,
++        0.01378410668354793
++      ],
++      "normalized_null_direction": [
++        -5.2656659763692275,
++        -0.01378410668354793,
++        1.0
++      ],
++      "10pct_leading_sigma_d_if_eta_known": 0.0016666666666666668,
++      "10pct_leading_sigma_eta_if_d_known": 0.0008333333333333334,
++      "10pct_local_exact_sigma_d_if_eta_known": 0.0017042962829825644,
++      "10pct_local_exact_sigma_eta_if_d_known": 0.000852148141997425
++    },
++    {
++      "r": 1000.0,
++      "joint_jacobian": [
++        [
++          -2.0040362728904886,
++          -8.01622688700234,
++          -10.207032990414145
++        ],
++        [
++          -4.008113440857365,
++          4.008072542720751,
++          -20.33329139686235
++        ]
++      ],
++      "rank": 2,
++      "equivalent_control_shift_per_epsilon": [
++        5.077073792239085,
++        0.004040922379314675
++      ],
++      "normalized_null_direction": [
++        -5.077073792239085,
++        -0.004040922379314675,
++        1.0
++      ],
++      "10pct_leading_sigma_d_if_eta_known": 0.0005,
++      "10pct_leading_sigma_eta_if_d_known": 0.00025,
++      "10pct_local_exact_sigma_d_if_eta_known": 0.0005033254773046398,
++      "10pct_local_exact_sigma_eta_if_d_known": 0.00025166273855794835
++    }
++  ],
++  "finite_r_matching_example": {
++    "reference_r": 100,
++    "new_r": 110,
++    "new_controls": [
++      -0.9946851762068009,
++      1.0000407078706048
++    ],
++    "target_split_squared": [
++      -0.11130359191366256,
++      -0.21837073476052396
++    ],
++    "residual": 4.878846786041263e-15
++  },
++  "limitations": "Grids check bounds; no device drift data, total photon budget, colored-noise or nonlinear QFI, global identifiability, or new Lean verification."
++}
+--- /dev/null
++++ after/ROUND5_REPRODUCIBILITY.txt
+@@ -0,0 +1,33 @@
++Iteration 5 reproducibility (2026-11-29)
++
++Authoritative manuscript: paper.tex (English). The earlier Chinese manuscript is not included as an updated translation.
++
++New numerical checks need Python 3 and NumPy only:
++  python3 code/test_round5.py
++  python3 code/calibration_bounds.py
++The second command writes results/calibration_bounds.json. All rates are in J units. The input M to response_constants must be a certified full-real-axis resolvent upper bound. The singular-loss example uses an exact analytical norm certificate. Frequency grids test, but do not certify, the supremum. Calibration checks concern the complex squared splitting, not equality of full spectra or global identifiability.
++
++All unit tests:
++  python3 -m unittest discover -s code -p 'test_*.py' -v
++
++Original 208 checks (plotting scripts need NumPy and Matplotlib):
++  python3 code/verify_all.py
++  python3 code/proof_checks.py
++  python3 code/extensions.py
++  python3 code/noise_sensing.py
++  python3 code/robustness.py
++The numerical portions were rerun in this iteration via run_round5_numerics.py with plotting blocks omitted because Matplotlib is unavailable in the execution runtime. Figures are retained from earlier versions. This wrapper must be run from the root of the complete chat workspace, whose work/iteration-05 path it uses; direct commands above are the portable reproduction route for this package.
++
++The isospectral check was rerun:
++  python3 code/identifiability_check.py
++The earlier 1600-fit Monte Carlo and full fourth-round Kerr/dephasing cutoff scans were not rerun. Their result files are retained as prior results, not newly executed studies. The new response theorem does not cover nonlinear, non-RWA or dephasing output-state QFI. No measured drift levels or total incident-photon budget are supplied.
++
++Build with REVTeX4-2 and BibTeX:
++  pdflatex paper.tex
++  bibtex paper
++  pdflatex paper.tex
++  pdflatex paper.tex
++
++References are unchanged in round 5. The new resolvent and calibration derivations are elementary arguments in the manuscript and are not claimed as part of the existing Lean verification. The source package contains lean-source/ for earlier proofs; its cached Mathlib build is excluded. The Lean kernel was not rerun in round 5.
++
++For the earlier formal proofs, after installing the pinned Lean toolchain and fetching Mathlib dependencies, run lake build and lake env lean Axioms.lean from lean-source/. These commands were not executed in round 5.
+--- /dev/null
++++ after/ROUND5_REPORT.txt
+@@ -0,0 +1,45 @@
++第五轮迭代报告（2026-11-29）
++
++本轮范围：核对第四轮及随后参考文献更新后的英文稿，集中处理响应界的适用范围和控制误差的可辨识性。完成检查、修改、改进和复核后停止，等待用户授权下一轮。本轮没有宣称所有物理扩展均已验证。
++
++一、本轮发现的问题及修改
++
++1. 暗模段落的表述过强，已纠正。
++前稿说实轴暗模存在时“不存在一致界”，容易被理解为任何观测量或响应差都不能有界。这不是一般成立的结论：两个模型中相同的暗模极点贡献可能抵消，可观测的耗散子空间仍可有有限响应。本轮明确区分完整预解式的奇点、响应差中的抵消和投影可观测量。新增检查在暗模频率直接计算有限的亮模投影响应，说明为何不能从完整响应奇点推导所有读出必然奇异。
++
++2. 非严格正耗散情形原来只有说明，没有覆盖性的误差界，现已补充证明。
++既有显式常数要求 D>0，或改用 D+S>0；这排除了 D+S 奇异但通过 Hamiltonian 耦合仍完全衰减的常见情形。该缺口不是主展开定理错误。
++本轮设 M 为整个实轴上 Markov 预解式谱范数的认证上界，a=4||V||²/rho_min²，b=1+||A0||M。利用 |omega| ||chi_inf||<=b、精确预解式分解与 Neumann 估计，证明 r>=2ab 时 ||chi_r||<=2M，sup||chi_r-chi_inf||<=2abM/r。无实轴暗模保证某个有限 M 存在；参数族的一致结论仍须有一致 M，不能仅凭逐点稳定性推出。
++对原相干探针、真空或同占据热输入、固定线性振幅损耗和 Hamiltonian 参数的 QFI 证明，代入 K_M=2M、C_M=2abM 即得同样的 O(1/r) 误差界。没有把它延伸到 Kerr、相位退相干或非 RWA 量子噪声。
++给出解析认证算例 h=sigma_x，D=diag(1,0)，V=(1/sqrt(2),0)^T，P=1，S=diag(1,0)。它在 -i 有 Markov EP，尽管 D+S 奇异。其预解式范数精确为 (sqrt(omega²+2)+1)/(omega²+1)，所以 M=1+sqrt(2)，r_M=27.3137085，C_M=65.9411255。在 r=30、100、300、1000 上，有限频率网格得到的 r*最大响应差分别约为0.99990、0.99995、0.99999、1.00000，均小于解析上界。网格只核对不等式，不能单独认证整个实轴的上确界。
++
++3. 仅有读出随机噪声分析不足以支持带宽归因，现已增加校准误差预算和局部不可辨识反例。
++在 E1 的名义 Markov EP 附近，令 u=d+1，v=eta-1，有 Delta=(-10-20i)/r+(-2-4i)u+(-8+4i)v+高阶项。有限带宽首阶项与 u=5/r 的失谐误差完全相同。对零均值控制误差，平方分裂的相对 RMS 污染为 r*sqrt(sigma_d²+4 sigma_eta²)/5；相关误差的交叉项在这个 E1 首阶 Jacobian 中恰为零，但系统偏差必须另行计入。
++若目标是在 r=100 时把这部分平方分裂误差限制在10%，分别只考虑一个未知控制误差，首阶要求 sigma_d<=0.005 或 sigma_eta<=0.0025。完整模型局部导数给出0.00535763和0.00267881。J/(2pi)=1 MHz时，约对应失谐5.4 kHz，或振幅损耗不平衡参数2.7 kHz。这些是所需校准精度，不是实测器件漂移；10%指复平方分裂Delta，不是极点距离。
++更强的局部结论是：只测一个复Delta，同时允许带宽和两个控制漂移未知，Jacobian最多秩2，带宽不能单独辨认。控制Jacobian可逆时，隐函数定理保证可用两个控制误差补偿带宽变化。直接计算给出 (r,d,eta)=(100,-1,1) 与 (110,-0.9946851762068009,1.0000407078706048) 的Delta相同，数值残差约4.88e-15。没有声称这两个系统的完整频谱或极点中心也相同。
++正文相应澄清：原单参数QFI以其他参数已知为条件；它不自动成为含未知漂移的多参数统计模型的精度保证。反例并不否定已经独立校准参数的实验，只说明平方分裂自身不足以排除漂移。
++
++4. 增加通用误差预算，并修正复现说明的过时信息。
++对2x2有效生成元，证明 |4q(A+deltaA)-4q(A)|<=4||N_A||_F||deltaA||_F+2||deltaA||_F²。它把校准误差直接连接到判别式误差；原始器件参数误差必须先传播到有效生成元，不能直接将本式当作原始电路的误差保证。
++更新README中旧页数、中文稿状态、形式化范围和不同温输入的局限。明确新增证明未包含在既有59条Lean结果中。参考文献保持33条，未新增或删除条目；本轮内容是文中直接给出的矩阵估计和误差传播，不以新增引用代替证明。另复核了既有Lau–Clerk 2018正式页面，其用途仍是一般量子传感噪声背景，不作为本轮控制漂移反例的来源：https://www.nature.com/articles/s41467-018-06477-7。
++
++二、本轮实际执行的验证
++
++重新执行原有208项数值/精确代数检查：verify_all 74项、proof_checks 49项、extensions 41项、noise_sensing 25项、robustness 19项，全部通过。
++执行全部15项unittest，其中此前10项和新增5项全部通过。新增检查包括奇异损耗EP的响应与完整散射矩阵QFI核对、暗模假设与有限投影反例、独立有限差分控制Jacobian、有限带宽平方分裂补偿反例，以及50组复矩阵扰动的判别式界核对。
++新脚本calibration_bounds.py完整执行，输出results/calibration_bounds.json；等谱反例脚本identifiability_check.py重新执行通过。
++重新运行BibTeX及LaTeX，最终16页，33个正文引用键全部匹配33个文献条目。最终无未解析引用、overfull或LaTeX错误；保留既有REVTeX/超链接宏包样式警告。检查全篇缩略图以及新增响应、校准与证明段落所在页面。
++将最终源码包解压到独立临时目录后，全部15项回归测试和新计算脚本再次运行通过，验证核心复现不依赖原项目路径。源码包包含58个成员，包括原形式化证明的源文件与构建配置，不含Mathlib缓存。
++当前运行环境没有Matplotlib，原有计算脚本通过省略绘图段执行数值部分，原图保留。该临时执行包装脚本一并归档；可移植复现方式仍为安装requirements后直接运行原始脚本。
++
++编译环境补充记录：更新原项目后，原目录自动触发XeTeX单次编译，随后在原目录直接重复XeTeX/pdfTeX也出现引用告警，原因尚未查明；相同源码在隔离工作目录完成BibTeX和多遍pdfTeX后无未解析引用或overfull。最终交付PDF、原项目paper.pdf和“循环/当前版本/paper.pdf”均采用该隔离目录验证结果，并以逐字节校验确认一致。没有以原目录编译进程的退出码代替引用完整性检查。原目录尝试的日志保留在“循环/过程文件/iteration-05/”供追溯。
++
++三、尚未解决或本轮未重新验证的内容
++
++没有实验漂移测量、总入射光子成本、独立校准协议的实测验证或完整器件浴谱。因此校准容差不是器件可达性的证明。
++非RWA、Kerr及有色相位噪声的统一输出态QFI仍未建立，耦合系统的一般有色噪声也未求解。第四轮的条件化物理模型结果保留其原适用范围。
++未重新运行第二轮1600次Monte Carlo、第四轮完整Kerr截断扫描或Lean内核；旧结果按来源保留，不当作本轮新执行结果。
++中文稿尚未同步第四、第五轮及其间的参考文献更新；作者、单位、致谢占位内容仍待作者提供。
++本轮未发现推翻核心平方根展开判据或Delta_2公式的新反例，但数值检查不替代其解析证明，也不等于对任意真实器件的全面认证。
++
++本轮结束。只有用户明确确认后才开始第六轮。

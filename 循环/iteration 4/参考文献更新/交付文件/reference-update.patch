@@ -1,0 +1,75 @@
+--- before/paper.tex
++++ after/paper.tex
+@@ -440,7 +440,7 @@
+ 
+ \subsection{Kerr response and phase noise}\label{app:nonlinear}
+ 
+-To separate amplitude damping from phase noise, consider the explicit RWA master equation
++The coherently driven dissipative Kerr cavity is a standard quantum-optical model of nonlinear response~\cite{DrummondWalls1980}. To separate amplitude damping from phase noise, consider the explicit RWA master equation
+ \begin{equation}
+ \begin{aligned}
+  \dot\rho={}&-i[H_{\rm quad}+H_K+H_f,\rho]\\
+@@ -478,7 +478,7 @@
+ \end{equation}
+ At $f/J=0.2$, $\kappa/J=1$, $\gamma_\phi/J=0.3$, the master equation yields $\alpha=0.153846$, $\langle n\rangle=0.0307692$ and an incoherent population $0.00710059$. Replacing phase noise by amplitude loss would reproduce $\alpha$ but incorrectly predict a coherent state. Equation~\eqref{eq:phaseincoherent} quantifies a state-moment difference, not a QFI correction; computing sensing precision with phase noise requires the actual output correlations or state.
+ 
+-Finally, a constant $\Phi$ is a white-noise assumption. For a free mode with stationary, zero-mean classical Gaussian frequency noise of covariance $(\gamma_\phi/\tau_\phi)e^{-|t|/\tau_\phi}$, averaging the random phase gives
++Finally, a constant $\Phi$ is a white-noise assumption. Random-frequency modulation and its spectral consequences are described by stochastic line-shape theory~\cite{Kubo1969}. For a free mode with stationary, zero-mean classical Gaussian frequency noise of covariance $(\gamma_\phi/\tau_\phi)e^{-|t|/\tau_\phi}$, averaging the random phase gives
+ \begin{equation}
+  \langle a(t)\rangle=a(0)
+  e^{-\kappa t-\gamma_\phi[t-\tau_\phi(1-e^{-t/\tau_\phi})]},
+@@ -541,7 +541,7 @@
+ 
+ \subsection{Proof of Proposition~\ref{prop:noise}}
+ 
+-\textit{Two standard facts.} (a) For a multimode coherent state in which a parameter $\theta$ enters only the displacement $\boldsymbol\alpha(\theta)$, the QFI is $4\|\partial_\theta\boldsymbol\alpha\|^2$. (b) For uncorrelated displaced thermal states with identical, parameter-independent occupation $\bar n$, the QFI is divided by $2\bar n+1$. The proof consists in checking that the output satisfies these conditions and evaluating $\partial_\delta\boldsymbol\alpha$.
++\textit{Two standard facts.} We use the Gaussian-state QFI formulas derived from Gaussian fidelity~\cite{Banchi2015}. (a) For a multimode coherent state in which a parameter $\theta$ enters only the displacement $\boldsymbol\alpha(\theta)$, the QFI is $4\|\partial_\theta\boldsymbol\alpha\|^2$. (b) For uncorrelated displaced thermal states with identical, parameter-independent occupation $\bar n$, the QFI is divided by $2\bar n+1$. The proof consists in checking that the output satisfies these conditions and evaluating $\partial_\delta\boldsymbol\alpha$.
+ 
+ 
+ \textit{Step 1: unitarity.} Let $\Gamma=LL^T$ and $G=(\omega-A_r)^{-1}$. Since $A_r=H-\tfrac{i}{2}\Gamma$, we have $G^{-1}-G^{-\dagger}=i\Gamma$, and therefore
+@@ -573,7 +573,7 @@
+ 
+ \textit{Step 6: thermal inputs.} If every channel carries thermal noise with the same occupation $\bar n$, the output covariance is $(\bar n+\tfrac12)SS\dg=(\bar n+\tfrac12)\mathbb 1$ by Eq.~\eqref{eq:unitary}. The output modes are thus uncorrelated displaced thermal states with identical, $\delta$-independent occupation, and fact (b) applies. If the occupations differ, the covariance depends on $\delta$ and this simple form no longer holds.
+ 
+-\textit{Unequal temperatures, Eq.~\eqref{eq:fdisp}.} For a Gaussian state the QFI is the sum of a covariance term and the displacement term $4\,\partial\boldsymbol\alpha\dg\,C^{-1}\partial\boldsymbol\alpha$, where $C=S\,\mathrm{diag}(\nu_c)\,S\dg$ is the output covariance in units of the vacuum; only the latter depends on $|\alpha|^2$. Since $S$ is unitary, $C^{-1}=S\,\mathrm{diag}(\nu_c^{-1})\,S\dg$. Using $S\dg=\mathbb 1+iL^TG\dg L$ and Eq.~\eqref{eq:unitary} one finds $S\dg\partial_\delta S\,e_p=-iL^TG\dg(w\oplus0)$, so that
++\textit{Unequal temperatures, Eq.~\eqref{eq:fdisp}.} For a Gaussian state~\cite{Banchi2015}, the QFI is the sum of a covariance term and the displacement term $4\,\partial\boldsymbol\alpha\dg\,C^{-1}\partial\boldsymbol\alpha$, where $C=S\,\mathrm{diag}(\nu_c)\,S\dg$ is the output covariance in units of the vacuum; only the latter depends on $|\alpha|^2$. Since $S$ is unitary, $C^{-1}=S\,\mathrm{diag}(\nu_c^{-1})\,S\dg$. Using $S\dg=\mathbb 1+iL^TG\dg L$ and Eq.~\eqref{eq:unitary} one finds $S\dg\partial_\delta S\,e_p=-iL^TG\dg(w\oplus0)$, so that
+ \begin{equation*}
+   F_{\rm disp}=4|\alpha|^2(w\oplus0)\dg G\,L\,\mathrm{diag}(\nu_c^{-1})\,L^TG\dg(w\oplus0).
+ \end{equation*}
+--- before/refs.bib
++++ after/refs.bib
+@@ -81,10 +81,6 @@
+   journal = {Adv. Quantum Technol.}, volume = {9}, pages = {e70277}, year = {2026},
+   doi = {10.1002/qute.70277}}
+ 
+-@misc{Ali2026,
+-  author = {Ali, Asad and Kuniyil, H. and Hussain, M. I. and Rahim, M. T. and Al-Kuwari, Saif and Quach, James Q.},
+-  title = {Reservoir-independent lossless charging and protected storage of an open quantum battery},
+-  note = {arXiv:2606.27403}, year = {2026}}
+ 
+ @misc{Chen2026,
+   author = {Chen, Yusui and Liu, Hang and Xiong, Kaiqi and Ding, Quanzhen and Guo, Eric},
+@@ -173,3 +169,23 @@
+   title = {Dissipation and ultrastrong coupling in circuit {QED}},
+   journal = {Phys. Rev. A}, volume = {84}, pages = {043832}, year = {2011},
+   doi = {10.1103/PhysRevA.84.043832}}
++
++@article{Banchi2015,
++  author = {Banchi, Leonardo and Braunstein, Samuel L. and Pirandola, Stefano},
++  title = {Quantum fidelity for arbitrary {G}aussian states},
++  journal = {Phys. Rev. Lett.}, volume = {115}, pages = {260501}, year = {2015},
++  doi = {10.1103/PhysRevLett.115.260501}}
++
++@article{DrummondWalls1980,
++  author = {Drummond, P. D. and Walls, D. F.},
++  title = {Quantum theory of optical bistability. {I}. {N}onlinear polarisability model},
++  journal = {J. Phys. A: Math. Gen.}, volume = {13}, pages = {725--741}, year = {1980},
++  doi = {10.1088/0305-4470/13/2/034}}
++
++@incollection{Kubo1969,
++  author = {Kubo, Ryogo},
++  title = {A stochastic theory of line shape},
++  booktitle = {Stochastic Processes in Chemical Physics},
++  series = {Advances in Chemical Physics}, volume = {15},
++  editor = {Shuler, K. E.}, publisher = {Wiley}, year = {1969},
++  doi = {10.1002/9780470143605.ch6}}

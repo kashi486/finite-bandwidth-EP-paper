@@ -1,0 +1,896 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./paper.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(/usr/local/texlive/2026/texmf-dist/tex/latex/revtex/revtex4-2.cls
+Document Class: revtex4-2 2022/06/05 4.2f (https://journals.aps.org/revtex/ for
+ documentation)
+ltxutil[2022/06/05 4.2f utilities package (portions licensed from W. E. Baxter 
+web at superscript.com)]
+ltxfront[2022/06/05 4.2f frontmatter package (AO,DPC,MD)]
+ltxgrid[2022/06/05 4.2f page grid package (portions licensed from W. E. Baxter 
+web at superscript.com)]
+(/usr/local/texlive/2026/texmf-dist/tex/latex/revtex/aps4-2.rtx)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/revtex/aps10pt4-2.rtx)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/textcase/textcase.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/url/url.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/natbib/natbib.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/revtex/revsymb4-2.sty))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amscls/amsthm.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/tools/bm.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/iftex.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/gettitlestring/gettitlestring.s
+ty (/usr/local/texlive/2026/texmf-dist/tex/latex/kvoptions/kvoptions.sty))
+
+Package nameref Warning: The definition of \label has changed! 
+(nameref)                Check your packages! 
+(nameref)                Replacing it with the kernel definition on input line 
+161.
+
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/local/texlive/2026/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+)))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(./paper.aux)
+(/usr/local/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/color.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(./paper.out) (./paper.out)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd)
+
+Package natbib Warning: Citation `ElGanainy2018' on page 1 undefined on input l
+ine 30.
+
+
+Package natbib Warning: Citation `Ozdemir2019' on page 1 undefined on input lin
+e 30.
+
+
+Package natbib Warning: Citation `MiriAlu2019' on page 1 undefined on input lin
+e 30.
+
+
+Package natbib Warning: Citation `Heiss2012' on page 1 undefined on input line 
+30.
+
+
+Package natbib Warning: Citation `MetelmannClerk2015' on page 1 undefined on in
+put line 30.
+
+
+Package natbib Warning: Citation `Zhang2025' on page 1 undefined on input line 
+30.
+
+
+Package natbib Warning: Citation `Garraway1997' on page 1 undefined on input li
+ne 32.
+
+
+Package natbib Warning: Citation `Tamascelli2018' on page 1 undefined on input 
+line 32.
+
+
+Package natbib Warning: Citation `Shen2026' on page 1 undefined on input line 3
+2.
+
+
+Package natbib Warning: Citation `Lin2025' on page 1 undefined on input line 32
+.
+
+
+Package natbib Warning: Citation `Longhi2026' on page 1 undefined on input line
+ 32.
+
+
+Package natbib Warning: Citation `Wilkey2023' on page 1 undefined on input line
+ 32.
+
+
+Package natbib Warning: Citation `Holst2026' on page 1 undefined on input line 
+32.
+
+
+Package natbib Warning: Citation `Chen2026' on page 1 undefined on input line 3
+2.
+
+
+Package natbib Warning: Citation `ZhangPRL2025' on page 1 undefined on input li
+ne 32.
+
+
+Package natbib Warning: Citation `GhoshBhattacharya2026' on page 1 undefined on
+ input line 32.
+
+
+Package natbib Warning: Citation `Mastiukova2026' on page 1 undefined on input 
+line 32.
+
+
+Package natbib Warning: Citation `Egusquiza2013' on page 1 undefined on input l
+ine 34.
+
+
+Package natbib Warning: Citation `Sanz2015' on page 1 undefined on input line 3
+4.
+
+
+Package natbib Warning: Citation `Lidskii1966' on page 1 undefined on input lin
+e 34.
+
+
+Package natbib Warning: Citation `Moro1997' on page 1 undefined on input line 3
+4.
+
+
+Package natbib Warning: Citation `Kato' on page 1 undefined on input line 34.
+
+
+LaTeX Warning: Reference `sec:restore' on page 1 undefined on input line 34.
+
+
+LaTeX Warning: Reference `sec:platforms' on page 1 undefined on input line 35.
+
+
+LaTeX Warning: Reference `sec:conclusion' on page 1 undefined on input line 35.
+
+
+
+Underfull \hbox (badness 1708) in paragraph at lines 34--36
+\OT1/cmr/bx/n/10 ? \OT1/cmr/m/n/10 ] and Lid-skii's per-tur-ba-tion the-ory for
+ Jor-
+
+Underfull \hbox (badness 1354) in paragraph at lines 34--36
+\OT1/cmr/m/n/10 dan blocks [\OT1/cmr/bx/n/10 ? ? ? \OT1/cmr/m/n/10 ] to the pas
+-sive finite-
+
+LaTeX Warning: Reference `fig:schem' on page 1 undefined on input line 40.
+
+[1{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
+
+LaTeX Warning: Reference `eq:model' on page 2 undefined on input line 46.
+
+
+LaTeX Warning: Reference `eq:model' on page 2 undefined on input line 46.
+
+
+LaTeX Warning: Reference `app:nonlinear' on page 2 undefined on input line 46.
+
+
+LaTeX Warning: Reference `eq:model' on page 2 undefined on input line 68.
+
+
+LaTeX Warning: Reference `app:cr' on page 2 undefined on input line 68.
+
+
+LaTeX Warning: Reference `app:proofs' on page 2 undefined on input line 70.
+
+[2 <./figures/fig1_schematic.pdf>]
+
+LaTeX Warning: Reference `eq:model' on page 3 undefined on input line 88.
+
+
+LaTeX Warning: Reference `eq:riccati' on page 3 undefined on input line 93.
+
+
+LaTeX Warning: Reference `eq:riccati' on page 3 undefined on input line 98.
+
+
+LaTeX Warning: Reference `app:proofs' on page 3 undefined on input line 98.
+
+
+LaTeX Warning: Reference `lem:q' on page 3 undefined on input line 125.
+
+
+LaTeX Warning: Reference `app:proofs' on page 3 undefined on input line 125.
+
+
+LaTeX Warning: Reference `eq:aeff' on page 3 undefined on input line 132.
+
+
+LaTeX Warning: Reference `eq:qadd' on page 3 undefined on input line 132.
+
+
+LaTeX Warning: Reference `eq:qadd' on page 3 undefined on input line 144.
+
+
+LaTeX Warning: Reference `eq:delta2' on page 3 undefined on input line 144.
+
+
+Underfull \hbox (badness 2027) in paragraph at lines 143--145
+[] [] \OML/cmm/m/it/10 T  []\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 NT\OT1/cmr/m/n/10
+ )]$, and $\OML/cmm/m/it/10 q\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 TN\OT1/cmr/m/n/1
+0 ) = [] [](\OML/cmm/m/it/10 NT\OT1/cmr/m/n/10 )[]$, be-cause
+
+LaTeX Warning: Reference `eq:zerocontraction' on page 3 undefined on input line
+ 146.
+
+
+LaTeX Warning: Reference `eq:riccati' on page 3 undefined on input line 151.
+
+
+LaTeX Warning: Reference `eq:detuning' on page 3 undefined on input line 153.
+
+
+LaTeX Warning: Reference `eq:kappadetuned' on page 3 undefined on input line 15
+8.
+
+
+LaTeX Warning: Reference `app:num' on page 3 undefined on input line 158.
+
+[3]
+
+LaTeX Warning: Reference `app:proofs' on page 4 undefined on input line 168.
+
+
+LaTeX Warning: Reference `eq:riccati' on page 4 undefined on input line 171.
+
+
+LaTeX Warning: Reference `eq:aeff' on page 4 undefined on input line 171.
+
+
+LaTeX Warning: Reference `cor:uniform' on page 4 undefined on input line 176.
+
+
+LaTeX Warning: Reference `thm:unfold' on page 4 undefined on input line 181.
+
+
+LaTeX Warning: Reference `fig:unfold' on page 4 undefined on input line 181.
+
+
+LaTeX Warning: Reference `app:num' on page 4 undefined on input line 181.
+
+
+Underfull \hbox (badness 2790) in paragraph at lines 181--182
+[]\OT1/cmr/m/n/10 We il-lus-trate The-o-rem [] with three reser-voirs
+
+LaTeX Warning: Reference `eq:delta2' on page 4 undefined on input line 183.
+
+
+LaTeX Warning: Reference `cor:uniform' on page 4 undefined on input line 183.
+
+
+LaTeX Warning: Reference `thm:unfold' on page 4 undefined on input line 185.
+
+
+LaTeX Warning: Reference `fig:unfold' on page 4 undefined on input line 185.
+
+
+LaTeX Warning: Reference `eq:zerocontraction' on page 4 undefined on input line
+ 187.
+
+
+LaTeX Warning: Reference `thm:unfold' on page 4 undefined on input line 191.
+
+
+LaTeX Warning: Reference `thm:unfold' on page 4 undefined on input line 191.
+
+
+LaTeX Warning: Reference `thm:unfold' on page 4 undefined on input line 198.
+
+
+LaTeX Warning: Reference `eq:riccati' on page 4 undefined on input line 209.
+
+
+LaTeX Warning: Reference `thm:unfold' on page 4 undefined on input line 209.
+
+
+LaTeX Warning: Reference `eq:cross' on page 4 undefined on input line 209.
+
+
+LaTeX Warning: Reference `eq:cross' on page 4 undefined on input line 212.
+
+
+LaTeX Warning: Reference `fig:cross' on page 4 undefined on input line 212.
+
+[4 <./figures/fig2_unfolding.pdf>]
+
+Package natbib Warning: Citation `Wilkey2023' on page 5 undefined on input line
+ 238.
+
+
+LaTeX Warning: Reference `prop:cross' on page 5 undefined on input line 238.
+
+
+LaTeX Warning: Reference `sec:restore' on page 5 undefined on input line 238.
+
+
+LaTeX Warning: Reference `prop:sym' on page 5 undefined on input line 238.
+
+
+LaTeX Warning: Reference `prop:cross' on page 5 undefined on input line 242.
+
+
+LaTeX Warning: Reference `prop:cross' on page 5 undefined on input line 242.
+
+
+LaTeX Warning: Reference `fig:resp' on page 5 undefined on input line 259.
+
+
+Package natbib Warning: Citation `GhoshBhattacharya2026' on page 5 undefined on
+ input line 259.
+
+
+LaTeX Warning: Reference `eq:restore' on page 5 undefined on input line 259.
+
+
+Package natbib Warning: Citation `Wiersig2014' on page 5 undefined on input lin
+e 270.
+
+
+LaTeX Warning: Reference `app:proofs' on page 5 undefined on input line 279.
+
+
+LaTeX Warning: Reference `fig:resp' on page 5 undefined on input line 279.
+
+
+LaTeX Warning: Reference `sec:platforms' on page 5 undefined on input line 279.
+
+
+
+Package natbib Warning: Citation `Mastiukova2026' on page 5 undefined on input 
+line 279.
+
+[5]
+
+LaTeX Warning: Reference `eq:respbound' on page 6 undefined on input line 281.
+
+
+LaTeX Warning: Reference `app:proofs' on page 6 undefined on input line 281.
+
+
+LaTeX Warning: Reference `eq:respbound' on page 6 undefined on input line 281.
+
+
+LaTeX Warning: Reference `eq:resolventbound' on page 6 undefined on input line 
+302.
+
+
+LaTeX Warning: Reference `app:proofs' on page 6 undefined on input line 302.
+
+[6 <./figures/fig3_crossover_sensing.pdf> <./figures/fig4_restoration_response.
+pdf>]
+
+LaTeX Warning: Reference `fig:cross' on page 7 undefined on input line 314.
+
+
+LaTeX Warning: Reference `prop:noise' on page 7 undefined on input line 317.
+
+
+LaTeX Warning: Reference `app:nonlinear' on page 7 undefined on input line 317.
+
+
+
+LaTeX Warning: Reference `eq:respbound' on page 7 undefined on input line 334.
+
+
+LaTeX Warning: Reference `eq:resolventbound' on page 7 undefined on input line 
+335.
+
+
+LaTeX Warning: Reference `eq:fisherbound' on page 7 undefined on input line 335
+.
+
+
+LaTeX Warning: Reference `app:proofs' on page 7 undefined on input line 338.
+
+
+LaTeX Warning: Reference `fig:noise' on page 7 undefined on input line 340.
+
+
+Package natbib Warning: Citation `Langbein2018' on page 7 undefined on input li
+ne 340.
+
+
+Package natbib Warning: Citation `LauClerk2018' on page 7 undefined on input li
+ne 340.
+
+
+Package natbib Warning: Citation `LoughlinSudhir2024' on page 7 undefined on in
+put line 340.
+
+
+LaTeX Warning: Reference `fig:noise' on page 7 undefined on input line 340.
+
+
+LaTeX Warning: Reference `app:proofs' on page 7 undefined on input line 342.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 342--343
+[]\OT1/cmr/m/it/10 Unequal chan-nel tem-per-a-tures.\OT1/cmr/m/n/10 ---A refrig
+erator-
+
+Underfull \hbox (badness 1259) in paragraph at lines 342--343
+\OT1/cmr/m/n/10 with-out check-ing its occupation-dependent re-sponse;
+[7]
+
+LaTeX Warning: Reference `eq:fisher' on page 8 undefined on input line 347.
+
+
+LaTeX Warning: Reference `tab:platforms' on page 8 undefined on input line 360.
+
+
+
+LaTeX Warning: Reference `eq:dstar' on page 8 undefined on input line 363.
+
+
+LaTeX Warning: Reference `eq:dstar' on page 8 undefined on input line 363.
+
+
+Package natbib Warning: Citation `Partanen2019' on page 8 undefined on input li
+ne 378.
+
+
+LaTeX Warning: Reference `app:ringdown' on page 8 undefined on input line 378.
+
+[8]
+
+LaTeX Warning: Reference `app:calibration' on page 9 undefined on input line 38
+9.
+
+
+LaTeX Warning: Reference `thm:unfold' on page 9 undefined on input line 389.
+
+
+Package natbib Warning: Citation `Partanen2019' on page 9 undefined on input li
+ne 389.
+
+
+Package natbib Warning: Citation `ZhangPRL2025' on page 9 undefined on input li
+ne 389.
+
+
+Package natbib Warning: Citation `Harder2018' on page 9 undefined on input line
+ 391.
+
+
+LaTeX Warning: Reference `eq:riccati' on page 9 undefined on input line 391.
+
+[9 <./figures/fig5_noise_sensing.pdf>]
+
+LaTeX Warning: Reference `eq:kappadetuned' on page 10 undefined on input line 3
+98.
+
+
+LaTeX Warning: Reference `eq:resolventbound' on page 10 undefined on input line
+ 398.
+
+
+LaTeX Warning: Reference `eq:fdisp' on page 10 undefined on input line 398.
+
+
+LaTeX Warning: Reference `app:cr' on page 10 undefined on input line 398.
+
+
+LaTeX Warning: Reference `app:nonlinear' on page 10 undefined on input line 398
+.
+
+
+LaTeX Warning: Reference `sec:platforms' on page 10 undefined on input line 398
+.
+
+
+Package natbib Warning: Citation `Sharaf2018' on page 10 undefined on input lin
+e 398.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 412.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\times' on input line 412.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 412.
+
+
+LaTeX Warning: Reference `eq:qadd' on page 10 undefined on input line 415.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 422.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `subscript' on input line 422.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 422.
+
+
+LaTeX Warning: Reference `eq:riccati' on page 10 undefined on input line 424.
+
+
+LaTeX Warning: Reference `eq:moments' on page 10 undefined on input line 432.
+
+
+LaTeX Warning: Reference `eq:aeff' on page 10 undefined on input line 439.
+
+
+LaTeX Warning: Reference `eq:riccati' on page 10 undefined on input line 446.
+
+
+LaTeX Warning: Reference `eq:kappadetuned' on page 10 undefined on input line 4
+46.
+
+
+LaTeX Warning: Reference `sec:model' on page 10 undefined on input line 450.
+
+[10]
+
+Package natbib Warning: Citation `Beaudoin2011' on page 11 undefined on input l
+ine 472.
+
+
+Package natbib Warning: Citation `DrummondWalls1980' on page 11 undefined on in
+put line 476.
+
+
+LaTeX Warning: Reference `eq:model' on page 11 undefined on input line 486.
+
+
+LaTeX Warning: Reference `sec:sensing' on page 11 undefined on input line 486.
+
+
+LaTeX Warning: Reference `eq:extendedmaster' on page 11 undefined on input line
+ 486.
+
+
+LaTeX Warning: Reference `eq:kerrmean' on page 11 undefined on input line 498.
+
+
+LaTeX Warning: Reference `thm:unfold' on page 11 undefined on input line 498.
+
+[11]
+
+LaTeX Warning: Reference `eq:extendedmaster' on page 12 undefined on input line
+ 500.
+
+
+LaTeX Warning: Reference `eq:extendedmaster' on page 12 undefined on input line
+ 504.
+
+
+LaTeX Warning: Reference `eq:phaseincoherent' on page 12 undefined on input lin
+e 512.
+
+
+Package natbib Warning: Citation `Kubo1969' on page 12 undefined on input line 
+514.
+
+
+LaTeX Warning: Reference `sec:platforms' on page 12 undefined on input line 524
+.
+
+
+LaTeX Warning: Reference `eq:qseries' on page 12 undefined on input line 530.
+
+
+LaTeX Warning: Reference `eq:calibrationrms' on page 12 undefined on input line
+ 542.
+
+[12]
+
+LaTeX Warning: Reference `eq:qadd' on page 13 undefined on input line 546.
+
+
+Underfull \hbox (badness 1859) in paragraph at lines 550--552
+\OT1/cmr/m/n/10 Here $\OMS/cmsy/m/n/10 j []\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 N[
+]^^NA\OT1/cmr/m/n/10 )\OMS/cmsy/m/n/10 j ^^T k\OML/cmm/m/it/10 N[]\OMS/cmsy/m/n
+/10 k[]k\OML/cmm/m/it/10 ^^NA\OMS/cmsy/m/n/10 k[]$ \OT1/cmr/m/n/10 and $\OMS/cm
+sy/m/n/10 j\OML/cmm/m/it/10 q\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 ^^NA\OT1/cmr/m/n
+/10 )\OMS/cmsy/m/n/10 j ^^T
+
+LaTeX Warning: Reference `eq:respbound' on page 13 undefined on input line 553.
+
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\hbox' on input line 553.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\mathsurround' on input line 553.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\z@' on input line 553.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\unskip' on input line 553.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\@@italiccorr' on input line 553.
+
+
+LaTeX Warning: Reference `eq:resid' on page 13 undefined on input line 592.
+
+
+LaTeX Warning: Reference `eq:respbound' on page 13 undefined on input line 596.
+
+
+[13]
+
+LaTeX Warning: Reference `eq:resolventbound' on page 14 undefined on input line
+ 615.
+
+
+LaTeX Warning: Reference `eq:fisherbound' on page 14 undefined on input line 61
+5.
+
+
+LaTeX Warning: Reference `prop:noise' on page 14 undefined on input line 615.
+
+
+LaTeX Warning: Reference `prop:noise' on page 14 undefined on input line 617.
+
+
+Package natbib Warning: Citation `Banchi2015' on page 14 undefined on input lin
+e 619.
+
+
+LaTeX Warning: Reference `prop:noise' on page 14 undefined on input line 636.
+
+
+LaTeX Warning: Reference `eq:unitary' on page 14 undefined on input line 639.
+
+
+LaTeX Warning: Reference `eq:fisher' on page 14 undefined on input line 643.
+
+
+LaTeX Warning: Reference `app:proofs' on page 14 undefined on input line 646.
+
+
+LaTeX Warning: Reference `eq:fisher' on page 14 undefined on input line 646.
+
+
+LaTeX Warning: Reference `eq:fisherbound' on page 14 undefined on input line 64
+6.
+
+
+Underfull \hbox (badness 2608) in paragraph at lines 646--647
+\OML/cmm/m/it/10 d[]$ \OT1/cmr/m/n/10 and $\OMS/cmsy/m/n/10 k\OML/cmm/m/it/10 ^
+^_[] \OMS/cmsy/m/n/10 ^^@ \OML/cmm/m/it/10 ^^_[]\OMS/cmsy/m/n/10 k ^^T \OML/cmm
+/m/it/10 C=r$\OT1/cmr/m/n/10 . Hence $\OMS/cmsy/m/n/10 k\OML/cmm/m/it/10 w\OMS/
+cmsy/m/n/10 k ^^T
+
+Underfull \hbox (badness 1460) in paragraph at lines 646--647
+\OT1/cmr/m/n/10 gives Eq. []. The same es-ti-mates give $\OML/cmm/m/it/10 F[] \
+OMS/cmsy/m/n/10 ^^T
+
+LaTeX Warning: Reference `eq:unitary' on page 14 undefined on input line 649.
+
+
+LaTeX Warning: Reference `eq:fdisp' on page 14 undefined on input line 651.
+
+
+Package natbib Warning: Citation `Banchi2015' on page 14 undefined on input lin
+e 651.
+
+
+LaTeX Warning: Reference `eq:unitary' on page 14 undefined on input line 651.
+
+
+LaTeX Warning: Reference `eq:fdisp' on page 14 undefined on input line 655.
+
+
+LaTeX Warning: Reference `thm:unfold' on page 14 undefined on input line 659.
+
+
+LaTeX Warning: Reference `eq:model' on page 14 undefined on input line 659.
+
+
+Underfull \hbox (badness 1748) in paragraph at lines 659--660
+[]\OT1/cmr/m/n/10 Slow poles are ze-ros of $\OML/cmm/m/it/10 F[]\OT1/cmr/m/n/10
+ (\OML/cmm/m/it/10 z\OT1/cmr/m/n/10 ) = [][\OML/cmm/m/it/10 z \OMS/cmsy/m/n/10 
+^^@ \OML/cmm/m/it/10 B \OMS/cmsy/m/n/10 ^^@
+
+Underfull \hbox (badness 1189) in paragraph at lines 659--660
+\OT1/cmr/m/n/10 are found by New-ton it-er-a-tion started from The-o-
+
+LaTeX Warning: Reference `thm:unfold' on page 14 undefined on input line 661.
+
+
+LaTeX Warning: Reference `eq:dstar' on page 14 undefined on input line 661.
+
+
+LaTeX Warning: Reference `app:proofs' on page 14 undefined on input line 661.
+
+
+LaTeX Warning: Reference `eq:fisher' on page 14 undefined on input line 661.
+
+
+LaTeX Warning: Reference `eq:nmode' on page 14 undefined on input line 661.
+
+
+LaTeX Warning: Reference `app:cr' on page 14 undefined on input line 661.
+
+
+LaTeX Warning: Reference `app:nonlinear' on page 14 undefined on input line 661
+.
+
+
+LaTeX Warning: Reference `app:ringdown' on page 14 undefined on input line 661.
+
+
+
+LaTeX Warning: Reference `app:cr' on page 14 undefined on input line 661.
+
+
+LaTeX Warning: Reference `sec:model' on page 14 undefined on input line 661.
+
+
+LaTeX Warning: Reference `sec:sensing' on page 14 undefined on input line 661.
+
+
+LaTeX Warning: Reference `eq:kappadetuned' on page 14 undefined on input line 6
+61.
+
+
+LaTeX Warning: Reference `eq:fdisp' on page 14 undefined on input line 661.
+
+
+LaTeX Warning: Reference `lem:q' on page 14 undefined on input line 661.
+
+
+LaTeX Warning: Reference `thm:unfold' on page 14 undefined on input line 661.
+
+
+LaTeX Warning: Reference `eq:delta2' on page 14 undefined on input line 661.
+
+
+LaTeX Warning: Reference `eq:zerocontraction' on page 14 undefined on input lin
+e 661.
+
+
+LaTeX Warning: Reference `eq:aeff' on page 14 undefined on input line 661.
+
+
+LaTeX Warning: Reference `sec:criterion' on page 14 undefined on input line 661
+.
+
+
+LaTeX Warning: Reference `cor:uniform' on page 14 undefined on input line 661.
+
+
+LaTeX Warning: Reference `prop:sym' on page 14 undefined on input line 661.
+
+
+LaTeX Warning: Reference `eq:dstar' on page 14 undefined on input line 661.
+
+
+LaTeX Warning: Reference `eq:respbound' on page 14 undefined on input line 661.
+
+
+
+LaTeX Warning: Reference `prop:noise' on page 14 undefined on input line 661.
+
+
+LaTeX Warning: Reference `prop:cross' on page 14 undefined on input line 661.
+
+
+LaTeX Warning: Reference `prop:sense' on page 14 undefined on input line 661.
+
+
+LaTeX Warning: Reference `eq:respbound' on page 14 undefined on input line 661.
+
+
+
+LaTeX Warning: Reference `eq:fisherbound' on page 14 undefined on input line 66
+1.
+
+
+LaTeX Warning: Reference `prop:noise' on page 14 undefined on input line 661.
+
+[14] (./paper.bbl
+
+LaTeX Warning: Reference `LastBibItem' on page 15 undefined on input line 9.
+
+
+Underfull \hbox (badness 7326) in paragraph at lines 196--202
+ []\OT1/cmr/m/n/9 D. Holst, G. Blasi, and S. Khan-del-wal, Non-
+
+Underfull \hbox (badness 1067) in paragraph at lines 221--227
+ \OT1/cmr/m/n/9 and S.-B. Zheng, Ex-per-i-men-tal ob-ser-va-tion of non-
+[15]
+Underfull \hbox (badness 1158) in paragraph at lines 293--296
+ []\OT1/cmr/m/n/9 T. Kato, \OT1/cmr/m/it/9 Per-tur-ba-tion The-ory for Lin-ear 
+Op-er-a-tors
+
+Underfull \hbox (badness 1577) in paragraph at lines 355--363
+ \OT1/cmr/m/n/9 D. Hazra, A. M^^?akinen, E. Hyypp^^?a, L. Gr^^?onberg,
+)
+
+Package natbib Warning: There were undefined citations.
+
+[16] (./paper.aux
+
+Package natbib Warning: Citation(s) may have changed.
+(natbib)                Rerun to get citations correct.
+
+)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `paper.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )
+(see the transcript file for additional information)</usr/local/texlive/2026/te
+xmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2026/tex
+mf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2026/texm
+f-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/local/texlive/2026/texmf-
+dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-d
+ist/fonts/type1/public/amsfonts/cmextra/cmex9.pfb></usr/local/texlive/2026/texm
+f-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf
+-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2026/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf-dist/
+fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2026/texmf-dist/fo
+nts/type1/public/amsfonts/cm/cmmib10.pfb></usr/local/texlive/2026/texmf-dist/fo
+nts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/font
+s/type1/public/amsfonts/cm/cmr5.pfb></usr/local/texlive/2026/texmf-dist/fonts/t
+ype1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type
+1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/p
+ublic/amsfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/publ
+ic/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/publi
+c/amsfonts/cm/cmsy5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmsy6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/am
+sfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsf
+onts/cm/cmsy9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfon
+ts/cm/cmti10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfont
+s/cm/cmti9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/
+symbols/msam10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfo
+nts/symbols/msbm10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/a
+msfonts/symbols/msbm7.pfb>
+Output written on paper.pdf (16 pages, 538289 bytes).
+Transcript written on paper.log.

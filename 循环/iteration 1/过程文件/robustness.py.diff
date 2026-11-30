@@ -1,0 +1,32 @@
+--- before/code/robustness.py
++++ after/code/robustness.py
+@@ -194,8 +194,10 @@
+     Mb = np.stack([np.exp(-1j * zb * t) * _C(D, t), np.exp(-1j * zb * t) * _Sn(D, t)], 1)
+     (a, b), *_ = np.linalg.lstsq(Mb[mask], s_full[mask], rcond=None)
+     th = np.array([zb.real, zb.imag, D.real, D.imag, a.real, a.imag, b.real, b.imag])
++    # Discard the fast transient before both validation and Fisher integration.
++    t = t[mask]; s_full = s_full[mask]
+     s0 = _model(th, t)
+-    fitres = float(np.sqrt(np.sum(abs(s0[mask] - s_full[mask]) ** 2) / np.sum(abs(s_full[mask]) ** 2)))
++    fitres = float(np.sqrt(np.sum(abs(s0 - s_full) ** 2) / np.sum(abs(s_full) ** 2)))
+     Jm = []
+     for kk in range(8):
+         hh = 1e-6 * max(1, abs(th[kk])); tp = th.copy(); tm = th.copy(); tp[kk] += hh; tm[kk] -= hh
+@@ -205,13 +207,15 @@
+     var_joint = np.trace(np.linalg.inv(F)[2:4, 2:4])
+     var_known = np.trace(np.linalg.inv(F[2:4, 2:4]))
+     snr_j = var_joint / (0.1 * abs(D)) ** 2; snr_k = var_known / (0.1 * abs(D)) ** 2
+-    r4.append({"r": r, "Delta": [D.real, D.imag], "fit residual of near-EP form": fitres,
++    r4.append({"r": r, "retained time window [1/J]": [float(t[0]), float(t[-1])],
++               "Delta": [D.real, D.imag], "fit residual of near-EP form": fitres,
+                "SNR dB, only Delta unknown": float(10 * np.log10(snr_k)),
+                "SNR dB, z̄, Delta, a, b fitted jointly": float(10 * np.log10(snr_j))})
+     ck.below(f"R4: r={r:.0f}: near-EP two-pole form reproduces the full-model ring-down", fitres, 1e-6)
+     ck.true(f"R4: r={r:.0f}: joint fit requires more SNR than known-nuisance fit", snr_j > snr_k)
+ out["R4_ringdown"] = {"signal": "port-1 impulse response of the full model, E1 at nominal Markovian EP",
+-                      "precision target": "10% on complex Delta", "rows": r4}
++                      "precision target": "sqrt(var(Re Delta)+var(Im Delta)) / |Delta| = 10%",
++                      "SNR convention": "retained-tail energy / circular complex noise spectral density", "rows": r4}
+ ck.true("R4: required SNR decreases at smaller r", r4[0]["SNR dB, only Delta unknown"] < r4[1]["SNR dB, only Delta unknown"])
+ 
+ # ------------------------------------------------------------ R5 counter-rotating shift

@@ -1,0 +1,558 @@
+--- before/paper.tex
++++ after/paper.tex
+@@ -69,7 +69,7 @@
+ \end{equation}
+ These are the moments of the memory kernel $K(t)=rVe^{-rPt/2}V\dg$: $S=\int K\,dt$ is the Markovian loss matrix induced by the reservoir, and $\eps T=\int tK\,dt$ is its memory-time matrix. The Markovian generator is $A_0=B-iS$.
+ 
+-\textit{Validity of the large-bandwidth limit.}---Equation~\eqref{eq:model} is written in a frame rotating at the common resonance frequency $\omega_0$ and relies on the rotating-wave approximation, which requires $\kappa_a,g\ll\omega_0$. The limit $r\to\infty$ is therefore an asymptotic device for the physical window $J\ll\kappa_a\ll\omega_0$, i.e., $1\ll r\ll\omega_0/J$; within this window the Lorentzian spectral density has negligible weight, of relative order $\kappa_a/\omega_0$, at negative absolute frequencies. The leading correction from counter-rotating terms is a static, Bloch--Siegert-type renormalization of the system Hamiltonian of order $g^2/\omega_0$, which equals $rJ^2/(4\omega_0)$ in E1 below. It shifts the Markovian EP like any static calibration error and grows with $r$, whereas the memory effects studied here decrease as $r^{-1}$. The two can therefore be separated by their $r$ dependence, and the memory-induced EP displacement of Sec.~\ref{sec:restore} dominates when $r^2\ll20\,\omega_0/J$. For $\omega_0/2\pi=5$~GHz and $J/2\pi=1$~MHz the static shift is $10\%$ of the memory-induced displacement at $r=100$.
++\textit{Validity of the large-bandwidth limit.}---Equation~\eqref{eq:model} is written in a frame rotating at the common resonance frequency $\omega_0$ and relies on the rotating-wave approximation, which requires $\kappa_a,g\ll\omega_0$. The limit $r\to\infty$ is therefore an asymptotic device for the physical window $J\ll\kappa_a\ll\omega_0$, i.e., $1\ll r\ll\omega_0/J$; within this window the Lorentzian spectral density has negligible weight, of relative order $\kappa_a/\omega_0$, at negative absolute frequencies. Counter-rotating corrections depend on the microscopic coupling Hamiltonian and on how bare frequencies and couplings are calibrated. The scale $g^2/\omega_0=rJ^2/(4\omega_0)$ in E1 is not itself an EP displacement: such a displacement also depends on its matrix structure and on the control Jacobian. If an uncalibrated Hamiltonian correction has this scale and couples to the relevant control direction, comparison with an $O(J/r)$ memory displacement suggests the additional hierarchy $r^2J/\omega_0\ll1$, up to model-dependent coefficients. This is a scale comparison, not a universal numerical tolerance. Appendix~\ref{app:cr} analyzes one explicit coordinate-coupled auxiliary model and shows that its leading correction predominantly changes the required loss imbalance rather than the detuning. The EP must therefore be calibrated in both controls; no device-independent percentage follows from $g^2/\omega_0$ alone.
+ 
+ \textit{Detuned auxiliary modes.}---A detuning $\Delta_{a,\ell}$ of the auxiliary modes from $\omega_0$ adds $\Delta_a=\mathrm{diag}(\Delta_{a,\ell})$ to the lower-right block of $A_r$. If the detuning scales with the bandwidth, $\Delta_a=r\tilde\Delta_a$, it is absorbed into a complex $P=\mathrm{diag}(\rho_\ell+2i\tilde\Delta_{a,\ell})$ with $\mathrm{Re}\,P>0$. The self-energy expansion and the Riccati reduction below remain valid for this complex $P$. Writing $S=S_{\rm R}+iS_{\rm I}$ with Hermitian $S_{\rm R}=(S+S\dg)/2$ and $S_{\rm I}=(S-S\dg)/(2i)$ gives $-iS=S_{\rm I}-iS_{\rm R}$: $S_{\rm I}$ is the reservoir-induced Hamiltonian shift and $S_{\rm R}\succeq0$ is the loss matrix. The real-$P$ symmetry and the explicit response bounds below retain their stated assumptions; they are not asserted verbatim for complex $P$. A fixed detuning instead enters at first order (Appendix~\ref{app:proofs}),
+ \begin{equation}
+@@ -357,7 +357,7 @@
+ \end{ruledtabular}
+ \end{table}
+ 
+-\textit{Superconducting circuits.} Reference~\cite{Partanen2019} demonstrated a microwave resonator whose damping is tunable over about two orders of magnitude by a quantum-circuit refrigerator, capacitively coupled with $g/2\pi=7.2$~MHz to a second resonator of linewidth $2\pi\times(190$--$260)$~kHz. Our proposal requires three resonators instead: two system resonators and one damped auxiliary resonator. With $\kappa_a/2\pi=100$~MHz and $J/2\pi=1$~MHz, E1 gives $r=100$ and requires $g_{1,2}/2\pi=5$~MHz, as well as engineered local energy decay rates of $6$ and $2$~MHz on the system resonators. The predicted splitting at the nominal EP is $2\pi\times0.50$~MHz, about $0.2$ of the common pole decay rate. It may be inferred from calibrated complex spectra or from transient data; the pole separation alone does not imply two resolved spectral peaks. As an estimate of the demands, consider the port-1 impulse response of the full model at the nominal EP of E1. Near an EP its slow part is exactly $e^{-i\bar zt}\big[a\cos(\sqrt\Delta t/2)+b\sin(\sqrt\Delta t/2)/(\sqrt\Delta/2)\big]$, with $\bar z=(z_++z_-)/2$ and complex $\Delta$; both functions are even in $\sqrt\Delta$ and hence analytic in $\Delta$, ($\Delta=-0.111-0.218i$ at $r=100$). We restrict both the fit and the Fisher-information integral to $40/r\le Jt\le4.8$, after the fast auxiliary transient. On this window the two-pole form agrees with the full signal to relative root-mean-square error below $5\times10^{-9}$ for $r=30,100$. For circular complex white noise with covariance $\langle\xi(t)\xi^*(t')\rangle=N\delta(t-t')$, define the integrated signal-to-noise ratio as $\int|s(t)|^2dt/N$ over the retained window. The local Cram\'er--Rao bound for $[\operatorname{Var}(\operatorname{Re}\Delta)+\operatorname{Var}(\operatorname{Im}\Delta)]^{1/2}/|\Delta|=10\%$ requires about $54$~dB at $r=100$ and $36$~dB at $r=30$ if $\bar z$, $a$, and $b$ are known, and $80$~dB and $75$~dB if their real and imaginary parts are fitted jointly. These are conditional lower bounds for the specified tail measurement, not demonstrated estimator performance or total incident-probe resource requirements. These single-port estimates indicate that pole extraction requires extensive averaging and careful calibration; other ports or initial states may be more favorable. The EP displacement is $2\pi\times53$~kHz in detuning. Testing the $r^{-1/2}$ law along the path of this paper requires varying $\kappa_a$ by orders of magnitude at fixed $g^2/\kappa_a$, which demands tunable couplers without parasitic frequency shifts and is challenging. A test that avoids this path compares, at each fixed configuration, the measured $\Delta$ with the parameter-free prediction of Theorem~\ref{thm:unfold}, or with the exact $F_r$, computed from independently calibrated $B$, $V$, and $\kappa_a$. Tuning $\kappa_a$ at fixed $g$ then changes $S$ and the Markovian EP, which must be retuned at each step. The measured linewidth of a refrigerator-damped resonator may include dephasing~\cite{Partanen2019}, so its energy decay rate must be calibrated separately. The individual ingredients of this proposal have been demonstrated separately, and non-Markovian EPs have been observed in a related circuit~\cite{ZhangPRL2025}, but we are not aware of a device that combines them in the required configuration; whether this operating point can be reached remains to be established experimentally.
++\textit{Superconducting circuits.} Reference~\cite{Partanen2019} demonstrated a microwave resonator whose damping is tunable over about two orders of magnitude by a quantum-circuit refrigerator, capacitively coupled with $g/2\pi=7.2$~MHz to a second resonator of linewidth $2\pi\times(190$--$260)$~kHz. Our proposal requires three resonators instead: two system resonators and one damped auxiliary resonator. With $\kappa_a/2\pi=100$~MHz and $J/2\pi=1$~MHz, E1 gives $r=100$ and requires $g_{1,2}/2\pi=5$~MHz, as well as engineered local energy decay rates of $6$ and $2$~MHz on the system resonators. The predicted splitting at the nominal EP is $2\pi\times0.50$~MHz, about $0.2$ of the common pole decay rate. It may be inferred from calibrated complex spectra or from transient data; the pole separation alone does not imply two resolved spectral peaks. As an estimate of the demands, consider the port-1 impulse response of the full model at the nominal EP of E1. Near an EP its slow part is exactly $e^{-i\bar zt}\big[a\cos(\sqrt\Delta t/2)+b\sin(\sqrt\Delta t/2)/(\sqrt\Delta/2)\big]$, with $\bar z=(z_++z_-)/2$ and complex $\Delta$; both functions are even in $\sqrt\Delta$ and hence analytic in $\Delta$, ($\Delta=-0.111-0.218i$ at $r=100$). We restrict both the fit and the Fisher-information integral to $40/r\le Jt\le4.8$, after the fast auxiliary transient. On this window the two-pole form agrees with the full signal to relative root-mean-square error below $5\times10^{-9}$ for $r=30,100$. For circular complex white noise with covariance $\langle\xi(t)\xi^*(t')\rangle=N\delta(t-t')$, define the integrated signal-to-noise ratio as $\int|s(t)|^2dt/N$ over the retained window. The local Cram\'er--Rao bound for $[\operatorname{Var}(\operatorname{Re}\Delta)+\operatorname{Var}(\operatorname{Im}\Delta)]^{1/2}/|\Delta|=10\%$ requires about $54$~dB at $r=100$ and $36$~dB at $r=30$ if $\bar z$, $a$, and $b$ are known, and $80$~dB and $75$~dB if their real and imaginary parts are fitted jointly. These are conditional lower bounds for the specified tail measurement, not demonstrated estimator performance or total incident-probe resource requirements. For this impulse-response shape, the retained tail contains only $0.17\%$ of the regular ring-down energy at $r=30$ and $5.65\%$ at $r=100$ over $0\le Jt\le4.8$; the prompt scattering term is excluded. The quoted tail SNR therefore does not compare total measurement resources across bandwidths. Local nonlinear least-squares simulations with 200 independent noise realizations per configuration give a relative RMS error of $9.5\%$ at $r=30$ and $10.5\%$ at $r=100$ for the joint fits at their predicted $10\%$ thresholds. These simulations use nearby calibrated initial guesses and do not establish global identifiability or robustness to drift and colored noise (Appendix~\ref{app:ringdown}). These single-port estimates indicate that pole extraction requires extensive averaging and careful calibration; other ports or initial states may be more favorable. The EP displacement is $2\pi\times53$~kHz in detuning. Testing the $r^{-1/2}$ law along the path of this paper requires varying $\kappa_a$ by orders of magnitude at fixed $g^2/\kappa_a$, which demands tunable couplers without parasitic frequency shifts and is challenging. A test that avoids this path compares, at each fixed configuration, the measured $\Delta$ with the parameter-free prediction of Theorem~\ref{thm:unfold}, or with the exact $F_r$, computed from independently calibrated $B$, $V$, and $\kappa_a$. Tuning $\kappa_a$ at fixed $g$ then changes $S$ and the Markovian EP, which must be retuned at each step. The measured linewidth of a refrigerator-damped resonator may include dephasing~\cite{Partanen2019}, so its energy decay rate must be calibrated separately. The individual ingredients of this proposal have been demonstrated separately, and non-Markovian EPs have been observed in a related circuit~\cite{ZhangPRL2025}, but we are not aware of a device that combines them in the required configuration; whether this operating point can be reached remains to be established experimentally.
+ 
+ \textit{Cavity magnonics.} In dissipatively coupled cavity magnonics~\cite{Harder2018} the cavity has loaded damping $\beta_L=8.49\times10^{-3}$ at $\omega_c/2\pi=13.205$~GHz, that is, an energy linewidth $2\beta_L\omega_c/2\pi\approx224$~MHz in our convention. The reported couplings describe magnon--photon coupling in a different geometry, so a concrete three-mode design would be needed for a quantitative mapping. As a scale estimate only, a coherent coupling $g/2\pi=17$~MHz to such a cavity would give $J/2\pi\approx5.2$~MHz and $r\approx43$, where the asymptotic formula underestimates the exact splitting by $11\%$ and the exact reduction~\eqref{eq:riccati} should be used.
+ 
+@@ -366,14 +366,14 @@
+ 
+ A finite-bandwidth reservoir carries three layers of information about an EP. The zeroth memory moment $S$ fixes the Markovian generator and the EP location. The first moment $T$ decides, through the single number $\tr(NT)$, whether the EP unfolds as $r^{-1/2}$. Higher moments always enter $\Delta_2$ but control the leading behavior only when $\tr(NT)=0$. Because $\tr(NT)$ is basis independent and, for a single correlation time, fixed by $A_0$ and $S$, statements such as ``common reservoirs destroy the EP while independent ones preserve it'' do not hold in general; the decisive property is the anisotropy of the memory relative to the EP eigenvector structure. For applications, the square-root responsivity of an EP survives a finite bandwidth after an $O(r^{-1})$ recalibration of the operating point, the QFI rate for a Hamiltonian parameter, with a coherent probe, vacuum or equal-occupation thermal inputs, and a fixed positive damping bound, does not diverge at the EP and depends on the bandwidth only at $O(r^{-1})$, and the memory anisotropy is itself measurable through the pole splitting at the nominal EP or the location of the restored EP.
+ 
+-Our analysis covers second-order EPs and reservoirs that are sums of Lorentzians, in the large-bandwidth regime $r\gg\|B\|,\|V\|^2$. The leading criterion holds for any number of system modes, and the pole and response statements are temperature independent for linear bosonic reservoirs. The results also cover detuned auxiliary modes [Eq.~\eqref{eq:kappadetuned}], vanishing local loss as long as $D+S\succ0$, and unequal temperatures of the system and auxiliary channels [Eq.~\eqref{eq:fdisp}]. We have not treated higher-order EPs, reservoirs with power-law memory and a divergent first moment, counter-rotating corrections beyond the static estimate above, non-white dephasing and Kerr nonlinearities, active or nonreciprocal sensors, or nonclassical probes, and the implementation parameters of Sec.~\ref{sec:platforms} remain to be tested experimentally. Adiabatic elimination near EPs in coupled waveguides was studied in Ref.~\cite{Sharaf2018}.
++Our analysis covers second-order EPs and reservoirs that are sums of Lorentzians, in the large-bandwidth regime $r\gg\|B\|,\|V\|^2$. The leading criterion holds for any number of system modes, and the pole and response statements are temperature independent for linear bosonic reservoirs. The results also cover detuned auxiliary modes [Eq.~\eqref{eq:kappadetuned}], vanishing local loss as long as $D+S\succ0$, and unequal temperatures of the system and auxiliary channels [Eq.~\eqref{eq:fdisp}]. We have not treated higher-order EPs, reservoirs with power-law memory and a divergent first moment, counter-rotating effects beyond the illustrative fixed-damping model of Appendix~\ref{app:cr}, non-white dephasing and Kerr nonlinearities, active or nonreciprocal sensors, or nonclassical probes, and the implementation parameters of Sec.~\ref{sec:platforms} remain to be tested experimentally. Adiabatic elimination near EPs in coupled waveguides was studied in Ref.~\cite{Sharaf2018}.
+ 
+ \begin{acknowledgments}
+ [Acknowledgments and funding.] 
+ \end{acknowledgments}
+ 
+ \section*{Data availability}
+-The code that generates all figures and numerical values in this article ---.
++The numerical data are generated by the Python scripts in the accompanying source package, which includes the model definitions, verification scripts, numerical outputs, and reproduction instructions. No external experimental datasets are used.
+ 
+ %======================================================================
+ \appendix
+@@ -415,6 +415,25 @@
+ \end{aligned}
+ \end{equation}
+ and $\Aeff=B+\sum_n\eps^nZ_{0,n}$. With a fixed auxiliary detuning, the lower-right block of $A_r$ becomes $-\tfrac{i}{2}rP+\Delta_a$, and Eq.~\eqref{eq:riccati} becomes $\eps[X(B+VX)-\Delta_aX]=V\dg-\tfrac{i}{2}PX$. This changes $X_1$ to $2iP^{-1}(X_0A_0-\Delta_aX_0)$ and hence $A_1=VX_1$ to $TA_0-W$, with $W=4VP^{-1}\Delta_aP^{-1}V\dg$, which gives Eq.~\eqref{eq:kappadetuned}. If every $VP^{-k}V\dg$ is a multiple of the identity, induction on $n$ shows that every $Z_{j,n}$, and hence every coefficient of $\Aeff$, is a polynomial in $B$.
++
++\subsection{Illustrative counter-rotating calibration}\label{app:cr}
++
++To give the scale estimate in Sec.~\ref{sec:model} a definite meaning, consider the auxiliary interaction $\sum_{j=1}^2g_j(a_j+a_j\dg)(c+c\dg)$, retain the number-conserving direct system coupling $J$, and assume local Markov damping remains fixed. This is an illustrative microscopic model, not a characterization of either proposed device. In units of $J$, let $A=\omega_0\mathbb 1+A_r$ and let the real symmetric $3\times3$ matrix $C$ have only $C_{j3}=C_{3j}=g_j$. The doubled mean-amplitude generator is
++\begin{equation}
++ \mathcal A=\begin{pmatrix}A&C\\-C&-\bar A\end{pmatrix}.
++\end{equation}
++For a positive-frequency pole $z=\omega_0+O(J)$, eliminating the negative-frequency sector gives $A-C(z+\bar A)^{-1}C$. At fixed $r$ its expansion is
++\begin{equation}
++ A-\frac{C^2}{2\omega_0}
++ +O\!\left(\frac{\|C\|^2(\|A_r\|+|z-\omega_0|)}{\omega_0^2}\right).
++\end{equation}
++In E1, with $g_1=g_2=g$, the system correction is $-g^2(\mathbb 1+\sigma_x)/(2\omega_0)$, while the auxiliary frequency shifts by $-g^2/\omega_0$. The system correction contains a common frequency shift and a change in coherent coupling, rather than a first-order differential detuning. For $r=100$ and $\omega_0/J=5000$, solving the EP condition of $\mathcal A$ changes the restored RWA controls by $(\delta d,\delta\eta)=(2.30\times10^{-5},-2.47\times10^{-3})$. These numbers are specific to this coupling and damping model. The discriminant error of the static approximation decreases by a factor close to four when $\omega_0$ doubles at fixed $r$, as expected for the displayed remainder. This doubled model is used only to test mean-amplitude calibration, not to extend the passive-scattering QFI result to counter-rotating dynamics.
++
++\subsection{Local statistical validation of pole extraction}\label{app:ringdown}
++
++We generate the port-1 regular impulse response from the full three-mode matrix at the nominal EP and retain $40/r\le Jt\le4.8$. The two-pole form stated in Sec.~\ref{sec:platforms} is fitted on this window. Its basis functions are entire in $\Delta$; at $\Delta=0$, $\cos(\sqrt\Delta t/2)=1$ and $\sin(\sqrt\Delta t/2)/(\sqrt\Delta/2)=t$. Power series implement these limits without division by zero. Analytic derivatives and a singular-value decomposition of the real design matrix determine the local Fisher bound without explicitly inverting its Gram matrix.
++
++For the Monte Carlo check we use 801 equally spaced samples and independent circular complex noise with sample variance $N/\delta t$, where $\delta t$ is the sample interval. This is a discretized white-noise experiment. We initialize $\Delta$ at $0.9$ of its true value; for the joint fit we additionally offset $\bar z$ by $(0.002-0.002i)J$ and multiply the fitted complex amplitudes by $1.001$. Thus this is a local calibration test. A damped Gauss--Newton fit estimates either the two real components of $\Delta$ or all eight real parameters. We run 200 realizations for each of $r=30,100$, the two nuisance-parameter settings, and SNR factors $1,10$ relative to the local $10\%$ bound, using seed 20261129. All 1600 fits converge under the stated stopping rule. Their mean-square errors divided by the corresponding Fisher bounds range from $0.88$ to $1.14$; this finite-sample agreement does not prove exact efficiency or attainability under systematic noise. Increasing SNR by ten gives relative RMS errors of approximately $3\%$. These tests validate the local statistical calculation under its assumed noise model, not a total incident-photon budget.
+ 
+ \subsection{Uniform response bound, Eq.~\eqref{eq:respbound}}
+ 
+@@ -507,7 +526,7 @@
+ 
+ Slow poles are zeros of $F_r(z)=\det[z-B-\Sigma_r(z)]$, which involves only $O(1)$ quantities. They are found by Newton iteration started from Theorem~\ref{thm:unfold}. A root is accepted only if the step falls below $\max(10^{-13}|z|,10\epsilon_F/|F_r'|)$ within the iteration limit, where $\epsilon_F\approx10^{-15}$ is the round-off error of $F_r$, and if $|F_r|\le10^{-10}$. The second root is obtained by deflation and then polished on the undeflated $F_r$ with the same test. Root pairs whose implied splitting is below $10^{-7}$ are reported as unresolved at working precision; this does not certify an exact double root (E2 with $\alpha=1+10^{-10}$ at $r=10^6$ has a genuine splitting of $3\times10^{-8}$), and exact degeneracy is asserted only where it is proved (E2 with $\alpha=1$). All roots were cross-checked against eigenvalues of the full matrix~\eqref{eq:model} for $r\le10^4$; the deviation is below $10^{-11}$ for E1 and E2 ($\alpha=2$) and $4\times10^{-9}$ for E3, consistent with the conditioning of nearly defective eigenvalues. Restored EPs solve $F_r=F_r'=0$ and are confirmed by a single vanishing singular value of $A_r-z^*$.
+ 
+-The identities in the proof of Theorem~\ref{thm:unfold}, the coefficients $A_1$, $A_2$, and $\Delta_2$ for E1--E3, the exact degeneracy of E2 with $\alpha=1$ through $O(\eps^6)$, and the coefficients in Eq.~\eqref{eq:dstar} were verified in exact rational arithmetic. The constant $C=10.548934556\ldots$ for E1 was evaluated from its closed form with rigorous rational bounds. The response supremum was computed on $|\omega|\le30$ and made global with the tail bound of Appendix~\ref{app:proofs}. Equation~\eqref{eq:fisher} and the unitarity of $S$ were checked against the full $(2+m)$-mode scattering matrix to a relative precision of $10^{-8}$. For a passive three-mode example, Eq.~\eqref{eq:nmode} agrees with the full model to $3\times10^{-5}$ at $r=10^6$. The code (Python with NumPy and Matplotlib) registers 208 checks with explicit tolerances and stops with an error if any fails. The extensions in Sec.~\ref{sec:model} and Sec.~\ref{sec:sensing} were checked against the full model: Eq.~\eqref{eq:kappadetuned} for a common detuning and for unequal detunings (relative error below $2\times10^{-3}$ at $r=10^5$), the bound without local loss for $r\ge r_0$, and Eq.~\eqref{eq:fdisp} against the full scattering matrix with unequal occupations (relative precision $5\times10^{-9}$). In addition, 59 statements were formalized in Lean~4 with Mathlib and checked by the Lean kernel, without unproved steps and with only the standard axioms. They comprise Lemma~\ref{lem:q}; the expansion of $q(\Aeff)$ in Theorem~\ref{thm:unfold}, including Eqs.~\eqref{eq:delta2} and \eqref{eq:zerocontraction}; the Riccati fixed-point form and the coefficients in Eq.~\eqref{eq:aeff} for arbitrary $n$ and $m$; the block triangularization of Sec.~\ref{sec:criterion} and the resulting factorization of $\det(z-A_r)$; Corollary~\ref{cor:uniform} and its counterexample; the spectral symmetry and the reality of $\Delta$ in Proposition~\ref{prop:sym}; the exact values for E1 and E3; the first- and second-order restoration coefficients in Eq.~\eqref{eq:dstar}, through $O(\eps^2)$ of the second-order effective generator; the four estimates in the proof of Eq.~\eqref{eq:respbound}; the matrix identities in the proof of Proposition~\ref{prop:noise}, including those for unequal temperatures; and the first-order coefficient with detuned auxiliary modes. Not formalized are the existence and analyticity of $X(\eps)$, the continuity argument that isolates the slow pair, the uniform estimates of Proposition~\ref{prop:cross}, Proposition~\ref{prop:sense}, the final assembly of the bounds~\eqref{eq:respbound} and \eqref{eq:fisherbound}, and the quantum-information facts used in Proposition~\ref{prop:noise}.
++The identities in the proof of Theorem~\ref{thm:unfold}, the coefficients $A_1$, $A_2$, and $\Delta_2$ for E1--E3, the exact degeneracy of E2 with $\alpha=1$ through $O(\eps^6)$, and the coefficients in Eq.~\eqref{eq:dstar} were verified in exact rational arithmetic. The constant $C=10.548934556\ldots$ for E1 was evaluated from its closed form with rigorous rational bounds. The response supremum was computed on $|\omega|\le30$ and made global with the tail bound of Appendix~\ref{app:proofs}. Equation~\eqref{eq:fisher} and the unitarity of $S$ were checked against the full $(2+m)$-mode scattering matrix to a relative precision of $10^{-8}$. For a passive three-mode example, Eq.~\eqref{eq:nmode} agrees with the full model to $3\times10^{-5}$ at $r=10^6$. The code (Python with NumPy and Matplotlib) registers 208 checks with explicit tolerances and stops with an error if any fails. Five additional regression tests check the exact-EP limits, analytic derivatives, noiseless fitting, and the counter-rotating expansion; the local Monte Carlo and calibration calculations are described in Appendixes~\ref{app:ringdown} and \ref{app:cr}. The extensions in Sec.~\ref{sec:model} and Sec.~\ref{sec:sensing} were checked against the full model: Eq.~\eqref{eq:kappadetuned} for a common detuning and for unequal detunings (relative error below $2\times10^{-3}$ at $r=10^5$), the bound without local loss for $r\ge r_0$, and Eq.~\eqref{eq:fdisp} against the full scattering matrix with unequal occupations (relative precision $5\times10^{-9}$). In addition, 59 statements were formalized in Lean~4 with Mathlib and checked by the Lean kernel, without unproved steps and with only the standard axioms. They comprise Lemma~\ref{lem:q}; the expansion of $q(\Aeff)$ in Theorem~\ref{thm:unfold}, including Eqs.~\eqref{eq:delta2} and \eqref{eq:zerocontraction}; the Riccati fixed-point form and the coefficients in Eq.~\eqref{eq:aeff} for arbitrary $n$ and $m$; the block triangularization of Sec.~\ref{sec:criterion} and the resulting factorization of $\det(z-A_r)$; Corollary~\ref{cor:uniform} and its counterexample; the spectral symmetry and the reality of $\Delta$ in Proposition~\ref{prop:sym}; the exact values for E1 and E3; the first- and second-order restoration coefficients in Eq.~\eqref{eq:dstar}, through $O(\eps^2)$ of the second-order effective generator; the four estimates in the proof of Eq.~\eqref{eq:respbound}; the matrix identities in the proof of Proposition~\ref{prop:noise}, including those for unequal temperatures; and the first-order coefficient with detuned auxiliary modes. Not formalized are the existence and analyticity of $X(\eps)$, the continuity argument that isolates the slow pair, the uniform estimates of Proposition~\ref{prop:cross}, Proposition~\ref{prop:sense}, the final assembly of the bounds~\eqref{eq:respbound} and \eqref{eq:fisherbound}, and the quantum-information facts used in Proposition~\ref{prop:noise}.
+ 
+ \bibliography{refs}
+ 
+--- before/code/robustness.py
++++ after/code/robustness.py
+@@ -22,6 +22,7 @@
+ 
+ from checks import Checker, ensure_dirs
+ from fbep import common_aux
++from ringdown_validation import basis, jacobian, variance_bound
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ RES = os.path.join(HERE, "..", "results")
+@@ -170,12 +171,11 @@
+ 
+ 
+ def _C(D, t):
+-    return np.cos(np.sqrt(D + 0j) * t / 2)
++    return basis(D, t)[0]
+ 
+ 
+ def _Sn(D, t):
+-    sq = np.sqrt(D + 0j)
+-    return np.sin(sq * t / 2) / (sq / 2)
++    return basis(D, t)[1]
+ 
+ 
+ def _model(th, t):
+@@ -198,14 +198,9 @@
+     t = t[mask]; s_full = s_full[mask]
+     s0 = _model(th, t)
+     fitres = float(np.sqrt(np.sum(abs(s0 - s_full) ** 2) / np.sum(abs(s_full) ** 2)))
+-    Jm = []
+-    for kk in range(8):
+-        hh = 1e-6 * max(1, abs(th[kk])); tp = th.copy(); tm = th.copy(); tp[kk] += hh; tm[kk] -= hh
+-        Jm.append((_model(tp, t) - _model(tm, t)) / (2 * hh))
+-    Jm = np.array(Jm)
+-    F = 2 * np.real(Jm.conj() @ Jm.T) * dt / (np.sum(abs(s0) ** 2) * dt)
+-    var_joint = np.trace(np.linalg.inv(F)[2:4, 2:4])
+-    var_known = np.trace(np.linalg.inv(F[2:4, 2:4]))
++    # Analytic derivatives and SVD avoid differencing and forming an ill-conditioned Gram inverse.
++    var_joint = variance_bound(th, t, True)
++    var_known = variance_bound(th, t, False)
+     snr_j = var_joint / (0.1 * abs(D)) ** 2; snr_k = var_known / (0.1 * abs(D)) ** 2
+     r4.append({"r": r, "retained time window [1/J]": [float(t[0]), float(t[-1])],
+                "Delta": [D.real, D.imag], "fit residual of near-EP form": fitres,
+@@ -223,10 +218,11 @@
+ r5 = []
+ for r in [30.0, 100.0, 300.0]:
+     g2 = J * (r * J) / 4
+-    r5.append({"r": r, "Bloch-Siegert-type shift g^2/omega0 [J]": g2 / w0, "memory EP shift 5J/r [J]": 5 * J / r,
+-               "ratio": (g2 / w0) / (5 * J / r)})
++    r5.append({"r": r, "uncalibrated dimensional scale g^2/omega0 [J]": g2 / w0, "leading memory detuning displacement magnitude 5J/r [J]": 5 * J / r,
++               "ratio of scales (not an EP-displacement prediction)": (g2 / w0) / (5 * J / r)})
+ out["R5_counter_rotating"] = {"omega0/J": w0, "rows": r5}
+-ck.true("R5: at r=100 the counter-rotating shift is ≤ 15% of the memory shift", r5[1]["ratio"] <= 0.15)
++ck.close("R5: dimensional scale ratio grows quadratically with r",
++         r5[2]["ratio of scales (not an EP-displacement prediction)"] / r5[1]["ratio of scales (not an EP-displacement prediction)"], 9., 1e-12)
+ 
+ # ------------------------------------------------------------ R6 dark-mode criterion
+ A0c = np.array([[-2j, 1], [1, 0]])
+--- /dev/null
++++ after/code/ringdown_validation.py
+@@ -0,0 +1,110 @@
++"""Local nonlinear least-squares validation of the specified complex tail experiment.
++NumPy only; signal energy and white-noise variance use the retained samples.
++"""
++import json
++from pathlib import Path
++import numpy as np
++from fbep import common_aux
++
++
++def basis(D,t):
++    # Entire functions of D, with analytic limits at the EP.
++    C=np.zeros_like(t,dtype=complex);Sn=C.copy();Cp=C.copy();Sp=C.copy()
++    tc=np.ones_like(C);ts=t.astype(complex).copy()
++    C+=tc;Sn+=ts
++    for n in range(1,50):
++        tc*=(-D*t*t/4)/((2*n)*(2*n-1))
++        ts*=(-D*t*t/4)/((2*n+1)*(2*n))
++        C+=tc;Sn+=ts
++    if abs(D)>1e-5:
++        u=np.sqrt(D+0j)
++        Cp=-t*np.sin(u*t/2)/(4*u)
++        Sp=t*np.cos(u*t/2)/(2*u*u)-np.sin(u*t/2)/(u**3)
++    else:
++        dc=-t*t/8+0j;ds=-t**3/24+0j
++        Cp+=dc;Sp+=ds
++        for n in range(2,25):
++            dc*=(-D*t*t/4)*n/((n-1)*(2*n)*(2*n-1))
++            ds*=(-D*t*t/4)*n/((n-1)*(2*n+1)*(2*n))
++            Cp+=dc;Sp+=ds
++    return C,Sn,Cp,Sp
++
++
++def signal(th,t):
++    z=th[0]+1j*th[1];D=th[2]+1j*th[3];a=th[4]+1j*th[5];b=th[6]+1j*th[7]
++    C,S,_,_=basis(D,t)
++    return np.exp(-1j*z*t)*(a*C+b*S)
++
++
++def jacobian(th,t):
++    z=th[0]+1j*th[1];D=th[2]+1j*th[3];a=th[4]+1j*th[5];b=th[6]+1j*th[7]
++    C,S,Cp,Sp=basis(D,t);e=np.exp(-1j*z*t);s=e*(a*C+b*S)
++    dz=-1j*t*s;dd=e*(a*Cp+b*Sp)
++    return np.stack([dz,1j*dz,dd,1j*dd,e*C,1j*e*C,e*S,1j*e*S],1)
++
++
++def reference(r,n=801):
++    m=common_aux();A=m.full(r);ev,V=np.linalg.eig(A);Vi=np.linalg.inv(V)
++    t=np.linspace(40/r,4.8,n)
++    y=-6*np.einsum('k,kt,k->t',V[0],np.exp(-1j*np.outer(ev,t)),Vi[:,0])
++    slow=ev[np.argsort(abs(ev+2.5j))[:2]];z=slow.mean();D=np.diff(slow)[0]**2
++    C,S,_,_=basis(D,t);e=np.exp(-1j*z*t)
++    a,b=np.linalg.lstsq(np.stack([e*C,e*S],1),y,rcond=None)[0]
++    return np.array([z.real,z.imag,D.real,D.imag,a.real,a.imag,b.real,b.imag]),t,y
++
++
++def real_design(J):return np.concatenate([J.real,J.imag],axis=0)
++
++
++def fit(y,t,initial,joint=True):
++    th=initial.copy();idx=np.arange(8) if joint else np.array([2,3])
++    for iteration in range(50):
++        residual=y-signal(th,t);cost=np.vdot(residual,residual).real
++        J=real_design(jacobian(th,t)[:,idx]);scale=np.linalg.norm(J,axis=0)
++        step=np.linalg.lstsq(J/scale,np.r_[residual.real,residual.imag],rcond=None)[0]/scale
++        if np.linalg.norm(step)<1e-9:return th,True
++        for frac in [1.,.5,.25,.125,.0625,.03125,.015625]:
++            candidate=th.copy();candidate[idx]+=frac*step
++            if candidate[1]>=0 or np.linalg.norm(candidate[2:4])>10:continue
++            rr=y-signal(candidate,t)
++            if np.vdot(rr,rr).real<cost:
++                th=candidate;break
++        else:return th,np.linalg.norm(step)<1e-6
++    return th,False
++
++
++def variance_bound(th,t,joint):
++    J=real_design(jacobian(th,t));energy=np.sum(abs(signal(th,t))**2)
++    idx=np.arange(8) if joint else np.array([2,3]);X=J[:,idx]*np.sqrt(2/energy)
++    _,sv,Vh=np.linalg.svd(X,full_matrices=False)
++    cov=(Vh.T/sv**2)@Vh
++    delta_idx=[2,3] if joint else [0,1]
++    return float(np.trace(cov[np.ix_(delta_idx,delta_idx)]))
++
++
++def validate(trials=200):
++    rng=np.random.default_rng(20261129);rows=[]
++    for r in [30.,100.]:
++        th,t,yfull=reference(r);s=signal(th,t);D=th[2]+1j*th[3]
++        for joint in [False,True]:
++            v=variance_bound(th,t,joint);snr=v/(.1*abs(D))**2
++            for factor in [1.,10.]:
++                actual_snr=snr*factor; sigma=np.sqrt(np.sum(abs(s)**2)/actual_snr)
++                errors=[];fails=0
++                for _ in range(trials):
++                    noise=sigma/np.sqrt(2)*(rng.normal(size=len(t))+1j*rng.normal(size=len(t)))
++                    init=th.copy();init[2:4]*=.9
++                    if joint:init[:2]+=[.002,-.002];init[4:]*=1.001
++                    est,ok=fit(yfull+noise,t,init,joint)
++                    fails+=not ok;errors.append(est[2:4]-th[2:4])
++                errors=np.array(errors);mse=np.mean(np.sum(errors**2,axis=1));bias=np.linalg.norm(errors.mean(0))
++                rows.append({'r':r,'joint':joint,'snr_factor':factor,'trials':trials,'failures':fails,
++                    'SNR_dB':float(10*np.log10(actual_snr)),'relative_RMSE':float(np.sqrt(mse)/abs(D)),
++                    'relative_bias':float(bias/abs(D)),'MSE_over_CRB':float(mse/(v/actual_snr))})
++                print(rows[-1],flush=True)
++    return rows
++
++if __name__=='__main__':
++    rows=validate()
++    (Path(__file__).resolve().parent.parent/'results/ringdown_validation.json').write_text(json.dumps({'seed':20261129,'rows':rows},indent=2))
++    assert all(row['failures']<=4 and .65<row['MSE_over_CRB']<1.6 for row in rows)
+--- /dev/null
++++ after/code/counterrotating_validation.py
+@@ -0,0 +1,52 @@
++"""Illustrative coordinate-coupled auxiliary model; not a device-independent correction.
++H = sum Omega_j b_j† b_j + J(a1†a2+h.c.) + sum g_j(a_j+a_j†)(c+c†).
++Local Markov damping is held fixed as an explicit model assumption.
++"""
++import json
++from pathlib import Path
++import numpy as np
++from fbep import common_aux
++
++
++def discriminant(A,center):
++    ev=np.linalg.eigvals(A);slow=ev[np.argsort(abs(ev-center))[:2]]
++    return (slow[0]-slow[1])**2
++
++
++def matrix(r,w0,d=-1.,eta=1.,kind='bdg'):
++    A=common_aux(d,eta).full(r);C=np.zeros((3,3));C[:2,2]=np.sqrt(r)/2;C[2,:2]=np.sqrt(r)/2
++    if kind=='rwa':return A
++    if kind=='static':return A-C@C/(2*w0)
++    H=A.real+w0*np.eye(3);loss=np.diag([2+eta,2-eta,r/2])
++    return np.block([[A+w0*np.eye(3),C],[-C,-H-1j*loss]])
++
++
++def restore(r,w0,kind):
++    x=np.array([-1-5/r-30.5/r**2,1+.5/r**2]);center=(w0 if kind=='bdg' else 0)-2.5j
++    def f(x):
++        v=discriminant(matrix(r,w0,*x,kind),center);return np.array([v.real,v.imag])
++    for _ in range(15):
++        fx=f(x)
++        if np.linalg.norm(fx)<1e-8:return x,float(np.linalg.norm(fx))
++        h=1e-4;J=np.column_stack([(f(x+h*np.eye(2)[j])-f(x-h*np.eye(2)[j]))/(2*h) for j in range(2)])
++        x-=np.linalg.solve(J,fx)
++    raise RuntimeError(('EP restoration failed',kind,r,w0,x,f(x)))
++
++
++def validate():
++    rows=[]
++    for r in [30.,100.,300.]:
++        xr,rr=restore(r,5000,'rwa');xb,rb=restore(r,5000,'bdg');xs,rs=restore(r,5000,'static')
++        rows.append({'r':r,'rwa_controls':xr.tolist(),'bdg_controls':xb.tolist(),
++            'bdg_minus_rwa_controls':(xb-xr).tolist(),'static_prediction_controls':xs.tolist(),
++            'bdg_static_error':float(np.linalg.norm(xb-xs)),'residuals':[rr,rb,rs]})
++    errors=[]
++    for w0 in [2500.,5000.,10000.]:
++        exact=discriminant(matrix(100,w0),w0-2.5j);approx=discriminant(matrix(100,w0,kind='static'),-2.5j)
++        errors.append(float(abs(exact-approx)))
++    assert errors[1]<.3*errors[0] and errors[2]<.3*errors[1]
++    return {'model':__doc__,'omega0_over_J':5000,'rows':rows,'static_discriminant_errors_w0_2500_5000_10000':errors}
++
++if __name__=='__main__':
++    out=validate();print(json.dumps(out,indent=2))
++    (Path(__file__).resolve().parent.parent/'results/counterrotating_validation.json').write_text(json.dumps(out,indent=2))
+--- /dev/null
++++ after/code/test_round2.py
+@@ -0,0 +1,49 @@
++"""Independent numerical regression checks for iteration 2 (NumPy only)."""
++import unittest
++import numpy as np
++import ringdown_validation as rv
++
++class RoundTwoTests(unittest.TestCase):
++    def test_exact_EP_limit_is_finite(self):
++        th=np.array([0.,-2.5,0.,0.,1.,0.,.2,.1])
++        t=np.linspace(0,2,101)
++        self.assertTrue(np.all(np.isfinite(rv.signal(th,t))))
++        np.testing.assert_allclose(rv.signal(th,t),np.exp(-2.5*t)*(1+(.2+.1j)*t))
++        np.testing.assert_allclose(rv.jacobian(th,t)[:,2],np.exp(-2.5*t)*(-t*t/8-(.2+.1j)*t**3/24),atol=1e-14)
++    def test_robustness_helper_at_exact_EP(self):
++        import ast
++        from pathlib import Path
++        tree=ast.parse((Path(__file__).parent/'robustness.py').read_text())
++        funcs=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in ['_C','_Sn']]
++        ns={'np':np,'basis':rv.basis}
++        exec(compile(ast.Module(body=funcs,type_ignores=[]),'helpers','exec'),ns)
++        t=np.linspace(0,2,21)
++        self.assertTrue(np.all(np.isfinite(ns['_Sn'](0.,t))))
++        np.testing.assert_allclose(ns['_Sn'](0.,t),t)
++    def test_model_derivatives(self):
++        th=np.array([.01,-2.6,-.1,-.2,1.,.3,.2,.1]);t=np.linspace(.4,4.8,103)
++        jac=rv.jacobian(th,t)
++        for j in range(8):
++            tp=th.copy();tm=th.copy();tp[j]+=1e-6;tm[j]-=1e-6
++            np.testing.assert_allclose(jac[:,j],(rv.signal(tp,t)-rv.signal(tm,t))/2e-6,rtol=2e-6,atol=1e-9)
++    def test_noiseless_fit_from_perturbed_initialization(self):
++        th,t,y=rv.reference(100,401)
++        init=th.copy();init[:4]+=[.002,-.002,.01,-.01]
++        est,ok=rv.fit(y,t,init,True)
++        self.assertTrue(ok)
++        self.assertLess(np.linalg.norm(est[2:4]-th[2:4]),1e-6)
++    def test_counter_rotating_correction(self):
++        from counterrotating_validation import discriminant
++        from fbep import common_aux
++        m=common_aux();r=100
++        errors=[]
++        for w0 in [2500.,5000.,10000.]:
++            A=m.full(r);C=np.zeros((3,3));C[:2,2]=np.sqrt(r)/2;C[2,:2]=np.sqrt(r)/2
++            K=A.real+w0*np.eye(3)
++            bdg=np.block([[A+w0*np.eye(3),C],[-C,-K-1j*np.diag([3,1,r/2])]])
++            exact=discriminant(bdg,w0-2.5j)
++            approx=discriminant(A-C@C/(2*w0),-2.5j)
++            errors.append(abs(exact-approx))
++        self.assertLess(errors[1],.3*errors[0]);self.assertLess(errors[2],.3*errors[1])
++
++if __name__=='__main__':unittest.main()
+--- /dev/null
++++ after/results/ringdown_validation.json
+@@ -0,0 +1,93 @@
++{
++  "seed": 20261129,
++  "rows": [
++    {
++      "r": 30.0,
++      "joint": false,
++      "snr_factor": 1.0,
++      "trials": 200,
++      "failures": 0,
++      "SNR_dB": 35.68408913123433,
++      "relative_RMSE": 0.10671081064036485,
++      "relative_bias": 0.009024086629706116,
++      "MSE_over_CRB": 1.1387197107523803
++    },
++    {
++      "r": 30.0,
++      "joint": false,
++      "snr_factor": 10.0,
++      "trials": 200,
++      "failures": 0,
++      "SNR_dB": 45.68408913123433,
++      "relative_RMSE": 0.029637347992167044,
++      "relative_bias": 0.0023844022836930477,
++      "MSE_over_CRB": 0.8783723960088078
++    },
++    {
++      "r": 30.0,
++      "joint": true,
++      "snr_factor": 1.0,
++      "trials": 200,
++      "failures": 0,
++      "SNR_dB": 75.33662483688633,
++      "relative_RMSE": 0.09467498084262828,
++      "relative_bias": 0.004787698171482263,
++      "MSE_over_CRB": 0.8963351997552031
++    },
++    {
++      "r": 30.0,
++      "joint": true,
++      "snr_factor": 10.0,
++      "trials": 200,
++      "failures": 0,
++      "SNR_dB": 85.33662483688632,
++      "relative_RMSE": 0.030069057764914364,
++      "relative_bias": 0.0021110757902582113,
++      "MSE_over_CRB": 0.9041482348697568
++    },
++    {
++      "r": 100.0,
++      "joint": false,
++      "snr_factor": 1.0,
++      "trials": 200,
++      "failures": 0,
++      "SNR_dB": 54.06570837630838,
++      "relative_RMSE": 0.09434728814804498,
++      "relative_bias": 0.010605984877305288,
++      "MSE_over_CRB": 0.8901410780890228
++    },
++    {
++      "r": 100.0,
++      "joint": false,
++      "snr_factor": 10.0,
++      "trials": 200,
++      "failures": 0,
++      "SNR_dB": 64.06570837630838,
++      "relative_RMSE": 0.031167062179857843,
++      "relative_bias": 0.0019351690929906107,
++      "MSE_over_CRB": 0.971385764923125
++    },
++    {
++      "r": 100.0,
++      "joint": true,
++      "snr_factor": 1.0,
++      "trials": 200,
++      "failures": 0,
++      "SNR_dB": 80.14935953509982,
++      "relative_RMSE": 0.10455267792427882,
++      "relative_bias": 0.0012597643425635895,
++      "MSE_over_CRB": 1.0931262461137978
++    },
++    {
++      "r": 100.0,
++      "joint": true,
++      "snr_factor": 10.0,
++      "trials": 200,
++      "failures": 0,
++      "SNR_dB": 90.14935953509982,
++      "relative_RMSE": 0.03100093687098743,
++      "relative_bias": 0.0031067510539509804,
++      "MSE_over_CRB": 0.961058086878948
++    }
++  ]
++}--- /dev/null
++++ after/results/counterrotating_validation.json
+@@ -0,0 +1,86 @@
++{
++  "model": "Illustrative coordinate-coupled auxiliary model; not a device-independent correction.\nH = sum Omega_j b_j\u2020 b_j + J(a1\u2020a2+h.c.) + sum g_j(a_j+a_j\u2020)(c+c\u2020).\nLocal Markov damping is held fixed as an explicit model assumption.\n",
++  "omega0_over_J": 5000,
++  "rows": [
++    {
++      "r": 30.0,
++      "rwa_controls": [
++        -1.2117549175845443,
++        1.001334319626126
++      ],
++      "bdg_controls": [
++        -1.211752647586492,
++        1.000622070136484
++      ],
++      "bdg_minus_rwa_controls": [
++        2.2699980524176766e-06,
++        -0.0007122494896418807
++      ],
++      "static_prediction_controls": [
++        -1.2117542267103978,
++        1.0006220727364812
++      ],
++      "bdg_static_error": 1.5791260462804847e-06,
++      "residuals": [
++        8.443039235262384e-10,
++        8.26256443544921e-10,
++        8.125976129310376e-10
++      ]
++    },
++    {
++      "r": 100.0,
++      "rwa_controls": [
++        -1.05328784597344,
++        1.0000629506098415
++      ],
++      "bdg_controls": [
++        -1.0532648743613442,
++        0.9975908949773177
++      ],
++      "bdg_minus_rwa_controls": [
++        2.297161209585674e-05,
++        -0.0024720556325238396
++      ],
++      "static_prediction_controls": [
++        -1.0532878161808155,
++        0.9975908450943648
++      ],
++      "bdg_static_error": 2.2941873702058455e-05,
++      "residuals": [
++        1.8803874349234452e-14,
++        2.794811818405199e-11,
++        2.944889228418362e-11
++      ]
++    },
++    {
++      "r": 300.0,
++      "rwa_controls": [
++        -1.0170138724945714,
++        1.0000059847873235
++      ],
++      "bdg_controls": [
++        -1.0167949681798516,
++        0.9925334827797304
++      ],
++      "bdg_minus_rwa_controls": [
++        0.00021890431471982552,
++        -0.007472502007593085
++      ],
++      "static_prediction_controls": [
++        -1.0170138668535678,
++        0.9925318878066574
++      ],
++      "bdg_static_error": 0.0002189044844076938,
++      "residuals": [
++        7.04210240515375e-11,
++        2.5242031760297197e-09,
++        2.496064871638932e-09
++      ]
++    }
++  ],
++  "static_discriminant_errors_w0_2500_5000_10000": [
++    0.0004222574841385251,
++    0.00010577303286691015,
++    2.646919589208004e-05
++  ]
++}--- /dev/null
++++ after/ROUND2_REPRODUCIBILITY.txt
+@@ -0,0 +1,22 @@
++Iteration 2 reproducibility (2026-11-29)
++
++Dependencies: Python 3, NumPy, Matplotlib for figure regeneration; a TeX installation with REVTeX for the manuscript. The three new validation files require NumPy only and do not require SciPy.
++From the source-package directory:
++  python3 code/test_round2.py
++  python3 code/ringdown_validation.py
++  python3 code/counterrotating_validation.py
++  python3 code/robustness.py
++  python3 code/proof_checks.py
++  python3 code/verify_all.py
++  python3 code/extensions.py
++  python3 code/noise_sensing.py
++  pdflatex paper.tex
++  bibtex paper
++  pdflatex paper.tex
++  pdflatex paper.tex
++
++The ringdown Monte Carlo uses seed 20261129 and runs 200 trials for each of 8 settings (1600 fits). It is a local initialization and circular-white-noise check, not a global-identifiability or total-photon-budget test. Retained-tail SNR is defined in the manuscript.
++The counter-rotating calculation assumes a specified coordinate-coupled auxiliary Hamiltonian and fixed local Markov damping. It checks mean-amplitude calibration only, not QFI in a non-RWA open-system model.
++
++Verification in this iteration: 208 existing numerical/algebraic checks and 5 new unittest cases passed. The local runtime lacked Matplotlib, so existing plotting blocks were omitted when running their numerical checks. Existing figure PDFs were retained, not regenerated. The new NumPy-only validation programs ran in full. Lean kernel verification and literature searches were not rerun in this iteration.
++The supplied manuscript remains a draft: author/affiliation/funding details need actual author information.

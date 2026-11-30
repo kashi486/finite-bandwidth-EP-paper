@@ -1,0 +1,21 @@
+Environment linear 3 0.001286139248759162
+Environment Kerr 3 0.001285258447517035
+Environment phase 3 0.0012869679713127058
+Environment Kerr+phase 3 0.0012867402969981194
+Environment Kerr+phase 4 0.001287096848198721
+Environment all_w500 3 0.0012870696444733374
+Environment all_w5000 3 0.0012867344803083969
+Environment all_w5000 4 0.0012870914987972435
+Environment all_w50_short 3 1.8228238844268194e-05
+Environment all_w50_short 4 1.8237667724167274e-05
+Amplitude output {'N': 4, 'cutoff': 2, 'T': 0.3, 'K': (1.0, 1.0), 'phase': (0.1, 0.2)} QFI 0.0012345010617664017 port 0.0011917014079132265 detected 0.0005969391957800283 seconds 0.011383999953977764
+Amplitude output {'N': 8, 'cutoff': 2, 'T': 0.3, 'K': (1.0, 1.0), 'phase': (0.1, 0.2)} QFI 0.0012266580053982177 port 0.0011835790732916789 detected 0.0005928288808817276 seconds 0.08467962499707937
+Amplitude output {'N': 16, 'cutoff': 2, 'T': 0.3, 'K': (1.0, 1.0), 'phase': (0.1, 0.2)} QFI 0.0012248518408121286 port 0.0011817046689781149 detected 0.0005918792906021388 seconds 1.3090945829753764
+Amplitude output {'N': 2, 'cutoff': 3, 'T': 0.3, 'K': (1.0, 1.0), 'phase': (0.1, 0.2)} QFI 0.00128588565536712 port 0.0012443120034423625 detected 0.000623344608007652 seconds 0.0152356670005247
+Amplitude output {'N': 4, 'cutoff': 3, 'T': 0.3, 'K': (1.0, 1.0), 'phase': (0.1, 0.2)} QFI 0.0012442740123092483 port 0.0012012730029180086 detected 0.0006016674339776215 seconds 0.24393004103330895
+Amplitude output {'N': 8, 'cutoff': 3, 'T': 0.3, 'K': (1.0, 1.0), 'phase': (0.1, 0.2)} QFI 0.0012361880845696749 port 0.0011929017525133777 detected 0.000597453944960091 seconds 15.723649916995782
+Amplitude output {'N': 4, 'cutoff': 4, 'T': 0.3, 'K': (1.0, 1.0), 'phase': (0.1, 0.2)} QFI 0.0012446659307586685 port 0.0012016593987665039 detected 0.0006018428610057138 seconds 6.243626916024368
+Amplitude output {'N': 2, 'cutoff': 3, 'T': 0.05, 'w0': 50.0, 'K': (1.0, 1.0), 'phase': (0.1, 0.2)} QFI 1.709536160436131e-05 port 1.6985123688708345e-05 detected 8.49704282246478e-06 seconds 0.01348399999551475
+Amplitude output {'N': 4, 'cutoff': 3, 'T': 0.05, 'w0': 50.0, 'K': (1.0, 1.0), 'phase': (0.1, 0.2)} QFI 1.7747702626031973e-05 port 1.7621547298628217e-05 detected 8.815192759550744e-06 seconds 0.23147479101317003
+Amplitude output {'N': 8, 'cutoff': 3, 'T': 0.05, 'w0': 50.0, 'K': (1.0, 1.0), 'phase': (0.1, 0.2)} QFI 1.7910515524352763e-05 port 1.7780985464602888e-05 detected 8.894896265495395e-06 seconds 15.056429207965266
+Amplitude output {'N': 4, 'cutoff': 4, 'T': 0.05, 'w0': 50.0, 'K': (1.0, 1.0), 'phase': (0.1, 0.2)} QFI 1.7746274891830452e-05 port 1.763186646369604e-05 detected 8.819930223360917e-06 seconds 6.210423292010091

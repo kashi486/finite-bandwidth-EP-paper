@@ -1,0 +1,410 @@
+{
+  "counterrotation": [
+    {
+      "r": 30.0,
+      "omega0_over_J": 5000,
+      "band_halfwidth_J": 10.0,
+      "remainder_bound": 3.8871484654241055e-06,
+      "max_remainder_norm": 2.9141933156436497e-06,
+      "max_response_error": 3.739048372848563e-07,
+      "uniform_band_response_bound": 3.887163575406032e-06,
+      "max_pole_imaginary_part": -2.1926954544867074
+    },
+    {
+      "r": 100.0,
+      "omega0_over_J": 5000,
+      "band_halfwidth_J": 10.0,
+      "remainder_bound": 3.065943606097156e-05,
+      "max_remainder_norm": 2.6017494730334514e-05,
+      "max_response_error": 4.373675639121836e-06,
+      "uniform_band_response_bound": 3.0660376090811917e-05,
+      "max_pole_imaginary_part": -2.315429851882153
+    },
+    {
+      "r": 300.0,
+      "omega0_over_J": 5000,
+      "band_halfwidth_J": 10.0,
+      "remainder_bound": 0.0002454217319910372,
+      "max_remainder_norm": 0.0002271856374020949,
+      "max_response_error": 4.005514800138614e-05,
+      "uniform_band_response_bound": 0.0002454819786033986,
+      "max_pole_imaginary_part": -2.353992957089968
+    }
+  ],
+  "dephasing_single_mode": {
+    "alpha": [
+      0.15384615384615383,
+      0.0
+    ],
+    "n": 0.03076923076923076,
+    "checks": {
+      "dimension": 13,
+      "trace_error": 0.0,
+      "stationary_residual": 7.977006231780662e-17,
+      "min_eigenvalue": 1.382267859191372e-29
+    },
+    "incoherent_population": 0.00710059171597633,
+    "incoherent_over_coherent": 0.30000000000000004
+  },
+  "dephasing_three_mode_linear_check": {
+    "alpha": [
+      [
+        0.02382591439599963,
+        0.007189788719091606
+      ],
+      [
+        -0.006923500243482433,
+        -0.014093563895307517
+      ],
+      [
+        -0.0012604511318375484,
+        -0.003085944502349442
+      ]
+    ],
+    "occupation": [
+      0.0006390570210089208,
+      0.000279620069133702,
+      1.2386687162633291e-05
+    ],
+    "relative_mean_error": 6.177553343005588e-10,
+    "checks": {
+      "dimension": 20,
+      "trace_error": 1.1102230246251565e-16,
+      "stationary_residual": 7.377307471350801e-17,
+      "min_eigenvalue": 6.374911470930001e-21
+    }
+  },
+  "negative_Kerr_checks": [
+    {
+      "phase_rates": [
+        0.0,
+        0.0
+      ],
+      "relative_mean_error": 0.00206506452609765,
+      "relative_cutoff_difference": 3.37578604620253e-07,
+      "cutoff4_checks": {
+        "dimension": 35,
+        "trace_error": 2.220446049250313e-16,
+        "stationary_residual": 1.0904802880642949e-16,
+        "min_eigenvalue": 1.1452691422110892e-26
+      }
+    },
+    {
+      "phase_rates": [
+        0.1,
+        0.2
+      ],
+      "relative_mean_error": 0.0018204576079975947,
+      "relative_cutoff_difference": 2.983282471562206e-07,
+      "cutoff4_checks": {
+        "dimension": 35,
+        "trace_error": 0.0,
+        "stationary_residual": 2.0078763419951014e-16,
+        "min_eigenvalue": 7.831517640302503e-24
+      }
+    }
+  ],
+  "driven_three_mode": [
+    {
+      "drive_f_over_J": 0.03,
+      "K_over_J": [
+        1.0,
+        1.0
+      ],
+      "phase_rates_over_J": [
+        0.0,
+        0.0
+      ],
+      "alpha": [
+        [
+          0.00720007923403813,
+          0.0023999110916975317
+        ],
+        [
+          -0.0024001255576151063,
+          -0.004799914701877232
+        ],
+        [
+          -0.000438178705129711,
+          -0.0008763476345188666
+        ]
+      ],
+      "occupation": [
+        5.760083942478246e-05,
+        2.8799957838417668e-05,
+        9.599933938919267e-07
+      ],
+      "relative_mean_error": 2.0661886229676505e-05,
+      "checks": {
+        "dimension": 20,
+        "trace_error": 0.0,
+        "stationary_residual": 1.6594554672734242e-17,
+        "min_eigenvalue": 1.6287292231406884e-30
+      }
+    },
+    {
+      "drive_f_over_J": 0.1,
+      "K_over_J": [
+        1.0,
+        1.0
+      ],
+      "phase_rates_over_J": [
+        0.0,
+        0.0
+      ],
+      "alpha": [
+        [
+          0.024002934477068874,
+          0.007996705814937643
+        ],
+        [
+          -0.008004650011935434,
+          -0.01599683988337273
+        ],
+        [
+          -0.0014606179639273418,
+          -0.002920873760760352
+        ]
+      ],
+      "occupation": [
+        0.0006401036290665033,
+        0.0003199947899299675,
+        1.0665851371827318e-05
+      ],
+      "relative_mean_error": 0.0002296014379788533,
+      "checks": {
+        "dimension": 20,
+        "trace_error": 2.220446049250313e-16,
+        "stationary_residual": 6.054143459726257e-17,
+        "min_eigenvalue": 2.878245583665036e-26
+      }
+    },
+    {
+      "drive_f_over_J": 0.3,
+      "K_over_J": [
+        1.0,
+        1.0
+      ],
+      "phase_rates_over_J": [
+        0.0,
+        0.0
+      ],
+      "alpha": [
+        [
+          0.07207917500104757,
+          0.023910743093118154
+        ],
+        [
+          -0.02412545056979549,
+          -0.04791443894134749
+        ],
+        [
+          -0.0043824548187518155,
+          -0.008755111720760931
+        ]
+      ],
+      "occupation": [
+        0.00576838885478576,
+        0.002879573087229267,
+        9.593418991518198e-05
+      ],
+      "relative_mean_error": 0.002068145928859589,
+      "checks": {
+        "dimension": 20,
+        "trace_error": 1.1102230246251565e-16,
+        "stationary_residual": 2.2860080884905047e-16,
+        "min_eigenvalue": 2.4115422984962732e-22
+      }
+    },
+    {
+      "drive_f_over_J": 0.03,
+      "K_over_J": [
+        1.0,
+        1.0
+      ],
+      "phase_rates_over_J": [
+        0.1,
+        0.2
+      ],
+      "alpha": [
+        [
+          0.007147838563177933,
+          0.002156845676175329
+        ],
+        [
+          -0.0020771536192925625,
+          -0.004228005299778409
+        ],
+        [
+          -0.000378140282013739,
+          -0.0009257761752558964
+        ]
+      ],
+      "occupation": [
+        5.75157947123675e-05,
+        2.5165810321198515e-05,
+        1.1147974958024538e-06
+      ],
+      "relative_mean_error": 1.8588458739002956e-05,
+      "checks": {
+        "dimension": 20,
+        "trace_error": 1.1102230246251565e-16,
+        "stationary_residual": 1.0442731584016905e-17,
+        "min_eigenvalue": 6.016794340373344e-24
+      }
+    },
+    {
+      "drive_f_over_J": 0.1,
+      "K_over_J": [
+        1.0,
+        1.0
+      ],
+      "phase_rates_over_J": [
+        0.1,
+        0.2
+      ],
+      "alpha": [
+        [
+          0.023828293497060806,
+          0.007186419569898309
+        ],
+        [
+          -0.006927335009109996,
+          -0.014091197509067642
+        ],
+        [
+          -0.0012606342104644068,
+          -0.003085678735547247
+        ]
+      ],
+      "occupation": [
+        0.0006391388422599901,
+        0.0002796205678249997,
+        1.2386150340074245e-05
+      ],
+      "relative_mean_error": 0.0002065595023400716,
+      "checks": {
+        "dimension": 20,
+        "trace_error": 0.0,
+        "stationary_residual": 6.018720585716664e-17,
+        "min_eigenvalue": 8.496433999972656e-21
+      }
+    },
+    {
+      "drive_f_over_J": 0.3,
+      "K_over_J": [
+        1.0,
+        1.0
+      ],
+      "phase_rates_over_J": [
+        0.1,
+        0.2
+      ],
+      "alpha": [
+        [
+          0.07154190043053901,
+          0.0214781653481868
+        ],
+        [
+          -0.020873969806381096,
+          -0.04221660297847888
+        ],
+        [
+          -0.003786303038379812,
+          -0.009250655699270992
+        ]
+      ],
+      "occupation": [
+        0.005758134282216504,
+        0.002516616071043998,
+        0.00011143674743121254
+      ],
+      "relative_mean_error": 0.0018605116021843658,
+      "checks": {
+        "dimension": 20,
+        "trace_error": 2.220446049250313e-16,
+        "stationary_residual": 3.53072646926073e-16,
+        "min_eigenvalue": 6.860737815189594e-18
+      }
+    }
+  ],
+  "cutoff_convergence": [
+    {
+      "phase_rates": [
+        0.0,
+        0.0
+      ],
+      "relative_cutoff_3_to_4_difference": 5.92009946993599e-07,
+      "cutoff4_checks": {
+        "dimension": 35,
+        "trace_error": 0.0,
+        "stationary_residual": 1.977606755188991e-16,
+        "min_eigenvalue": -7.627431230982344e-26
+      }
+    },
+    {
+      "phase_rates": [
+        0.1,
+        0.2
+      ],
+      "relative_cutoff_3_to_4_difference": 4.927259588549867e-07,
+      "cutoff4_checks": {
+        "dimension": 35,
+        "trace_error": 2.220446049250313e-16,
+        "stationary_residual": 3.1022443237547183e-16,
+        "min_eigenvalue": 1.3676571158198384e-23
+      }
+    }
+  ],
+  "thermal_cutoff14_to_18_susceptibility_difference": 3.55818637598084e-12,
+  "thermal_Kerr_weak_probe": [
+    {
+      "f": 0.001,
+      "alpha_over_f": [
+        0.8197613200933691,
+        -0.2482337350417743
+      ],
+      "n": 0.20000081972941738,
+      "checks": {
+        "dimension": 15,
+        "trace_error": 0.0,
+        "stationary_residual": 2.8772289300772877e-16,
+        "min_eigenvalue": 1.063418425508582e-11
+      }
+    },
+    {
+      "f": 0.0005,
+      "alpha_over_f": [
+        0.8197616182381674,
+        -0.24823352345564806
+      ],
+      "n": 0.20000020490850207,
+      "checks": {
+        "dimension": 15,
+        "trace_error": 0.0,
+        "stationary_residual": 9.912916679258723e-17,
+        "min_eigenvalue": 1.0634130404022503e-11
+      }
+    }
+  ],
+  "colored_phase_free_mode": [
+    {
+      "gamma": 0.2,
+      "tau": 0.01,
+      "max_relative_white_model_error": 0.002002001334000747,
+      "free_mode_error_bound": 0.002002001334000267
+    },
+    {
+      "gamma": 0.2,
+      "tau": 0.1,
+      "max_relative_white_model_error": 0.020201340026756442,
+      "free_mode_error_bound": 0.020201340026755814
+    },
+    {
+      "gamma": 0.2,
+      "tau": 1.0,
+      "max_relative_white_model_error": 0.2169367884915958,
+      "free_mode_error_bound": 0.22140275816016985
+    }
+  ]
+}

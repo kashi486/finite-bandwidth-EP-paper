@@ -1,0 +1,474 @@
+{
+  "assumptions": "Independent classical stationary Gaussian OU frequencies; covariance gamma_j/tau * exp(-abs(t-s)/tau); alpha=.3, r=10, K=(1,1); unobserved noise, terminal system and other ports traced out; fixed bare vacuum amplitude jumps.",
+  "rows": [
+    {
+      "QFI": 0.0012217329357474512,
+      "min_eigenvalue": 1.8999245481433353e-18,
+      "trace_error": 1.6764367671839864e-14,
+      "support_threshold": 1e-11,
+      "derivative_trace_error": 3.254748224381778e-13,
+      "detected": {
+        "QFI": 0.0006114304399345777,
+        "min_eigenvalue": 2.450615333858907e-19,
+        "trace_error": 1.6764367671839864e-14,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 3.25474807522415e-13
+      },
+      "N": 4,
+      "cutoff": 3,
+      "T": 0.3,
+      "r": 10.0,
+      "K": [
+        1.0,
+        1.0
+      ],
+      "phase_covariance_gamma": [
+        0.1,
+        0.2
+      ],
+      "tau": 0.1,
+      "alpha": 0.3,
+      "w0": null,
+      "samples": 1024,
+      "antithetic_pairs": 512,
+      "seed": 20261129,
+      "derivative_step": 0.002,
+      "detector_efficiency": 0.5,
+      "purity": 0.9985139128706401,
+      "scope": "Full reduced single-port mixed output; unobserved classical Gaussian OU phase noise; finite time-bin and total-excitation approximation."
+    },
+    {
+      "QFI": 0.0012122794166195964,
+      "min_eigenvalue": -1.3187006171807641e-17,
+      "trace_error": 6.8833827526759706e-15,
+      "support_threshold": 1e-11,
+      "derivative_trace_error": 3.9652063755641143e-13,
+      "detected": {
+        "QFI": 0.000606707898484263,
+        "min_eigenvalue": -3.682281650676196e-17,
+        "trace_error": 7.327471962526033e-15,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 3.965206472931544e-13
+      },
+      "N": 8,
+      "cutoff": 3,
+      "T": 0.3,
+      "r": 10.0,
+      "K": [
+        1.0,
+        1.0
+      ],
+      "phase_covariance_gamma": [
+        0.1,
+        0.2
+      ],
+      "tau": 0.1,
+      "alpha": 0.3,
+      "w0": null,
+      "samples": 512,
+      "antithetic_pairs": 256,
+      "seed": 20261129,
+      "derivative_step": 0.002,
+      "detector_efficiency": 0.5,
+      "purity": 0.9984739844595312,
+      "scope": "Full reduced single-port mixed output; unobserved classical Gaussian OU phase noise; finite time-bin and total-excitation approximation."
+    },
+    {
+      "QFI": 0.001213254569827978,
+      "min_eigenvalue": -3.619731220784275e-18,
+      "trace_error": 1.887379141862766e-14,
+      "support_threshold": 1e-11,
+      "derivative_trace_error": 3.194019530454633e-13,
+      "detected": {
+        "QFI": 0.0006071595461461898,
+        "min_eigenvalue": -2.473739844394486e-18,
+        "trace_error": 1.9095836023552692e-14,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 3.1940193140228255e-13
+      },
+      "N": 8,
+      "cutoff": 3,
+      "T": 0.3,
+      "r": 10.0,
+      "K": [
+        1.0,
+        1.0
+      ],
+      "phase_covariance_gamma": [
+        0.1,
+        0.2
+      ],
+      "tau": 0.1,
+      "alpha": 0.3,
+      "w0": null,
+      "samples": 2048,
+      "antithetic_pairs": 1024,
+      "seed": 20261129,
+      "derivative_step": 0.002,
+      "detector_efficiency": 0.5,
+      "purity": 0.9985400243359988,
+      "scope": "Full reduced single-port mixed output; unobserved classical Gaussian OU phase noise; finite time-bin and total-excitation approximation."
+    },
+    {
+      "QFI": 0.0012109646313584234,
+      "min_eigenvalue": -1.0502908589654909e-18,
+      "trace_error": 2.0095036745715333e-14,
+      "support_threshold": 1e-11,
+      "derivative_trace_error": 3.9695808847971836e-13,
+      "detected": {
+        "QFI": 0.0006060270367189383,
+        "min_eigenvalue": -1.0192522186103414e-17,
+        "trace_error": 1.9761969838327786e-14,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 3.9695807768170264e-13
+      },
+      "N": 16,
+      "cutoff": 3,
+      "T": 0.3,
+      "r": 10.0,
+      "K": [
+        1.0,
+        1.0
+      ],
+      "phase_covariance_gamma": [
+        0.1,
+        0.2
+      ],
+      "tau": 0.1,
+      "alpha": 0.3,
+      "w0": null,
+      "samples": 1024,
+      "antithetic_pairs": 512,
+      "seed": 20261129,
+      "derivative_step": 0.002,
+      "detector_efficiency": 0.5,
+      "purity": 0.9985129894487381,
+      "scope": "Full reduced single-port mixed output; unobserved classical Gaussian OU phase noise; finite time-bin and total-excitation approximation."
+    },
+    {
+      "QFI": 0.0012221382558241347,
+      "min_eigenvalue": -2.846573166606596e-19,
+      "trace_error": 1.4765966227514582e-14,
+      "support_threshold": 1e-11,
+      "derivative_trace_error": 5.410394393135725e-13,
+      "detected": {
+        "QFI": 0.0006116108132490481,
+        "min_eigenvalue": -1.9330884920930281e-16,
+        "trace_error": 1.4654943925052066e-14,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 5.410394499271269e-13
+      },
+      "N": 4,
+      "cutoff": 4,
+      "T": 0.3,
+      "r": 10.0,
+      "K": [
+        1.0,
+        1.0
+      ],
+      "phase_covariance_gamma": [
+        0.1,
+        0.2
+      ],
+      "tau": 0.1,
+      "alpha": 0.3,
+      "w0": null,
+      "samples": 1024,
+      "antithetic_pairs": 512,
+      "seed": 20261129,
+      "derivative_step": 0.002,
+      "detector_efficiency": 0.5,
+      "purity": 0.9985160377028055,
+      "scope": "Full reduced single-port mixed output; unobserved classical Gaussian OU phase noise; finite time-bin and total-excitation approximation."
+    },
+    {
+      "QFI": 1.7679458413915864e-05,
+      "min_eigenvalue": 1.8259862944191275e-22,
+      "trace_error": 0.0,
+      "support_threshold": 1e-11,
+      "derivative_trace_error": 2.2965132547214594e-13,
+      "detected": {
+        "QFI": 8.84353560895781e-06,
+        "min_eigenvalue": 2.3345689429714024e-23,
+        "trace_error": 4.440892098500626e-16,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 2.2965132558879295e-13
+      },
+      "N": 4,
+      "cutoff": 3,
+      "T": 0.05,
+      "r": 10.0,
+      "K": [
+        1.0,
+        1.0
+      ],
+      "phase_covariance_gamma": [
+        0.1,
+        0.2
+      ],
+      "tau": 0.02,
+      "alpha": 0.3,
+      "w0": 50.0,
+      "samples": 1024,
+      "antithetic_pairs": 512,
+      "seed": 20261129,
+      "derivative_step": 0.002,
+      "detector_efficiency": 0.5,
+      "purity": 0.999542944059407,
+      "scope": "Full reduced single-port mixed output; unobserved classical Gaussian OU phase noise; finite time-bin and total-excitation approximation."
+    },
+    {
+      "QFI": 1.7837103164313967e-05,
+      "min_eigenvalue": -3.4471209567594786e-19,
+      "trace_error": 1.5543122344752192e-15,
+      "support_threshold": 1e-11,
+      "derivative_trace_error": 3.6787283060243304e-13,
+      "detected": {
+        "QFI": 8.922375705950917e-06,
+        "min_eigenvalue": -5.3546439656639147e-20,
+        "trace_error": 1.5543122344752192e-15,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 3.6787283103354924e-13
+      },
+      "N": 8,
+      "cutoff": 3,
+      "T": 0.05,
+      "r": 10.0,
+      "K": [
+        1.0,
+        1.0
+      ],
+      "phase_covariance_gamma": [
+        0.1,
+        0.2
+      ],
+      "tau": 0.02,
+      "alpha": 0.3,
+      "w0": 50.0,
+      "samples": 512,
+      "antithetic_pairs": 256,
+      "seed": 20261129,
+      "derivative_step": 0.002,
+      "detector_efficiency": 0.5,
+      "purity": 0.9995409276506749,
+      "scope": "Full reduced single-port mixed output; unobserved classical Gaussian OU phase noise; finite time-bin and total-excitation approximation."
+    },
+    {
+      "QFI": 1.7839966654771802e-05,
+      "min_eigenvalue": -2.0569818009899468e-19,
+      "trace_error": 3.3306690738754696e-16,
+      "support_threshold": 1e-11,
+      "derivative_trace_error": 3.4301795850070364e-13,
+      "detected": {
+        "QFI": 8.923764449586129e-06,
+        "min_eigenvalue": -1.2689070851892558e-18,
+        "trace_error": 2.220446049250313e-16,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 3.430179586651575e-13
+      },
+      "N": 8,
+      "cutoff": 3,
+      "T": 0.05,
+      "r": 10.0,
+      "K": [
+        1.0,
+        1.0
+      ],
+      "phase_covariance_gamma": [
+        0.1,
+        0.2
+      ],
+      "tau": 0.02,
+      "alpha": 0.3,
+      "w0": 50.0,
+      "samples": 2048,
+      "antithetic_pairs": 1024,
+      "seed": 20261129,
+      "derivative_step": 0.002,
+      "detector_efficiency": 0.5,
+      "purity": 0.9995459808015014,
+      "scope": "Full reduced single-port mixed output; unobserved classical Gaussian OU phase noise; finite time-bin and total-excitation approximation."
+    },
+    {
+      "QFI": 1.7879105721420475e-05,
+      "min_eigenvalue": -8.341949020836465e-18,
+      "trace_error": 2.220446049250313e-16,
+      "support_threshold": 1e-11,
+      "derivative_trace_error": 1.951671036273439e-13,
+      "detected": {
+        "QFI": 8.943348824419439e-06,
+        "min_eigenvalue": -8.219504702882428e-18,
+        "trace_error": 0.0,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 1.9516710515537914e-13
+      },
+      "N": 16,
+      "cutoff": 3,
+      "T": 0.05,
+      "r": 10.0,
+      "K": [
+        1.0,
+        1.0
+      ],
+      "phase_covariance_gamma": [
+        0.1,
+        0.2
+      ],
+      "tau": 0.02,
+      "alpha": 0.3,
+      "w0": 50.0,
+      "samples": 1024,
+      "antithetic_pairs": 512,
+      "seed": 20261129,
+      "derivative_step": 0.002,
+      "detector_efficiency": 0.5,
+      "purity": 0.9995444906978215,
+      "scope": "Full reduced single-port mixed output; unobserved classical Gaussian OU phase noise; finite time-bin and total-excitation approximation."
+    },
+    {
+      "QFI": 1.7689872971785113e-05,
+      "min_eigenvalue": -1.5817704985476585e-16,
+      "trace_error": 6.661338147750939e-16,
+      "support_threshold": 1e-11,
+      "derivative_trace_error": 6.294235334535964e-13,
+      "detected": {
+        "QFI": 8.848324931382169e-06,
+        "min_eigenvalue": -1.4154674233306213e-18,
+        "trace_error": 1.1102230246251565e-16,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 6.294235333732242e-13
+      },
+      "N": 4,
+      "cutoff": 4,
+      "T": 0.05,
+      "r": 10.0,
+      "K": [
+        1.0,
+        1.0
+      ],
+      "phase_covariance_gamma": [
+        0.1,
+        0.2
+      ],
+      "tau": 0.02,
+      "alpha": 0.3,
+      "w0": 50.0,
+      "samples": 1024,
+      "antithetic_pairs": 512,
+      "seed": 20261129,
+      "derivative_step": 0.002,
+      "detector_efficiency": 0.5,
+      "purity": 0.999547633389412,
+      "scope": "Full reduced single-port mixed output; unobserved classical Gaussian OU phase noise; finite time-bin and total-excitation approximation."
+    },
+    {
+      "QFI": 1.7679458418509663e-05,
+      "min_eigenvalue": 1.8259862944191275e-22,
+      "trace_error": 0.0,
+      "support_threshold": 1e-11,
+      "derivative_trace_error": 2.12045346188169e-13,
+      "detected": {
+        "QFI": 8.843535611247206e-06,
+        "min_eigenvalue": 2.3345689429714024e-23,
+        "trace_error": 4.440892098500626e-16,
+        "support_threshold": 1e-11,
+        "derivative_trace_error": 2.120453462460862e-13
+      },
+      "N": 4,
+      "cutoff": 3,
+      "T": 0.05,
+      "r": 10.0,
+      "K": [
+        1.0,
+        1.0
+      ],
+      "phase_covariance_gamma": [
+        0.1,
+        0.2
+      ],
+      "tau": 0.02,
+      "alpha": 0.3,
+      "w0": 50,
+      "samples": 1024,
+      "antithetic_pairs": 512,
+      "seed": 20261129,
+      "derivative_step": 0.001,
+      "detector_efficiency": 0.5,
+      "purity": 0.999542944059407,
+      "scope": "Full reduced single-port mixed output; unobserved classical Gaussian OU phase noise; finite time-bin and total-excitation approximation."
+    },
+    {
+      "QFI": 1.7679458398572245e-05,
+      "min_eigenvalue": 1.8259862944191275e-22,
+      "trace_error": 0.0,
+      "support_threshold": 1e-10,
+      "derivative_trace_error": 2.2965132547214594e-13,
+      "detected": {
+        "QFI": 8.843535597010414e-06,
+        "min_eigenvalue": 2.3345689429714024e-23,
+        "trace_error": 4.440892098500626e-16,
+        "support_threshold": 1e-10,
+        "derivative_trace_error": 2.2965132558879295e-13
+      },
+      "N": 4,
+      "cutoff": 3,
+      "T": 0.05,
+      "r": 10.0,
+      "K": [
+        1.0,
+        1.0
+      ],
+      "phase_covariance_gamma": [
+        0.1,
+        0.2
+      ],
+      "tau": 0.02,
+      "alpha": 0.3,
+      "w0": 50,
+      "samples": 1024,
+      "antithetic_pairs": 512,
+      "seed": 20261129,
+      "derivative_step": 0.002,
+      "detector_efficiency": 0.5,
+      "purity": 0.999542944059407,
+      "scope": "Full reduced single-port mixed output; unobserved classical Gaussian OU phase noise; finite time-bin and total-excitation approximation."
+    },
+    {
+      "QFI": 1.7679458416125685e-05,
+      "min_eigenvalue": 1.8259862944191275e-22,
+      "trace_error": 0.0,
+      "support_threshold": 1e-12,
+      "derivative_trace_error": 2.2965132547214594e-13,
+      "detected": {
+        "QFI": 8.84353561014871e-06,
+        "min_eigenvalue": 2.3345689429714024e-23,
+        "trace_error": 4.440892098500626e-16,
+        "support_threshold": 1e-12,
+        "derivative_trace_error": 2.2965132558879295e-13
+      },
+      "N": 4,
+      "cutoff": 3,
+      "T": 0.05,
+      "r": 10.0,
+      "K": [
+        1.0,
+        1.0
+      ],
+      "phase_covariance_gamma": [
+        0.1,
+        0.2
+      ],
+      "tau": 0.02,
+      "alpha": 0.3,
+      "w0": 50,
+      "samples": 1024,
+      "antithetic_pairs": 512,
+      "seed": 20261129,
+      "derivative_step": 0.002,
+      "detector_efficiency": 0.5,
+      "purity": 0.999542944059407,
+      "scope": "Full reduced single-port mixed output; unobserved classical Gaussian OU phase noise; finite time-bin and total-excitation approximation."
+    }
+  ],
+  "limitations": "Monte Carlo state approximation, finite bins and total-excitation cap; no hardware spectrum or general colored-noise/steady-state theorem."
+}

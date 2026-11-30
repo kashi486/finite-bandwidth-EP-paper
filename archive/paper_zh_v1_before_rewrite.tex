@@ -1,0 +1,323 @@
+\documentclass[11pt,a4paper,fontset=mac]{ctexart}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,bm,booktabs,caption}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\newtheorem{theorem}{定理}
+\newtheorem{proposition}{命题}
+\newtheorem{corollary}{推论}
+\renewcommand{\proofname}{证明}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dg}{^{\dagger}}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+
+\title{记忆各向异性决定有限储库带宽如何展开异常点\\[4pt]\large（中文版，供内部阅读）}
+\author{[作者]\\ {}[单位]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+无源耦合谐振腔中的异常点（EP）通常由马尔可夫有效生成元给出，但产生耗散的储库总有有限带宽 $r$。我们证明，二阶 EP 附近的两个慢极点满足
+$(z_+-z_-)^2=4\varepsilon\,z_0\tr(NT)+\Delta_2\varepsilon^2+O(\varepsilon^3)$，其中 $\varepsilon=1/r$，该展开对系统参数一致成立；$z_0$ 是马尔可夫 EP 本征值，$N$ 是其幂零部分，$T$ 是记忆核的一阶时间矩，$\Delta_2$ 有闭式表达。因此，平方根展开当且仅当 $\tr(NT)\neq0$ 时发生。对于只有单一关联时间的储库，该展开速率完全由马尔可夫生成元和储库引起的损耗矩阵共同决定，因而无法区分共享这些数据的储库，无论它们在某个模式基下被称为“共同的”还是“独立的”；只有记忆的各向异性带来额外信息。让各向异性穿过 $\tr(NT)=0$ 会产生普适的交叉行为，并在反 $\mathcal{PT}$ 对称下给出有限带宽模型本身的精确 EP。对 EP 传感而言，工作点平移 $O(r^{-1})$，而非零的平方根响应率只受 $O(r^{-1})$ 的相对修正；实频响应与马尔可夫响应之差在全频域一致地不超过 $C/r$。在相干探测、真空或同温热噪声条件下，量子 Fisher 信息只依赖系统响应，因而在趋近 EP 时不发散，有限带宽对它的改变只有 $O(r^{-1})$：平方根极点分裂不会给估计系统参数的 QFI 带来相应的 $O(r^{-1/2})$ 修正。文末讨论一个拟议的超导实现方案所需的参数，以及腔磁子学中的对应量级。
+\end{abstract}
+
+\section{引言}
+异常点（本征值与本征矢同时简并的点）已在光子学、力学与超导平台中被常规实现~\cite{ElGanainy2018,Ozdemir2019,MiriAlu2019,Heiss2012}。无源系统中的一条标准路线是通过共享储库（例如共同波导）实现耗散耦合：它在有效生成元中产生复数的非对角元，从而在无增益的条件下得到反 $\mathcal{PT}$ 型 EP~\cite{MetelmannClerk2015,Zhang2025}。这类有效生成元依赖马尔可夫近似，即假设储库瞬时响应。
+
+真实储库的带宽有限。一种方便的精确描述是用辅助赝模代替结构化环境~\cite{Garraway1997,Tamascelli2018}；当带宽 $r\to\infty$ 时绝热消去赝模，就回到马尔可夫生成元。由于 EP 是谱的非一般、非解析点，有限带宽修正中哪些保留它、哪些破坏它、以什么速率破坏，并不显然。近期已有若干工作从不同角度触及这一问题。记忆可以产生没有马尔可夫对应的 EP，例如耦合腔中的高阶 EP~\cite{Shen2025}、波导 QED 中由延迟引起的 EP~\cite{Longhi2026}、开放量子电池中由记忆促成的三阶 EP~\cite{Ali2026}，以及非马尔可夫量子态扩散中的 EP 特征~\cite{Chen2026}。单一时间延迟被证明可在延迟耦合激光器中产生具有无穷多本征值对的超越型反 $\mathcal{PT}$ 谱~\cite{Wilkey2023}；非马尔可夫量子 EP 也已在超导量子比特耦合漏腔的实验中被观测到~\cite{ZhangPRL2025}。洛伦兹储库还可以把马尔可夫 EP2 移到有限谱宽下的 EP3~\cite{Lin2025}，在两个储库谱宽不同时提高 EP 阶数~\cite{Shen2025}，以及产生在马尔可夫极限下消失的 EP（用反应坐标分析）~\cite{Holst2026}；这些结果针对的是有限带宽，而非渐近大的带宽。对于马尔可夫极限下本就存在的 EP，文献~\cite{GhoshBhattacharya2026} 表明赝模浴会把光力 EP 在参数空间中平移；文献~\cite{Mastiukova2026} 针对晶格模型中的一个边缘 EP 报道了有限辅助线宽 $\kappa$ 使 EP 以 $\kappa^{-1/2}$ 展开、而有限时间传播子以 $\kappa^{-1}$ 收敛。目前缺少的是一个判据：对给定储库，平方根展开\emph{是否}发生，以及由储库的哪一个性质决定。
+
+本文回答三个物理问题：有限带宽会不会破坏马尔可夫 EP？答案是否取决于储库是“共同的”还是“独立的”？这对以平方根分裂为资源的 EP 传感意味着什么？在现有平台上效应有多大？数学核心是定理~\ref{thm:unfold}，它指出决定性的量是储库记忆时间矩阵 $T$ 在马尔可夫 EP 幂零部分 $N$ 上的投影 $\tr(NT)$。其首项是 Lidskii 关于 Jordan 块的微扰理论的一个实例~\cite{Lidskii1966,Moro1997,Kato}，我们把它当作工具使用；分析建立在绝热消元的不变流形表述之上~\cite{Egusquiza2013,Sanz2015}，我们把它用于 EP 处。本文的新内容是：第一，借助这一约化确定有限带宽储库在所有阶的微扰算符，并由此得到闭式的二阶系数；第二，由此推出的物理结论——单一关联时间的储库以马尔可夫生成元与储库引起的损耗矩阵决定的速率展开 EP，因而“共同储库”这一标签不具诊断性（推论~\ref{cor:uniform}）；在 $\tr(NT)\approx0$ 附近有一个普适交叉函数，并在反 $\mathcal{PT}$ 对称下预言有限带宽模型的精确 EP（命题~\ref{prop:cross} 与 \ref{prop:sym}）；用两个实控制量可以恢复精确 EP，并且平方根传感律在恢复点保持（命题~\ref{prop:sense}）；实频响应与马尔可夫形式之差在全频域一致地不超过 $C/r$（式~\eqref{eq:respbound}）；哈密顿量参数的量子 Fisher 信息在趋近 EP 时不发散，且只有 $O(r^{-1})$ 的改变（命题~\ref{prop:noise}）；第三，拟议超导实现方案的参数要求，以及腔磁子学中的对应量级（表~\ref{tab:platforms}）。
+
+\section{模型与马尔可夫极限}
+考虑 $n$ 个系统模（振幅 $a$，除非特别说明 $n=2$）与 $m$ 个辅助模 $c$，见图~\ref{fig:schem}。物理上，每个辅助模是一个强阻尼谐振器，例如耗散可调的微波谐振腔或有损辅助微环，它衰减进入宽带通道，并在系统模之间传递耗散耦合；等价地，它是洛伦兹储库的赝模~\cite{Garraway1997,Tamascelli2018}。振幅满足
+\begin{equation}
+  i\frac{d}{dt}\begin{pmatrix}a\\c\end{pmatrix}
+  = A_r\begin{pmatrix}a\\c\end{pmatrix},\quad
+  A_r=\begin{pmatrix}B & \sqrt r\,V\\ \sqrt r\,V\dg & -\tfrac{i}{2}rP\end{pmatrix},
+  \label{eq:model}
+\end{equation}
+其中 $B=h-iD$（$h=h\dg$，$D\succeq0$ 为局域马尔可夫损耗），$V\in\mathbb{C}^{n\times m}$，$P=\mathrm{diag}(\rho_\ell)>0$。以某个系统耦合 $J$ 为单位，辅助模线宽（能量衰减率）为 $\kappa_{a,\ell}=r\rho_\ell$，耦合为 $g=\sqrt r\,V$。我们在固定 $(B,V,P)$ 下取带宽极限 $r\to\infty$，这保持马尔可夫速率 $\propto g^2/\kappa_a$ 不变，并记 $\varepsilon=1/r$。式~\eqref{eq:model} 支配线性玻色系统的平均振幅与线性响应，且与储库温度无关，因为热噪声只进入二阶矩；因此下文关于极点与响应的结论都与温度无关。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/fig1_schematic.pdf}
+\caption{(a) 两个谐振腔 $a_{1,2}$，相干耦合为 $J$，局域损耗为 $D$，以强度 $g_{1,2}=\sqrt r\,V$ 耦合到线宽为 $\kappa_a=r\rho$ 的有损辅助模 $c$，后者衰减进入宽带通道；端口用于探测响应 $\chi$。(b) 辅助模相当于宽度为 $\kappa_a$ 的洛伦兹储库；马尔可夫极限在固定 $g^2/\kappa_a$ 下把它在系统频带（阴影）内拉平。}
+\label{fig:schem}
+\end{figure}
+
+精确消去 $c$ 得到自能
+\begin{equation}
+  \Sigma_r(z)=rV\,(z+\tfrac{i}{2}rP)^{-1}V\dg=-i\!\int_0^\infty\! dt\,e^{izt}K(t),
+\end{equation}
+其中记忆核 $K(t)=rVe^{-rPt/2}V\dg$。当 $|z|<r\min_\ell\rho_\ell/2$ 时，
+\begin{equation}
+  \Sigma_r(z)=-iS+\varepsilon zT+\varepsilon^2z^2U+O(\varepsilon^3),\label{eq:sigma}
+\end{equation}
+其中 $S=2VP^{-1}V\dg=\int K\,dt$，$\varepsilon T=4\varepsilon VP^{-2}V\dg=\int tK\,dt$，$U=8iVP^{-3}V\dg$。因此 $S$ 是马尔可夫损耗矩阵，$T$ 是以 $S$ 加权的记忆时间矩阵。马尔可夫生成元为 $A_0=B-iS$。
+
+\paragraph{马尔可夫锚点。} 贯穿全文的算例（E1）只有一个共同辅助模，$V=(1,1)^T/2$，$\rho=1$，
+$B=\begin{pmatrix}d/2-i(2+\eta)&1\\1&-d/2-i(2-\eta)\end{pmatrix}$。在 $d=-1$、$\eta=1$ 处，$A_0$ 与熟知的两腔共同通道模型一致：相干耦合 $J=1$，两腔的局域损耗分别为 $k+2J=3$ 与 $k=1$，耗散耦合 $\gamma=1/2$；该模型在失谐 $d=-2\gamma$ 处有二阶 EP，$z_0=-5i/2$。马尔可夫 Lindblad 量只通过 Gram 矩阵 $C\dg C$ 依赖于跳跃算符 $C$；用一个与失谐无关的模式旋转把它对角化，就把共同通道模型映射为损耗率为 $\mu\pm\sqrt{J^2+\gamma^2}$（$\mu=k+J+\gamma$）的独立损耗（已在机器精度上数值验证）。因此在马尔可夫层面，“共同”与“独立”耗散只是模式基的选择。在有限带宽下，另外两类信息变得有物理意义：马尔可夫损耗中哪一部分来自结构化储库（$S$，区别于局域损耗 $D$），以及储库的记忆时间。下面说明它们如何起作用。
+
+\section{展开判据}
+\paragraph{精确慢约化。} 采用绝热消元的不变流形方法~\cite{Egusquiza2013,Sanz2015}，寻找 $A_r$ 的不变子空间 $c=\sqrt{\varepsilon}\,Xa$。代入式~\eqref{eq:model} 得到 Riccati 型方程
+\begin{equation}
+  \varepsilon X(B+VX)=V\dg-\tfrac{i}{2}PX,\qquad A_{\rm eff}=B+VX. \label{eq:riccati}
+\end{equation}
+在 $\varepsilon=0$ 时解为 $X_0=-2iP^{-1}V\dg$，线性化算子 $X\mapsto-\tfrac{i}{2}PX$ 可逆，因此解析隐函数定理给出唯一解 $X(\varepsilon)$，在 $|\varepsilon|<\varepsilon_0$ 内解析。取 $\mathcal S=\begin{pmatrix}\mathbb 1&0\\ \sqrt\varepsilon X&\mathbb 1\end{pmatrix}$，式~\eqref{eq:riccati} 恰好等价于 $\mathcal S^{-1}A_r\mathcal S$ 为分块上三角，对角块为 $A_{\rm eff}$ 与 $-\tfrac{i}{2}rP-XV$。其余 $m$ 个本征值因此落在 $-ir\rho_\ell/2$ 的 $O(1)$ 邻域内。于是当 $r$ 足够大时，$n$ 个慢极点\emph{精确地}等于解析的 $n\times n$ 矩阵
+\begin{equation}
+  A_{\rm eff}=A_0+\varepsilon\,TA_0+\varepsilon^2\,(UA_0^2+T^2A_0)+O(\varepsilon^3) \label{eq:aeff}
+\end{equation}
+的本征值，系数由逐阶求解式~\eqref{eq:riccati} 得到（附录~\ref{app:proofs}）。由于两组谱不相交，$A_r$ 在慢极点处的 Jordan 结构与 $A_{\rm eff}$ 相同。注意，截断自能的猜测 $(\mathbb 1-\varepsilon T)^{-1}A_0$ 只能重现一阶项。
+
+记 $q(M)=\tfrac14(\tr M)^2-\det M$，则慢极点为 $z_\pm=\tfrac12\tr A_{\rm eff}\pm\sqrt{q(A_{\rm eff})}$，分裂的平方
+\begin{equation}
+  \Delta(\varepsilon)\equiv(z_+-z_-)^2=4q(A_{\rm eff}(\varepsilon))
+\end{equation}
+关于 $\varepsilon$ 解析。设 $A_0$ 有二阶 EP：$A_0=z_0+N$，$N\neq0$，$N^2=0$。
+
+\begin{theorem}\label{thm:unfold}
+令 $\kappa_1=z_0\tr(NT)$。则 $\Delta(\varepsilon)=4\kappa_1\varepsilon+\Delta_2\varepsilon^2+O(\varepsilon^3)$，其中
+\begin{equation}
+  \tfrac14\Delta_2=z_0^2[q(T)+\tr(NU)]+z_0\big[2\tr(NT^2)-\tfrac12\tr T\,\tr(NT)\big]+\tfrac14\tr(NT)^2. \label{eq:delta2}
+\end{equation}
+(i) 若 $\kappa_1\neq0$，则 $z_\pm=z_0\pm\sqrt{\varepsilon\kappa_1}+O(\varepsilon)$，$|z_+-z_-|=\Theta(r^{-1/2})$。(ii) 若 $\kappa_1=0$，则 $\tfrac14\Delta_2=z_0^2[q(T)+\tr(NU)]$，且
+\begin{equation}
+  \lim_{r\to\infty}r\,(z_+-z_-)=\pm z_0\sqrt{(\tr T)^2-4\det T+4\tr(NU)},
+\end{equation}
+即分裂为 $O(r^{-1})$；若 $\Delta\equiv0$，则对所有 $r$ 分裂都严格为零。
+\end{theorem}
+
+\begin{proof}
+对任意 $2\times2$ 矩阵 $M,E$，有 $q(M+E)=q(M)+\tr(N_ME)+q(E)$，其中 $N_M=M-\tfrac12\tr M$；这由 $\det(X+Y)=\det X+\det Y+\tr(\mathrm{adj}X\,Y)$ 及 $\mathrm{adj}N_M=-N_M$ 得到。把它用于式~\eqref{eq:aeff}，并利用 $q(A_0)=0$。一阶项为 $\tr(NTA_0)=z_0\tr(NT)+\tr(TN^2)=\kappa_1$。二阶项为 $\tr(NA_2)+q(TA_0)$。由 $N^2=0$，$\tr(NUA_0^2)=z_0^2\tr(NU)$，$\tr(NT^2A_0)=z_0\tr(NT^2)$。再对 $TA_0=z_0T+TN$ 使用同一恒等式，得 $q(TA_0)=z_0^2q(T)+z_0[\tr(NT^2)-\tfrac12\tr T\tr(NT)]+\tfrac14\tr(NT)^2$，即得式~\eqref{eq:delta2}。若 $\kappa_1=0$，Cayley--Hamilton 定理给出 $\tr(NT^2)=\tr T\,\tr(NT)=0$。结论 (i)、(ii) 由 $z_\pm=\tfrac12\tr A_{\rm eff}\pm\tfrac12\sqrt{\Delta}$ 及 $\Delta$ 的解析性得到。
+\end{proof}
+
+证明中用到的全部恒等式，以及下文每个算例的系数 $A_1$、$A_2$、$\Delta_2$，都用精确的高斯有理数运算核验过（附录~\ref{app:num}）。三点说明：(a) $\tr(NT)$ 在系统模的任意幺正变换（$B\to WBW\dg$，$V\to WV$）下不变；由于 $\tr N=0$，只有 $T$ 的无迹部分有贡献。(b) 判据只通过 $K(t)$ 的一阶矩依赖储库；对一阶矩有限的一般记忆核，同样的首阶结论形式上成立，只需把 $\varepsilon T$ 换成 $\int tK\,dt$。(c) 结论 (i) 是 Jordan 块受扰动 $\varepsilon TA_0$ 时的二维 Lidskii 结果~\cite{Lidskii1966,Moro1997}；约化~\eqref{eq:riccati} 的作用是确定有限带宽储库对应的这一扰动。
+
+\begin{corollary}[单一关联时间]\label{cor:uniform}
+若 $P=\rho\,\mathbb{1}$，则 $T=2S/\rho$，$\kappa_1=(2/\rho)\,z_0\tr(NS)$，由马尔可夫生成元 $A_0$ 和储库引起的损耗矩阵 $S$ 共同决定。
+\end{corollary}
+
+因此，任何两种共享 $A_0$、储库损耗矩阵 $S$ 与单一关联时间的有限带宽补全，在首阶上以相同方式展开 EP，无论储库在某个模式基下是“共同的”还是“独立的”；对整个模型施加系统模的幺正旋转也属于这种情形。只共享 $A_0$ 是不够的，因为同一个 $A_0=B-iS$ 可以有不同的局域损耗与储库损耗划分。例如 $A_0=\sigma_x-i\,\mathrm{diag}(3.5,1.5)$、$P=\mathbb 1$ 既可由 $S=\mathbb 1/2$、$D=\mathrm{diag}(3,1)$ 得到，此时 $\kappa_1=0$；也可由 $S=\mathrm{diag}(0.75,0.25)$、$D=\mathrm{diag}(2.75,1.25)$ 得到，此时 $\kappa_1=-5/2$。反之，耦合相等、关联时间相等的独立浴（$S\propto T\propto\mathbb{1}$）给出 $\kappa_1=0$。进一步，若 $\Sigma_r(z)$ 对所有 $z$ 都是标量（等价于每个 $VP^{-k}V\dg\propto\mathbb 1$），且 $B$ 本身有 EP，$B=\lambda+N_B$，则 EP 在所有足够大的有限 $r$ 下严格保留。对 $Z_{j,n}=VP^{-j}X_n$ 的递推（附录~\ref{app:proofs}）作归纳，可知每个 $Z_{j,n}$，从而 $A_{\rm eff}=B+VX$ 的每个系数，都是 $B$ 的多项式，于是 $A_{\rm eff}=f_\varepsilon(B)=f_\varepsilon(\lambda)+f_\varepsilon'(\lambda)N_B$，其中 $f'_\varepsilon(\lambda)=1+O(\varepsilon)\neq0$，即幂零部分非零且 $q(A_{\rm eff})\equiv0$。
+
+\paragraph{多个系统模。} 约化~\eqref{eq:riccati}--\eqref{eq:aeff} 对任意 $n$ 成立。设 $A_0$ 在 $z_0$ 处有孤立的二阶 EP，右本征矢为 $x$，Jordan 伙伴为 $x_1$（$(A_0-z_0)x_1=x$），左本征矢 $y$ 归一化为 $y\dg x_1=1$。对 $A_{\rm eff}=A_0+\varepsilon TA_0+O(\varepsilon^2)$ 应用 Lidskii 定理得
+\begin{equation}
+  (z_+-z_-)^2=4\varepsilon\,\kappa_1+O(\varepsilon^{3/2}),\qquad \kappa_1=z_0\,y\dg Tx, \label{eq:nmode}
+\end{equation}
+当 $n=2$ 时 $N=xy\dg$，回到 $z_0\tr(NT)$。推论~\ref{cor:uniform} 不变地成立。在一个含两个辅助模的无源三模算例中，$r=10^6$ 时 $r(z_+-z_-)^2$ 与 $4\kappa_1$ 的相对偏差为 $3\times10^{-5}$（附录~\ref{app:num}）。
+
+\section{算例}
+下列数值均由约化方程 $F_r=0$ 加 Newton 迭代求得，并在 $r\le10^4$ 时与完整矩阵~\eqref{eq:model} 的本征值交叉校验。E1 与 E2（$\alpha=2$）的偏差小于 $10^{-11}$，E3 为 $4\times10^{-9}$，与近亏损本征值的条件数 $\sim\epsilon_{\rm mach}\|A_r\|/|z_+-z_-|$ 一致，见附录~\ref{app:num}。
+
+\paragraph{E1：共同赝模。} $T=uu\dg$，$\tr(NT)=u\dg Nu=2-i$，$4\kappa_1=-10-20i$。式~\eqref{eq:delta2} 给出 $\Delta_2=-102-164i$，故 $r(z_+-z_-)^2=-10-20i-(102+164i)/r+\dots$；数值上 $r=10^6$ 时 $r(z_+-z_-)^2=-10.000102-20.000164i$，$\log|z_+-z_-|$ 的拟合斜率为 $-0.500$（图~\ref{fig:unfold}(a)）。由于 $\rho$ 均匀，推论~\ref{cor:uniform} 适用：$\kappa_1=2z_0\tr(NS)$。
+
+\paragraph{E2：记忆不等的独立浴。} 取 $B=\sigma_x-i\,\mathrm{diag}(3,1)$，$V=\mathrm{diag}(\sqrt{\rho_1},\sqrt{\rho_2})/2$，$\rho=(1,\alpha)$。则 $S=\mathbb{1}/2$，$A_0$ 在 $z_0=-5i/2$ 处有 EP，$N=\sigma_x-i\sigma_z$，$T=\mathrm{diag}(1,\alpha^{-1})$。定理~\ref{thm:unfold} 预言 $4\kappa_1=-10(1-\alpha^{-1})$：展开完全由记忆各向异性驱动。图~\ref{fig:unfold}(b) 在 $0.3\le\alpha\le3$ 范围内证实了这一预言。$\alpha=1$ 时自能为标量，EP 严格保留；数值上在每个 $r$ 下两个根都在工作精度内无法分辨，$|F_r|,|F_r'|<10^{-15}$，与这一精确简并一致；该情形不参与任何标度拟合。
+
+\paragraph{E3：非标量记忆下的零收缩。} 让两个辅助模（$\rho_\pm=1,2$）以强度 $\rho_\pm/4$ 耦合到 $\sigma_y$ 本征组合 $v_\pm=(1,\pm i)/\sqrt2$。则 $S=\mathbb{1}/2$（与 E2 有相同的 $A_0$），但 $T=\tfrac34\mathbb{1}+\tfrac14\sigma_y$ 不是标量。由于 $\tr(N\sigma_y)=0$，有 $\kappa_1=0$，且 $\tr(NU)=0$；定理~\ref{thm:unfold}(ii) 给出 $r|z_+-z_-|\to|z_0|\sqrt{(\tr T)^2-4\det T}=5/4$，与 $r=10^6$ 时的数值 $1.2502$ 及斜率 $-1.000$ 吻合。可见非标量记忆也不足以导致平方根展开：关键在于它在 $N$ 上的投影。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig2_unfolding.pdf}
+\caption{(a) E1（共同赝模）、E2（$\alpha=2$）与 E3（零收缩）的慢极点分裂随带宽的变化。线为定理~\ref{thm:unfold} 的预言：E1 与 E2 为 $\sqrt{4|\kappa_1|/r}$，E3 为 $(5/4)/r$。(b) E2 的展开系数随记忆时间比 $\alpha$ 的变化；点为 $r=10^6$ 时的 $r(z_+-z_-)^2$，线为 $4z_0\tr(NT)=-10(1-\alpha^{-1})$。}
+\label{fig:unfold}
+\end{figure}
+
+\section{$\tr(NT)=0$ 附近的交叉}
+定理~\ref{thm:unfold} 区分了 $\kappa_1\neq0$ 与 $\kappa_1=0$，但实际中 $\kappa_1$ 是储库参数的连续函数。两种情形由一个标度函数连接。
+
+\begin{proposition}[一致交叉]\label{prop:cross}
+设 $(B,V,P)$ 解析地依赖于紧集 $\mathcal K$ 中的参数 $p$，且在 $\mathcal K$ 上 $A_0(p)$ 都有二阶 EP。则 $r^2\Delta=4\kappa_1(p)\,r+\Delta_2(p)+O(r^{-1})$ 对 $p\in\mathcal K$ 一致成立。因此，在 $\Delta_2(p)\neq0$ 处，记 $x=4\kappa_1r/\Delta_2$，有
+\begin{equation}
+  r\,|z_+-z_-|=\big|\Delta_2\,(1+x)+O(r^{-1})\big|^{1/2}. \label{eq:cross}
+\end{equation}
+\end{proposition}
+\begin{proof}
+式~\eqref{eq:riccati} 的隐函数论证在带参数时同样成立，因此 $\Delta(\varepsilon,p)=4q(A_{\rm eff})$ 在 $\{|\varepsilon|<\varepsilon_0\}\times\mathcal K$ 上联合解析，由紧性可取 $\varepsilon_0>0$ 与 $p$ 无关。Cauchy 估计给出二阶之后的 Taylor 余项上界 $M\varepsilon^3$，$M$ 与 $p$ 无关。各系数即定理~\ref{thm:unfold} 中的系数。
+\end{proof}
+
+未归一化的展开在整个 $\mathcal K$ 上成立；标度形式~\eqref{eq:cross} 要求 $\Delta_2\neq0$，这在下面的参数族中 $\theta=\pi/4$ 附近成立。平方根区为 $|x|\gg1$，即 $|\kappa_1|\gg|\Delta_2|/4r$；线性区为 $|x|\ll1$。为验证这一点，取 $B=\sigma_x-i\,\mathrm{diag}(3,1)$，两个辅助模 $\rho=(1,2)$ 以强度 $\rho_\ell/4$ 耦合到正交归一对 $u_1=(\cos\theta,i\sin\theta)$、$u_2=(i\sin\theta,\cos\theta)$。则对每个 $\theta$ 都有 $S=\mathbb 1/2$，马尔可夫生成元及其 EP 与 $\theta$ 无关，而 $T=\sum_\ell\rho_\ell^{-1}u_\ell u_\ell\dg$ 在 E2（$\theta=0$，$\alpha=2$）与 E3（$\theta=\pi/4$）之间插值。在 $|\theta-\pi/4|\le0.15$ 上，余项满足 $r\sup_\theta|r^2\Delta-4\kappa_1r-\Delta_2|=172,157,155$（$r=10^2,10^3,10^4$），证实 $O(r^{-1})$ 的一致收敛。在 $\theta=\pi/4$ 附近，所有 $r$ 的数据都塌缩到 $|1+x|^{1/2}$ 上（图~\ref{fig:cross}(a)）。
+
+交叉函数在 $x=-1$ 处为零。有限带宽模型在该处是否有精确 EP，取决于 $\Delta$ 能否沿一条单参数路径为零。一般不能，因为 $\Delta=0$ 是一个复条件；但对称性可以使 $\Delta$ 为实数。
+
+\begin{proposition}[反 $\mathcal{PT}$ 对称与精确 EP]\label{prop:sym}
+设存在对角符号矩阵 $\Gamma_s$（系统）与 $\Gamma_a$（辅助）使
+\begin{equation}
+  \Gamma_s\bar B\,\Gamma_s=-B,\qquad \Gamma_s\bar V\,\Gamma_a=-V, \label{eq:sym}
+\end{equation}
+其中上横线表示复共轭。则 $G=\mathrm{diag}(\Gamma_s,\Gamma_a)$ 对每个 $r$ 满足 $GA_rG^{-1}=-\bar A_r$，因此 $A_r$ 的谱在 $z\mapsto-\bar z$ 下对称。若 $A_0$ 有孤立的 EP2，则对所有足够大的 $r$，$\Delta(\varepsilon)$ 为实数。
+\end{proposition}
+\begin{proof}
+$GA_rG^{-1}$ 的各块为 $\Gamma_sB\Gamma_s=-\bar B$，$\sqrt r\,\Gamma_sV\Gamma_a=-\sqrt r\,\bar V$，$\sqrt r\,\Gamma_aV\dg\Gamma_s=-\sqrt r\,\overline{V\dg}$（由第二个关系取转置得到），以及 $\Gamma_a(-\tfrac{i}{2}rP)\Gamma_a=-\tfrac{i}{2}rP=-\overline{(-\tfrac{i}{2}rP)}$，故 $GA_rG^{-1}=-\bar A_r$。同样的关系在 $r=\infty$ 时对 $A_0$ 成立，所以 EP 本征值满足 $z_0=-\bar z_0$，即为纯虚数。$r$ 足够大时，两个慢极点位于 $z_0$ 附近一个不含其他本征值的小圆盘内；该圆盘在 $z\mapsto-\bar z$ 下不变，所以慢极点对被映回自身。要么 $z_\pm=-\bar z_\pm$（两者都是纯虚数，$z_+-z_-\in i\mathbb R$，$\Delta\le0$），要么 $z_+=-\bar z_-$（$z_+-z_-=-2\,\mathrm{Re}\,z_-\in\mathbb R$，$\Delta\ge0$）。两种情形下都有 $\Delta\in\mathbb R$。
+\end{proof}
+
+这两种情形分别是反 $\mathcal{PT}$ 对称对的对称未破缺相与破缺相（对延迟型记忆，类似的相在文献~\cite{Wilkey2023} 中被研究过），有限带宽模型的精确 EP 就是两者之间的转变点。在 $\theta$ 族中，取 $\Gamma_s=\sigma_z$、$\Gamma_a=\mathrm{diag}(-1,1)$，式~\eqref{eq:sym} 对每个 $\theta$ 成立：$\sigma_z\sigma_x\sigma_z=-\sigma_x$，损耗为实数，且 $\sigma_z\bar u_1=u_1$、$\sigma_z\bar u_2=-u_2$。数值上 $\|GA_rG^{-1}+\bar A_r\|$ 严格为零。由于 $\Delta(\theta)$ 是实的连续函数，而由命题~\ref{prop:cross}，$r^2\Delta=\Delta_2(1+x)+O(r^{-1})$ 在 $x$ 穿过 $-1$ 时变号，介值定理给出 $\theta^*$ 使 $\Delta(\theta^*)=0$，且 $x(\theta^*)=-1+O(r^{-1})$。该简并是亏损的而非对角可化的：$A_{\rm eff}-z^*=N+O(\varepsilon)\neq0$，故 $A_{\rm eff}$ 不是标量。二分法给出 $x(\theta^*)=-1.218,-1.018,-1.0018$（$r=10^2,10^3,10^4$）。在每个点，完整矩阵 $A_r-z^*$ 只有一个奇异值小于 $2\times10^{-13}$，下一个约为 2，因此这是完整模型真正的 EP2。可见 $O(r^{-1})$ 的记忆各向异性能够抵消二阶分裂，在偏离零收缩点 $O(r^{-1})$ 的储库构型上形成精确 EP。没有这种对称性时，精确 EP 还需要再加一个实控制量，如第~\ref{sec:restore} 节。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig3_crossover_sensing.pdf}
+\caption{(a) $\theta$ 族在 $\tr(NT)=0$ 附近的交叉：标度化分裂随 $x=4\kappa_1r/\Delta_2$ 的变化，$r=10^2$--$10^4$（点，完整矩阵本征值），线为命题~\ref{prop:cross} 的标度函数 $|1+x|^{1/2}$。(b) E1 的传感：从恢复的 EP 出发（实线；与马尔可夫的 $\sqrt{|s_\infty|\delta}$ 虚点线重合）与从名义马尔可夫 EP 出发（虚线，在 $|4\kappa_1/r|^{1/2}$ 处饱和），分裂随失谐微扰 $\delta$ 的变化。}
+\label{fig:cross}
+\end{figure}
+
+\section{恢复精确 EP}\label{sec:restore}
+在固定控制参数下，有限带宽一般会消除 EP。由于 EP 条件是一个复方程，两个实控制量就可以恢复它。到一阶，慢极点判别式为零的条件是
+\begin{equation}
+  q(c)+\varepsilon\,z_0\tr(NT)=0,\qquad q=\tfrac14(\tr A_0)^2-\det A_0, \label{eq:restore}
+\end{equation}
+其中 $c$ 表示控制参数。对 E1 取 $c=(d,\eta)$，$q=\tfrac{d^2}{4}-\eta^2+\tfrac34-i(d\eta+1)$，在 $(-1,1)$ 处线性化式~\eqref{eq:restore} 得 $\delta d=-5\varepsilon$，$\delta\eta=O(\varepsilon^2)$。由于 $\Delta(\varepsilon;c)=4q(A_{\rm eff})$ 联合解析，且 $q$ 关于 $(d,\eta)$ 的实 Jacobian 行列式为 $-5/2\neq0$，隐函数定理给出唯一的实解析分支。用精确运算逐阶求解得
+\begin{equation}
+  d^*=-1-5\varepsilon-\tfrac{61}{2}\varepsilon^2+O(\varepsilon^3),\qquad \eta^*=1+\tfrac12\varepsilon^2+O(\varepsilon^3).
+\end{equation}
+对 $(z,d,\eta)$ 数值求解 $F_r=F_r'=0$ 的结果与之吻合：$r=10^4$ 时 $r(d^*+1)=-5.0031$，$r^2(\eta^*-1)=0.5011$（图~\ref{fig:resp}(a)）。在每个求得的点上，完整的 $3\times3$ 矩阵 $A_r-z^*$ 恰有一个为零的奇异值（$<10^{-14}$，下一个约为 $2.24$），且 $F_r''(z^*)\approx2\neq0$：恢复点是完整模型真正的二阶 EP，而不仅是约化模型的 EP。记忆在两参数族中平移而非单纯破坏 EP，这一点文献~\cite{GhoshBhattacharya2026} 曾在一个具体的光力浴中发现；式~\eqref{eq:restore} 则以 $\tr(NT)$ 给出一般的一阶平移。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig4_restoration_response.pdf}
+\caption{(a) E1 的恢复 EP 分支：$r(d^*+1)\to-5$，$r^2(\eta^*-1)\to1/2$（线）。(b) 实频响应的最大偏差 $\sup_{\omega\in\mathbb R}\|\chi_r(\omega)-\chi_\infty(\omega)\|_2$ 按 $r^{-1}$ 缩放，与固定路径下极点分裂的 $\Theta(r^{-1/2})$ 对比。}
+\label{fig:resp}
+\end{figure}
+
+\section{对 EP 传感的意义}
+对实频率 $\omega$，$\Sigma_r(\omega)=V(\varepsilon\omega+\tfrac{i}{2}P)^{-1}V\dg$ 关于 $\varepsilon$ 解析，因为 $\varepsilon\omega+i\rho_\ell/2$ 永不为零。因此系统响应 $\chi_r(\omega)=[\omega-B-\Sigma_r(\omega)]^{-1}$ 也关于 $\varepsilon$ 解析：
+\begin{equation}
+  \chi_r(\omega)=\chi_\infty(\omega)+\varepsilon\,\omega\,\chi_\infty(\omega)T\chi_\infty(\omega)+O(\varepsilon^2).
+\end{equation}
+非解析的 $\sqrt\varepsilon$ 展开只存在于向极点的解析延拓中。此外，该偏差有一个对频率一致的上界：若 $D\succeq d_{\min}\mathbb 1$ 且 $d_{\min}>0$（每个模都有损耗），则对任意 $r>0$
+\begin{equation}\label{eq:respbound}
+  \sup_{\omega\in\mathbb R}\|\chi_r(\omega)-\chi_\infty(\omega)\|_2\le\frac{C}{r},\qquad C=\frac{4\|V\|_2^2(R+d_{\min})}{\rho_{\min}^2d_{\min}^2},
+\end{equation}
+其中 $R=\|B\|_2+2\|V\|_2^2/\rho_{\min}$，$\rho_{\min}=\min_\ell\rho_\ell$，$\|\cdot\|_2$ 为谱范数。常数 $C$ 与 $\omega$ 和 $r$ 都无关（附录~\ref{app:proofs}）；对 E1，$C\approx10.55$。对 E1 数值上 $r\sup_\omega\|\chi_r-\chi_\infty\|_2\to0.560$，在 $\omega=2.5$ 附近取到（最大值在 $|\omega|\le30$ 上计算；对 $|\omega|\ge30$，附录~\ref{app:proofs} 的上界给出 $r\|\chi_r-\chi_\infty\|_2\le0.091$），且 $\lim_{r\to\infty}r\|\chi_r(1)-\chi_\infty(1)\|_2=296/841$（$r=100$ 时为 $0.35187$；图~\ref{fig:resp}(b)）。$r=10^6$ 时极点分裂为 $4.7\times10^{-3}$，而响应的最大偏差只有 $5.6\times10^{-7}$。因此有限带宽在 $O(r^{-1})$ 内保持 EP 的特征线形不变，观测展开需要提取极点（例如从振铃瞬态），而不能靠直接看谱。这与文献~\cite{Mastiukova2026} 的有限时间传播子估计一致。
+
+EP 传感器利用的是平方根律 $|z_+-z_-|\propto\delta^{1/2}$，其中 $\delta$ 是控制参数的微扰~\cite{Wiersig2014,LauClerk2018}。问题是有限带宽是否破坏这一规律。
+
+\begin{proposition}[在恢复的 EP 处传感]\label{prop:sense}
+设 $c^*(\varepsilon)$ 为恢复的 EP（式~\eqref{eq:restore}），沿实方向 $e$ 扰动控制参数，$c=c^*(\varepsilon)+\delta e$。则 $\Delta=s(\varepsilon)\,\delta+O(\delta^2)$，且 $s(\varepsilon)=s_\infty+O(\varepsilon)$，其中 $s_\infty=4\,e\cdot\nabla_cq(A_0)$ 在 $c^*(0)$ 处取值。若 $s_\infty\neq0$，则 $|z_+-z_-|=|s_\infty\delta|^{1/2}[1+O(\varepsilon)+O(\delta)]$；沿 $s_\infty=0$ 的方向，控制量对判别式没有一阶影响，推不出平方根律。
+\end{proposition}
+\begin{proof}
+$\Delta(\varepsilon;c)$ 联合解析，且 $\Delta(\varepsilon;c^*(\varepsilon))=0$。对 $\delta$ 展开；系数 $s(\varepsilon)=e\cdot\nabla_c\Delta$（在 $(\varepsilon,c^*(\varepsilon))$ 处取值）关于 $\varepsilon$ 解析，在 $\varepsilon=0$ 时等于 $s_\infty$。
+\end{proof}
+
+对 E1 取 $e$ 沿失谐 $d$ 方向，$s_\infty=-2-4i\neq0$。数值上，$|z_+-z_-|$ 对 $\delta$ 的双对数斜率在每个 $r$ 下都是 $0.5000$，且 $r|s(\varepsilon)/s_\infty-1|=4.00,3.64,3.64$（$r=10^2,10^3,10^4$，图~\ref{fig:cross}(b)）。若传感器仍工作在名义马尔可夫 EP $c^*(0)$，则 $\Delta=4\kappa_1\varepsilon+s_\infty\delta+\dots$。此时平方根律只在 $|\delta|\gg4|\kappa_1|/(|s_\infty|r)$（对 E1 为 $5/r$）时成立；低于这一尺度，分裂饱和于 $|4\kappa_1/r|^{1/2}$（图~\ref{fig:cross}(b) 中的虚线）。
+
+总之，对基于线形的读出，有限带宽的影响受式~\eqref{eq:respbound} 约束，并随 $r^{-1}$ 趋于零；对基于极点的读出，代价只是把工作点重新校准 $O(r^{-1})$，若不校准，则极点分裂会出现探测下限 $\delta_{\min}\sim4|\kappa_1|/(|s_\infty|r)$。但响应率不等于灵敏度：限制传感器的是信号与噪声之比，下面讨论这一点。
+
+\paragraph{噪声限制下的灵敏度。} 设每个系统模 $j$ 以总振幅衰减率 $D_{jj}$（$D$ 为对角阵）衰减到各自的通道中，其中模 $p$ 上的探测端口占衰减率 $\kappa_p\le D_{pp}$；每个辅助模衰减到各自的宽带通道。记通道耦合矩阵为 $L$，完整模型为 $\dot x=-iA_rx+L\xi_{\rm in}$，$\xi_{\rm out}=\xi_{\rm in}-L^Tx$，其中 $A_r=H-\tfrac{i}{2}LL^T$；散射矩阵 $S(\omega)=\mathbb 1-iL^T(\omega-A_r)^{-1}L$ 对实频率是幺正的。光子通量为 $|\alpha|^2$、频率为 $\omega$ 的相干探测光从端口 $p$ 输入，其余输入均为真空。参数 $\delta$ 只进入系统哈密顿量，$\partial_\delta B=E$ 且 $E=E\dg$，所有通道耦合（$L$）与储库参数（$V$、$P$、$r$）保持不变。这排除了损耗参数：改变局域损耗也会改变 $L$，此时还需计入 $\partial_\delta L$ 的贡献。
+
+\begin{proposition}[噪声限制下的灵敏度]\label{prop:noise}
+所有输出通道携带的关于 $\delta$ 的量子 Fisher 信息（QFI）率 $F_Q$，以及只考虑探测端口输出时的 QFI 率 $F_p$（可由适当正交分量的零差测量达到），分别为
+\begin{equation}
+\begin{aligned}
+  F_Q&=8|\alpha|^2\,w\dg(-\mathrm{Im}\,\chi_r)\,w,\qquad w=\sqrt{2\kappa_p}\,E\chi_re_p,\\
+  F_p&=16|\alpha|^2\kappa_p^2\big|(\chi_rE\chi_r)_{pp}\big|^2,
+\end{aligned} \label{eq:fisher}
+\end{equation}
+它们只依赖于系统响应 $\chi_r(\omega)$。因此，若 $D\succeq d_{\min}\mathbb 1$ 且 $d_{\min}>0$，则对任意 $r>0$ 和任意实频率 $\omega$，
+\begin{equation}
+\begin{aligned}
+  |F_{Q,r}-F_{Q,\infty}|&\le\frac{48\kappa_p\|E\|^2C}{d_{\min}^2}\,\frac{|\alpha|^2}{r},\\
+  |F_{p,r}-F_{p,\infty}|&\le\frac{64\kappa_p^2\|E\|^2C}{d_{\min}^3}\,\frac{|\alpha|^2}{r},
+\end{aligned} \label{eq:fisherbound}
+\end{equation}
+其中 $C$ 见式~\eqref{eq:respbound}；并且对所有参数（包括 EP 处）都有 $F_Q\le16\kappa_p\|E\|^2|\alpha|^2/d_{\min}^3$。若每个通道的输入都是占据数相同且与 $\delta$ 无关的热态 $\bar n$，两者都除以 $2\bar n+1$。任何具体测量的经典 Fisher 信息都不超过相应的 QFI。
+\end{proposition}
+证明见附录~\ref{app:proofs}。关键在于：探测光和参数都只作用在系统块上，而该块的预解式恰好是 $\chi_r$；$S$ 的幺正性又把 $\|\partial_\delta S\,e_p\|^2$ 化为 $-2\,\mathrm{Im}\,(w\dg\chi_rw)$。
+
+由此得到两个结论。第一，这种无源传感器的 QFI 在趋近 EP 时不发散，尽管本征值响应率 $|\partial_\delta(z_+-z_-)|$ 按 $\delta^{-1/2}$ 发散；即不存在奇异的 EP 增强，这与以往对无源 EP 传感器的分析一致~\cite{Langbein2018,LauClerk2018,LoughlinSudhir2024}。相对于某个非 EP 工作点是否存在有限的优势，是另一个问题：回答它需要指定比较基准，并在相同的探测光通量、损耗、参数耦合、观测时间与可访问通道下比较，本文不讨论。第二，有限带宽对 QFI 的改变只有 $O(r^{-1})$，且对探测频率一致成立。因此，平方根极点分裂不会给估计 $\delta$ 的 QFI 带来相应的 $O(r^{-1/2})$ 修正。这一结论针对的是 $\delta$ 的估计；它并不意味着 $O(r^{-1})$ 的带宽效应或带宽本身在足够多的探测光子或足够长的观测时间下无法被检测。对时长为 $\tau$ 的稳态测量，Cram\'er--Rao 界 $\Delta\delta\ge(\tau F_Q)^{-1/2}$ 在 $F_{Q,\infty}>0$ 的工作点上继承 $O(r^{-1})$ 的相对修正；在 $F_{Q,\infty}$ 趋于零的频率附近，界的相对变化不一定小。对 E1，探测光加在模 1 上（$\kappa_p=D_{11}=3J$，$E=\mathrm{diag}(\tfrac12,-\tfrac12)$），在 EP 处 $\max_\omega F_{Q,\infty}=0.343\,|\alpha|^2/J^2$，远低于上界 $12\,|\alpha|^2/J^2$。此外，$r\sup_\omega|F_{Q,r}-F_{Q,\infty}|\to0.218\,|\alpha|^2/J^2$，$r\sup_\omega|F_{p,r}-F_{p,\infty}|\to0.177\,|\alpha|^2/J^2$，都在严格常数 $380$ 与 $1519$（同一单位）之内。最后，当 $10^{-6}\le\delta\le10^{-3}$ 时 $\max_\omega F_Q$ 的变化小于 $1\%$，$r=100$ 时恢复 EP 处的值与马尔可夫值相差约 $1\%$（$1.01\%$）（图~\ref{fig:noise}）。式~\eqref{eq:fisher} 与 $S$ 的幺正性也已与完整 $(2+m)$ 模散射矩阵核对，相对精度为 $10^{-8}$。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig5_noise_sensing.pdf}
+\caption{E1 在马尔可夫 EP 处的噪声限制传感（真空输入，探测光加在模 1 上）。(a) 量子 Fisher 信息率 $F_Q$（全部输出通道）随探测频率的变化，$r=\infty$、$100$、$10$；以及 $r=\infty$ 时的端口 Fisher 信息 $F_p$。(b) $\max_\omega F_Q$ 随离 EP 距离 $\delta$ 的变化（马尔可夫情形，以及 $r=100$ 时的恢复 EP），与本征值响应率 $|\partial_\delta(z_+-z_-)|\propto\delta^{-1/2}$（复分裂导数的模）对比。}
+\label{fig:noise}
+\end{figure}
+
+\section{实现方案的参数要求}\label{sec:platforms}
+用物理单位表述，E1 对应一个线宽 $\kappa_a=rJ$ 的辅助谐振器，以 $g=\tfrac12\sqrt{J\kappa_a}$ 耦合到两个系统谐振器，给出马尔可夫耗散耦合 $\gamma=J/2$。绝热消元要求辅助模相对系统动力学足够快，即 $\kappa_a\gg\|B\|$ 且 $g\ll\kappa_a$。在本文固定马尔可夫损耗的路径上 $g/\kappa_a=1/(2\sqrt r)\ll1$；$g$ 同时大于 $J$ 只是这一缩放路径的结果，并非必要条件。这些耦合仍远小于模式频率，因此式~\eqref{eq:model} 的旋波形式不受影响。表~\ref{tab:platforms} 列出名义马尔可夫 EP 处的精确分裂和精确 EP 平移，并与渐近公式比较。$r\gtrsim100$ 时渐近公式误差在 5\% 以内，而 $r=10$ 时分裂被低估约 1.7 倍。注意 $D$ 是振幅衰减矩阵，局域能量衰减率为 $2D_{ii}$，在 E1 中即 $6J$ 与 $2J$。$D=\mathrm{diag}(k+2J,k)$ 取 $k=1$ 并非唯一选择：更小的 $k\ge0$ 同样给出马尔可夫 EP，只是 $z_0$、$\kappa_1$ 与表中数值都会改变。下面的估计是参数量级取自所引实验的拟议方案，而非对已实现器件的描述。
+
+\begin{table}[htbp]
+\centering
+\caption{E1（以 $J$ 为单位）：名义马尔可夫 EP（$d=-1$，$\eta=1$）处的精确慢极点分裂及其渐近值 $\sqrt{4|\kappa_1|/r}$；恢复 EP 的失谐平移 $d^*+1$ 的精确值及由 $-5/r-\tfrac{61}{2}r^{-2}$ 给出的渐近值。}
+\label{tab:platforms}
+\begin{tabular}{ccccc}
+\toprule
+$r=\kappa_a/J$ & $|z_+-z_-|$ & 渐近值 & $d^*+1$ & 渐近值\\
+\midrule
+10 & 2.57 & 1.50 & $-1.06$ & $-0.805$\\
+30 & 1.04 & 0.863 & $-0.212$ & $-0.201$\\
+100 & 0.495 & 0.473 & $-0.0533$ & $-0.0531$\\
+300 & 0.277 & 0.273 & $-0.0170$ & $-0.0170$\\
+1000 & 0.150 & 0.150 & $-0.00503$ & $-0.00503$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{超导电路。} 文献~\cite{Partanen2019} 实现了一个微波谐振器，其阻尼由量子电路制冷器在约两个数量级范围内调节，并以 $g/2\pi=7.2$~MHz 电容耦合到另一个线宽为 $2\pi\times(190\text{--}260)$~kHz 的谐振器（两个样品）。本文的方案则需要三个谐振器：两个系统谐振器和一个阻尼可调的辅助谐振器，该实验并未实现这一结构。取 $\kappa_a/2\pi=100$~MHz、$J/2\pi=1$~MHz，E1 给出 $r=100$，所需 $g_{1,2}/2\pi=5$~MHz，与已实现的耦合量级相当。方案还要求两个系统谐振器分别具有 $2D_{ii}/2\pi=6$ 与 $2$~MHz 的局域能量衰减率，远高于它们的本征线宽，因此每个系统谐振器都需要各自的耗散通道，并且在系统频带内近似为马尔可夫型。制冷器阻尼下测得的线宽可能包含退相干等其他展宽~\cite{Partanen2019}，其能量衰减率需要单独标定。名义 EP 处的预测分裂为 $2\pi\times0.50$~MHz，约为共同极点衰减率 $|\mathrm{Im}\,z_0|=2.5J$ 的 0.2 倍；需要拟合复极点（例如从振铃瞬态）来提取，不能直接从谱峰读出。EP 在失谐上的平移为 $2\pi\times53$~kHz。沿本文的路径检验 $r^{-1/2}$ 律，需要在固定 $g^2/\kappa_a$ 下改变 $\kappa_a$，即 $g\propto\sqrt{\kappa_a}$，例如借助可调耦合器。若在固定的电容耦合 $g$ 下只调 $\kappa_a$，则 $S\propto g^2/\kappa_a$ 随之改变，马尔可夫生成元和 EP 位置都会变化；此时需要在每个 $\kappa_a$ 下把系统控制量重新调到新的马尔可夫 EP，并重新计算预测。超导电路已被用于观测以漏腔为结构化储库的非马尔可夫 EP~\cite{ZhangPRL2025}。但需要强调：本方案的各个组成部分（兆赫兹量级的耦合、由制冷器调节的阻尼、专门设计的局域损耗和可调耦合器）都已分别实现，但据我们所知，还没有器件在所需的三谐振器结构中把它们组合起来，我们也没有评估这样做的加工与标定限制。因此，这一工作点能否在实际中达到，仍有待实验确认。
+
+\paragraph{腔磁子学。} 在耗散耦合的腔磁子学中~\cite{Harder2018}，腔模在 $\omega_c/2\pi=13.205$~GHz 处的加载阻尼为 $\beta_L=8.49\times10^{-3}$。在共振附近线性化腔响应，得到振幅衰减率 $\beta_L\omega_c$，按本文约定对应能量线宽 $\kappa_a/2\pi=2\beta_L\omega_c/2\pi\approx224$~MHz。该文报道的耦合 $g_A/2\pi=39$~MHz（相干）与 $g_L/2\pi=17$~MHz（耗散）描述的是另一种几何下的磁子--光子耦合；特别地，$g_L$ 不是式~\eqref{eq:model} 中系统与辅助模之间的相干耦合 $g$，要做定量映射需要具体的三模设计。仅作量级估计：若以相干耦合 $g/2\pi=17$~MHz 耦合到这样的腔，由 E1 的关系 $J=4g^2/\kappa_a$ 得 $J/2\pi\approx5.2$~MHz、$r\approx43$，此时渐近公式比精确分裂（$0.805J$）低估 11\%；更小的耦合或更宽的腔会更接近渐近区。在这一中间区，应使用精确约化~\eqref{eq:riccati} 或完整的 $F_r$。
+
+\paragraph{集成光子学。} 在带有损辅助环的耦合微环中，$r$ 是辅助环线宽与环间耦合之比。两者都由光刻决定，因此 $r$ 与记忆各向异性（通过不同的辅助环）都是设计参数。
+
+\section{讨论}
+我们的结果把有限带宽储库携带的信息分成三层。零阶记忆矩 $S$ 决定马尔可夫生成元，进而决定 EP 的位置。一阶矩 $T$ 通过单个数 $\tr(NT)$ 决定 EP 是否以 $r^{-1/2}$ 展开。高阶矩总会进入 $\Delta_2$，但只在零收缩情形下才主导。由于 $\tr(NT)$ 与基无关，且在单一关联时间下由 $A_0$ 与储库损耗矩阵 $S$ 决定，“共同储库破坏 EP 而独立储库保留 EP”这类说法一般不成立。决定性的性质是记忆相对于 EP 本征矢结构的各向异性。对应用而言，结论有三点：EP 的平方根响应率在有限带宽下得以保留，只需把工作点重新校准 $O(r^{-1})$；无源传感器对哈密顿量参数的 QFI 在 EP 处不发散，对带宽的依赖也只有 $O(r^{-1})$；储库记忆的各向异性本身是可测量的，可以通过名义 EP 处的极点分裂或恢复 EP 的位置来测。
+
+\paragraph{适用范围与局限。} 第~\ref{sec:platforms} 节给出的实现参数是拟议方案，其实验可行性尚未确认。我们的分析针对二阶 EP 与由洛伦兹谱之和构成的储库（任意个赝模），处于大带宽区 $r\gg\|B\|,\|V\|^2$。首阶判据对任意个系统模成立（式~\eqref{eq:nmode}），$\kappa_1=0$ 附近的交叉是一致的（命题~\ref{prop:cross}），极点与响应的结论对线性玻色储库与温度无关。我们没有处理高阶 EP、超出形式一阶矩陈述的非洛伦兹谱密度、非线性或非高斯储库、有源（增益）或非互易传感器、各通道温度不同的情形，以及非经典探测光；噪声分析假设相干探测，输入为真空或同温热态。我们用到的马尔可夫层面的幺正等价是初等的；某个特定边缘 EP 的 $\kappa^{-1/2}$ 展开已在文献~\cite{Mastiukova2026} 中报道。本文的结论涉及：有限带宽耗散的一般判据（定理~\ref{thm:unfold}）及其 $n$ 模形式；推论~\ref{cor:uniform} 及其对共同与独立储库的含义；闭式二阶系数与交叉函数；恢复条件与传感结论（包括命题~\ref{prop:noise} 的噪声限制上界）；以及实频响应的一致上界。耦合波导中 EP 附近的绝热消元见文献~\cite{arXiv1706}；记忆产生的 EP~\cite{Shen2025,Longhi2026,Ali2026,Chen2026} 不在本文所考虑的大带宽区内。
+
+\section*{致谢}
+[致谢与基金信息。] [如适用，AI 工具使用声明。]
+
+\section*{数据可用性}
+生成本文全部图与数值的代码 [在 URL 公开 / 可向作者合理索取]。
+
+\appendix
+\section{证明细节}\label{app:proofs}
+\paragraph{Riccati 递推。} 记 $X=\sum_n\varepsilon^nX_n$，$Z_{j,n}=VP^{-j}X_n$。式~\eqref{eq:riccati} 给出 $Z_{j,0}=-2iVP^{-j-1}V\dg$，$Z_{j,n}=2i\big[Z_{j+1,n-1}B+\sum_{a+b=n-1}Z_{j+1,a}Z_{0,b}\big]$。于是 $A_{\rm eff}=B+\sum_n\varepsilon^nZ_{0,n}$，由此得到 $A_1=TA_0$，$A_2=UA_0^2+T^2A_0$。若所有 $VP^{-k}V\dg$ 都是标量，则由归纳，每个 $Z_{j,n}$ 都是 $B$ 的多项式。
+
+\paragraph{式~\eqref{eq:respbound} 的证明。} 对方阵 $M$ 记 $\mathrm{Im}\,M=(M-M\dg)/2i$，$\succeq$ 表示 Loewner 序。固定 $\omega\in\mathbb R$ 与 $\varepsilon>0$，令 $M_r(\omega)=B+\Sigma_r(\omega)$，$M_\infty=A_0=B-iS$，于是 $\chi_r=(\omega-M_r)^{-1}$，$\chi_\infty=(\omega-M_\infty)^{-1}$。
+(a) 自能之差：$\Sigma_r(\omega)+iS=-\varepsilon\omega\,V(\varepsilon\omega+\tfrac{i}{2}P)^{-1}(\tfrac{i}{2}P)^{-1}V\dg$。由于 $|\varepsilon\omega+i\rho_\ell/2|\ge\rho_\ell/2$，有 $\|\Sigma_r(\omega)+iS\|_2\le4\varepsilon|\omega|\,\|V\|^2/\rho_{\min}^2$。
+(b) 耗散性：$-\mathrm{Im}\,\Sigma_r(\omega)=V\,\mathrm{diag}_\ell\big[\tfrac{\rho_\ell/2}{\varepsilon^2\omega^2+\rho_\ell^2/4}\big]V\dg\succeq0$，$-\mathrm{Im}(-iS)=S\succeq0$。因此对 $M=M_r(\omega),M_\infty$ 都有 $-\mathrm{Im}\,M\succeq D\succeq d_{\min}\mathbb 1$。对任意单位矢量 $x$，$|x\dg(\omega-M)x|\ge-\mathrm{Im}\,x\dg Mx\ge d_{\min}$，所以 $\omega-M$ 的数值域不含半径为 $d_{\min}$ 的圆盘，$\|(\omega-M)^{-1}\|_2\le d_{\min}^{-1}$。
+(c) 高频：$\|\Sigma_r(\omega)\|_2\le2\|V\|^2/\rho_{\min}$，$\|S\|_2\le2\|V\|^2/\rho_{\min}$，故 $\|M\|_2\le R$，当 $|\omega|>R$ 时 $\|(\omega-M)^{-1}\|_2\le(|\omega|-R)^{-1}$。
+(d) 由预解式恒等式，$\chi_r-\chi_\infty=\chi_r(M_r-M_\infty)\chi_\infty=\chi_r(\Sigma_r+iS)\chi_\infty$。令 $|\omega|\le R+d_{\min}$ 时 $b(\omega)=d_{\min}^{-1}$，否则 $b(\omega)=(|\omega|-R)^{-1}$，由 (a)--(c) 得 $\|\chi_r-\chi_\infty\|_2\le4\varepsilon\|V\|^2\rho_{\min}^{-2}\,|\omega|\,b(\omega)^2$。函数 $|\omega|b(\omega)^2$ 在 $[0,R+d_{\min}]$ 上不减、之后递减，其上确界为 $(R+d_{\min})/d_{\min}^2$。这就证明了式~\eqref{eq:respbound}，证明中没有用到 $\varepsilon$ 很小的假设。对 E1，$\|B\|_2=3.2745$，$\|V\|^2=\tfrac12$，$\rho_{\min}=d_{\min}=1$，得 $C=10.549$。
+
+\paragraph{命题~\ref{prop:noise} 的证明。} 记 $A_r=H-\tfrac{i}{2}\Gamma$，$\Gamma=LL^T$，$G=(\omega-A_r)^{-1}$。则 $G^{-1}-G^{-\dagger}=i\Gamma$，于是 $G\dg\Gamma G=i(G-G\dg)$，由此得 $S\dg S=\mathbb 1$。我们用到两个标准结论：对参数只编码在位移 $\boldsymbol\alpha(\theta)$ 中的多模相干态，QFI 为 $4\|\partial_\theta\boldsymbol\alpha\|^2$；对具有相同、与参数无关的热占据数 $\bar n$ 的无关联位移热态，该结果除以 $2\bar n+1$。下面验证输出态满足这些条件。未被探测的通道输入为真空时，无源线性映射 $S$ 把相干探测光与各真空态映为相干态的直积，振幅为 $S(\omega)e_p\alpha$，而 $\delta$ 只进入这些振幅。因此全部通道的 QFI 率为 $4\|\partial_\delta(Se_p)\|^2|\alpha|^2$，只考虑探测端口时为 $4|\partial_\delta S_{pp}|^2|\alpha|^2$，后者可由零差测量达到。由于 $\partial_\delta A_r=E\oplus0$，$Le_p=\sqrt{2\kappa_p}\,e_p\oplus0$，且 $G$ 的系统块是 Schur 补 $\chi_r$，有 $\partial_\delta S\,e_p=-iL^TG\,(w\oplus0)$，$w=\sqrt{2\kappa_p}E\chi_re_p$。于是 $\|\partial_\delta Se_p\|^2=(w\oplus0)\dg G\dg\Gamma G(w\oplus0)=-2\,\mathrm{Im}(w\dg\chi_rw)$，且 $\partial_\delta S_{pp}=-2i\kappa_p(\chi_rE\chi_r)_{pp}$，这就证明了式~\eqref{eq:fisher}。对上界，利用 $\|\chi_r\|,\|\chi_\infty\|\le d_{\min}^{-1}$（式~\eqref{eq:respbound} 证明的第 (b) 步）、$\|w\|\le\sqrt{2\kappa_p}\|E\|/d_{\min}$、$\|w_r-w_\infty\|\le\sqrt{2\kappa_p}\|E\|\,\|\chi_r-\chi_\infty\|$ 与 $\|\chi_r-\chi_\infty\|\le C/r$，代入式~\eqref{eq:fisher} 的差即得式~\eqref{eq:fisherbound}；由 $F_Q\le8|\alpha|^2\|w\|^2\|\chi_r\|$ 得到一致上界。若各通道输入为同一占据数 $\bar n$ 的热态，由 $S$ 的幺正性，输出协方差为 $(\bar n+\tfrac12)SS\dg=(\bar n+\tfrac12)\mathbb 1$。因此各输出通道是互不关联、占据数相同且与 $\delta$ 无关的位移热态，满足第二个结论的条件，两种 QFI 都除以 $2\bar n+1$。若各通道占据数不同，输出协方差会依赖 $\delta$，这一简单形式不再适用。
+
+\section{数值方法与检验}\label{app:num}
+慢极点是 $F_r(z)$ 的零点，$F_r$ 只含 $O(1)$ 的量。我们以定理~\ref{thm:unfold} 的预言为初值，用带收缩的 Newton 迭代求解；只有在迭代上限内 Newton 步长降到 $\max(10^{-13}|z|,\,10\epsilon_F/|F_r'|)$ 以下（第二项是函数取值误差为 $\epsilon_F\approx10^{-15}$ 时根的舍入精度极限），且 $|F_r|\le10^{-10}$，才接受一个根（实际 $|F_r|<3\times10^{-16}$）。收缩法只为第二个根提供初值，随后在未收缩的 $F_r$ 上以同样的判据精修。在工作精度下无法分辨的根对事先单独识别：先找 $F_r$ 的临界点，再把局部二次模型给出的分裂与 $10^{-7}$ 比较，这一阈值高于双精度下重合根对的分辨极限 $\sim10^{-8}$，又低于本文用到的最小真实分裂 $1.25\times10^{-6}$。这一判据并不证明根是精确重根：例如 $\alpha=1+10^{-10}$、$r=10^6$ 的 E2 有约 $3\times10^{-8}$ 的真实分裂，但会被报告为无法分辨。只有在有解析证明的情形（$\alpha=1$ 的 E2）才断言精确简并。在 $r\le10^4$ 时用完整矩阵本征值作独立检验；更大的 $r$ 下完整矩阵范数为 $O(r)$，近简并本征值病态，因此约化方程更可靠。恢复的 EP 通过在四个实未知量中求解 $F_r=F_r'=0$ 得到，亏损性由 $A_r-z^*$ 的奇异值检验。定理~\ref{thm:unfold} 中的代数恒等式也做了精确检验，包括 $\det(N+Y)=-\tr(NY)+\det Y$、$q$ 的加法公式与 Cayley--Hamilton 定理，各在 300 个随机高斯有理数实例上检验。同样精确检验了 E1--E3 的 $A_1$、$A_2$ 以及 $q(A_{\rm eff})$ 到 $O(\varepsilon^4)$ 的级数，得到 E1 的 $\Delta_2=-102-164i$ 与 E3 的 $-25/16$，均与数值吻合。另外的精确检验涵盖恢复系数，以及 E2（$\alpha=1$）的 $q(A_{\rm eff})\equiv0$ 直到 $O(\varepsilon^6)$。扩展结果用完整矩阵本征值检验。对三模算例（随机幺正基，$z_0=0.3-5i$，另一个本征值 $-0.8-6i$，两个辅助模 $\rho=(1,1.7)$，$-\mathrm{Im}\,B\succeq0.59$），$r=10^6$ 时 $r(z_+-z_-)^2=15.64851+6.73289i$，预言值 $4\kappa_1=15.64865+6.73329i$。命题~\ref{prop:sym} 的对称关系在 $\theta$ 与 $r$ 的网格上检验，精确 EP 用对实量 $\Delta(\theta)$ 的二分法定位。图~\ref{fig:cross} 与表~\ref{tab:platforms} 的数据来自同一套程序。E1 的常数 $C$（式~\eqref{eq:respbound}）由其闭式表达并用严格的有理数上下界计算，$C=10.548934556\ldots$。全部 189 项检验都设有明确容差，任何一项失败时脚本都以错误状态退出。代码（Python，依赖 NumPy 与 Matplotlib）包括 \texttt{fbep.py}（模型与求根）、\texttt{verify\_all.py}（图~\ref{fig:unfold} 与图~\ref{fig:resp}）、\texttt{proof\_checks.py}（精确运算）、\texttt{extensions.py}（图~\ref{fig:cross}、表~\ref{tab:platforms}、命题~\ref{prop:cross}--\ref{prop:sym}）、\texttt{noise\_sensing.py}（图~\ref{fig:noise}、命题~\ref{prop:noise}，并与完整散射矩阵核对）与 \texttt{schematic.py}（图~\ref{fig:schem}）。
+
+\renewcommand{\refname}{参考文献}
+\begin{thebibliography}{99}
+\bibitem{ElGanainy2018} R. El-Ganainy, K. G. Makris, M. Khajavikhan, Z. H. Musslimani, S. Rotter, and D. N. Christodoulides, Nat. Phys. \textbf{14}, 11 (2018).
+\bibitem{Ozdemir2019} \c{S}. K. \"Ozdemir, S. Rotter, F. Nori, and L. Yang, Nat. Mater. \textbf{18}, 783 (2019).
+\bibitem{MiriAlu2019} M.-A. Miri and A. Al\`u, Science \textbf{363}, eaar7709 (2019).
+\bibitem{Heiss2012} W. D. Heiss, J. Phys. A \textbf{45}, 444016 (2012).
+\bibitem{MetelmannClerk2015} A. Metelmann and A. A. Clerk, Phys. Rev. X \textbf{5}, 021025 (2015).
+\bibitem{Zhang2025} H.-W. Zhang, D.-Y. Wang, C.-H. Bai, T.-X. Lu, and S.-L. Su, Phys. Rev. A \textbf{113}, 023721 (2026).
+\bibitem{Garraway1997} B. M. Garraway, Phys. Rev. A \textbf{55}, 2290 (1997).
+\bibitem{Tamascelli2018} D. Tamascelli, A. Smirne, S. F. Huelga, and M. B. Plenio, Phys. Rev. Lett. \textbf{120}, 030402 (2018).
+\bibitem{Mastiukova2026} A. Mastiukova, Reservoir support sets the minimum loss for non-Hermitian dynamics, arXiv:2609.13496 (2026).
+\bibitem{GhoshBhattacharya2026} A. Ghosh and M. Bhattacharya, Non-Markovian renormalization of optomechanical exceptional points, Phys. Rev. A \textbf{114}, 013516 (2026), arXiv:2603.22130.
+\bibitem{arXiv1706} R. Sharaf, M. Dehghani, S. Darbari, and H. Ramezani, Phys. Rev. A \textbf{97}, 013854 (2018).
+\bibitem{Shen2025} H. Z. Shen, X. C. Zhang, L. Y. Ning, Z.-G. Lu, Y.-H. Zhou, and C. Shang, Laser Photonics Rev., e71535 (2026).
+\bibitem{Lin2025} J.-D. Lin, P.-C. Kuo, N. Lambert, A. Miranowicz, F. Nori, and Y.-N. Chen, Nat. Commun. \textbf{16}, 1289 (2025).
+\bibitem{Holst2026} D. Holst, G. Blasi, and S. Khandelwal, arXiv:2610.26620 (2026).
+\bibitem{Longhi2026} S. Longhi, Adv. Quantum Technol. \textbf{9}, e70277 (2026), arXiv:2604.05473.
+\bibitem{Ali2026} A. Ali, H. Kuniyil, M. I. Hussain, M. T. Rahim, S. Al-Kuwari, and J. Q. Quach, arXiv:2606.27403 (2026).
+\bibitem{Chen2026} Y. Chen, H. Liu, K. Xiong, Q. Ding, and E. Guo, arXiv:2611.13221 (2026).
+\bibitem{Egusquiza2013} I. L. Egusquiza, arXiv:1309.0628 (2013).
+\bibitem{Sanz2015} M. Sanz, E. Solano, and I. L. Egusquiza, in R. S. Anderssen \textit{et al.} (eds.), Mathematics for Industry Vol.~11 (Springer Japan, 2015); arXiv:1503.01369.
+\bibitem{Wilkey2023} A. Wilkey, J. Suelzer, Y. N. Joglekar, and G. Vemuri, Commun. Phys. \textbf{6}, 308 (2023).
+\bibitem{ZhangPRL2025} H.-L. Zhang, P.-R. Han, F. Wu, W. Ning, Z.-B. Yang, and S.-B. Zheng, Phys. Rev. Lett. \textbf{135}, 230203 (2025).
+\bibitem{Lidskii1966} V. B. Lidskii, USSR Comput. Math. Math. Phys. \textbf{6}, 73 (1966).
+\bibitem{Moro1997} J. Moro, J. V. Burke, and M. L. Overton, SIAM J. Matrix Anal. Appl. \textbf{18}, 793 (1997).
+\bibitem{Kato} T. Kato, \textit{Perturbation Theory for Linear Operators} (Springer, Berlin, 1995).
+\bibitem{Wiersig2014} J. Wiersig, Phys. Rev. Lett. \textbf{112}, 203901 (2014).
+\bibitem{Partanen2019} M. Partanen, J. Goetz, K. Y. Tan, K. Kohvakka, V. Sevriuk, R. E. Lake, R. Kokkoniemi, J. Ikonen, D. Hazra, A. M\"akinen, E. Hyypp\"a, L. Gr\"onberg, V. Vesterinen, M. Silveri, and M. M\"ott\"onen, Phys. Rev. B \textbf{100}, 134505 (2019).
+\bibitem{Harder2018} M. Harder, Y. Yang, B. M. Yao, C. H. Yu, J. W. Rao, Y. S. Gui, R. L. Stamps, and C.-M. Hu, Phys. Rev. Lett. \textbf{121}, 137203 (2018).
+\bibitem{Langbein2018} W. Langbein, Phys. Rev. A \textbf{98}, 023805 (2018).
+\bibitem{LoughlinSudhir2024} H. A. Loughlin and V. Sudhir, Phys. Rev. Lett. \textbf{132}, 243601 (2024).
+\bibitem{LauClerk2018} H.-K. Lau and A. A. Clerk, Nat. Commun. \textbf{9}, 4320 (2018).
+\end{thebibliography}
+
+\end{document}

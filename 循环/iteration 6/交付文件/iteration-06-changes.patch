@@ -1,0 +1,3726 @@
+--- before/paper.tex
++++ after/paper.tex
+@@ -314,7 +314,7 @@
+ For E1 with $e$ along the detuning, $s_\infty=-2-4i\neq0$, and the square-root law holds with a responsivity that differs from the Markovian one by $O(r^{-1})$ [Fig.~\ref{fig:cross}(b)]. If instead the sensor is operated at the nominal Markovian EP, then $\Delta=4\kappa_1\eps+s_\infty\delta+\cdots$. The square-root law then holds only for $|\delta|\gg4|\kappa_1|/(|s_\infty|r)$, which is $5/r$ for E1; for smaller $\delta$ the splitting saturates at $|4\kappa_1/r|^{1/2}$. The cost of a finite bandwidth for pole-based readout is therefore an $O(r^{-1})$ recalibration of the operating point.
+ 
+ \subsection{Noise-limited sensitivity}
+-Responsivity is not sensitivity, which is limited by noise. We now include the measurement channels explicitly. Each system mode $j$ decays into its own channels with total amplitude rate $D_{jj}$ ($D$ diagonal), of which a probe port on mode $p$ carries the rate $\kappa_p\le D_{pp}$, and each auxiliary mode decays into its broadband channel. With the channel coupling matrix $L$ the model reads $\dot x=-iA_rx+L\xi_{\rm in}$, $\xi_{\rm out}=\xi_{\rm in}-L^Tx$, where $A_r=H-\tfrac{i}{2}LL^T$ with $H$ Hermitian, and the scattering matrix $S(\omega)=\mathbb 1-iL^T(\omega-A_r)^{-1}L$ is unitary for real $\omega$. A coherent probe with photon flux $|\alpha|^2$ at frequency $\omega$ enters port $p$, and all other inputs are in vacuum. Here $D$ must consist of linear amplitude damping only. Pure dephasing can reproduce an added first-moment decay without preserving coherent output states, and is excluded from Proposition~\ref{prop:noise}. The Kerr and phase-noise checks in Appendix~\ref{app:nonlinear} concern mean response and do not establish a QFI bound for those extensions. The parameter $\delta$ enters only the system Hamiltonian, $\partial_\delta B=E$ with $E=E\dg$, while all channel couplings and reservoir parameters stay fixed. This excludes loss parameters, whose variation would also change $L$.
++Responsivity is not sensitivity, which is limited by noise. We now include the measurement channels explicitly. Each system mode $j$ decays into its own channels with total amplitude rate $D_{jj}$ ($D$ diagonal), of which a probe port on mode $p$ carries the rate $\kappa_p\le D_{pp}$, and each auxiliary mode decays into its broadband channel. With the channel coupling matrix $L$ the model reads $\dot x=-iA_rx+L\xi_{\rm in}$, $\xi_{\rm out}=\xi_{\rm in}-L^Tx$, where $A_r=H-\tfrac{i}{2}LL^T$ with $H$ Hermitian, and the scattering matrix $S(\omega)=\mathbb 1-iL^T(\omega-A_r)^{-1}L$ is unitary for real $\omega$. A coherent probe with photon flux $|\alpha|^2$ at frequency $\omega$ enters port $p$, and all other inputs are in vacuum. Here $D$ must consist of linear amplitude damping only. Pure dephasing can reproduce an added first-moment decay without preserving coherent output states, and is excluded from Proposition~\ref{prop:noise}. The mean-response checks in Appendix~\ref{app:nonlinear} do not establish a QFI bound for those extensions. Separate finite-time output-state calculations are given below and in Appendix~\ref{app:outputqfi}; they retain the terminal-system trace and the distinction between observed and hidden environments. The parameter $\delta$ enters only the system Hamiltonian, $\partial_\delta B=E$ with $E=E\dg$, while all channel couplings and reservoir parameters stay fixed. This excludes loss parameters, whose variation would also change $L$.
+ 
+ \begin{proposition}\label{prop:noise}
+ The quantum Fisher information (QFI) rate for $\delta$ carried by all output channels, $F_Q$, and that carried by the probed port alone, $F_p$ (attained by homodyne detection), are
+@@ -353,6 +353,31 @@
+ \caption{Noise-limited sensing for E1 at the Markovian EP, with vacuum inputs and the probe on mode 1. (a) QFI rate $F_Q$ (all output channels) versus probe frequency for $r=\infty$, $100$, and $10$, and the port Fisher information $F_p$ for $r=\infty$. (b) $\max_\omega F_Q$ versus the distance $\delta$ from the EP, for the Markovian model and for the restored EP at $r=100$, compared with the eigenvalue responsivity $|\partial_\delta(z_+-z_-)|\propto\delta^{-1/2}$ (modulus of the derivative of the complex splitting).}
+ \label{fig:noise}
+ \end{figure*}
++
++\subsection{Finite-time output states with physical corrections}
++
++To test the effects of Kerr terms, white dephasing and counter-rotating couplings on information carried by the field, we also evaluate complete output density operators in a specified prepared-state protocol. Initially mode 1 is prepared in a normalized Fock projection of a coherent state of amplitude $0.3$, the other modes and the input fields are in vacuum, and no drive acts during the observation window. The parameter is the differential detuning, $\partial_\delta H=(\hat n_1-\hat n_2)/2$. The Kerr and dephasing terms are those of Eq.~\eqref{eq:extendedmaster}. Beyond the RWA we add the common laboratory frequency and the coordinate-coupling pair terms of Appendix~\ref{app:cr}, keeping the bare local vacuum jumps fixed. This last choice defines a quantum Markov model; it does not derive the dressed dissipation of an actual circuit.
++
++The finite-time QFI $\mathcal I(T)$ must be distinguished from the steady-state rate $F_Q$ in Proposition~\ref{prop:noise}. We trace out the terminal system and the unobserved phase environment, retain all amplitude-output temporal modes, and then trace out the unmeasured amplitude channels to obtain the full mixed output state of port 1. A vacuum loss channel of efficiency $\eta_{\rm det}$ models collection and detection loss. These operations give
++\begin{equation}
++ \mathcal I_{p,\eta_{\rm det}}\le\mathcal I_p
++ \le\mathcal I_{\rm amp}\le\mathcal I_{\rm all}\le\mathcal I_{\rm joint},
++ \label{eq:outputordering}
++\end{equation}
++where the all-environment state includes the formal phase-bath outputs and the joint state additionally retains the terminal system. The distinction matters when those degrees of freedom cannot be measured~\cite{Gammelmark2014,Yang2023,Yang2026}. Table~\ref{tab:outputqfi} reports field-state QFIs, not values inferred from first moments. The methods and convergence checks are in Appendix~\ref{app:outputqfi}. These calculations treat the stated finite-time models, including a case with all three corrections present. Equation~\eqref{eq:finiteqfibound} also excludes a finite-time divergence when its energy-moment condition holds. They neither prove the bandwidth-uniform rate bound for nonlinear sensing nor establish that homodyne detection attains these non-Gaussian output QFIs. The non-RWA preparation and its energy cost also depend on the chosen microscopic model.
++
++\begin{table*}[t]
++\caption{Finite-time output QFI for the specified ring-down protocol at the nominal E1 controls, $r=10$, $K_1=K_2=1$, $(\gamma_{\phi,1},\gamma_{\phi,2})=(0.1,0.2)$ and initial coherent amplitude $0.3$. All quantities use $J$ units. The amplitude and single-port density matrices retain eight time bins with a maximum of three total excitations; the phase bath and terminal system are traced out. The all-environment column uses the continuous-time two-sided master equation at system cutoff three and includes the phase-bath output. Different observation windows are specified explicitly; the rows do not compare sensor performance at equal resources. The non-RWA row is a numerical test of the fixed bare-jump model, not a device prediction.}
++\label{tab:outputqfi}
++\begin{ruledtabular}
++\begin{tabular}{cccccc}
++Model & $JT$ & $\mathcal I_{\rm amp}$ & $\mathcal I_p$ & $\mathcal I_{p,\eta_{\rm det}=1/2}$ & $\mathcal I_{\rm all}$\\
++\hline
++RWA & $0.3$ & $1.23619\times10^{-3}$ & $1.19290\times10^{-3}$ & $5.97454\times10^{-4}$ & $1.28674\times10^{-3}$\\
++Non-RWA, $\omega_0/J=50$ & $0.05$ & $1.79105\times10^{-5}$ & $1.77810\times10^{-5}$ & $8.89490\times10^{-6}$ & $1.82282\times10^{-5}$
++\end{tabular}
++\end{ruledtabular}
++\end{table*}
+ 
+ %======================================================================
+ \section{Parameter requirements for an implementation}\label{sec:platforms}
+@@ -388,6 +413,9 @@
+ \end{equation}
+ For a $10\%$ calibration-error budget at $r=100$, the leading single-error limits are $\sigma_d\lesssim0.005$ or $\sigma_\eta\lesssim0.0025$; the full-model local derivatives give $0.00536$ and $0.00268$. With $J/2\pi=1$~MHz, these correspond to approximately $5.4$~kHz of detuning uncertainty or $2.7$~kHz in the amplitude-loss imbalance parameter, each considered separately. These are required tolerances, not measured drift levels, and biases must be budgeted separately. A measurement of $\Delta$ alone cannot distinguish bandwidth from two unconstrained control drifts locally (Appendix~\ref{app:calibration}). Independent calibration or additional observables are therefore needed to attribute a measured splitting to memory. The EP displacement is $2\pi\times53$~kHz in detuning. Testing the $r^{-1/2}$ law along the path of this paper requires varying $\kappa_a$ by orders of magnitude at fixed $g^2/\kappa_a$, which demands tunable couplers without parasitic frequency shifts and is challenging. A test that avoids this path compares, at each fixed configuration, the measured $\Delta$ with the parameter-free prediction of Theorem~\ref{thm:unfold}, or with the exact $F_r$, computed from independently calibrated $B$, $V$, and $\kappa_a$. Tuning $\kappa_a$ at fixed $g$ then changes $S$ and the Markovian EP, which must be retuned at each step. The measured linewidth of a refrigerator-damped resonator may include dephasing~\cite{Partanen2019}, so its energy decay rate must be calibrated separately. For the proposed test, one must also characterize the system-mode phase-noise rates, Kerr coefficients, and background occupation. Spectra should be compared across probe powers and extrapolated to the vacuum linear-response regime where accessible. A small power shift relative to the linewidth alone is insufficient to certify the much smaller memory-induced discriminant; its power dependence must be below the target splitting error. Accumulating signal by repeated low-occupation measurements is compatible with this check, whereas increasing instantaneous probe power can change the model being tested. The individual ingredients of this proposal have been demonstrated separately, and non-Markovian EPs have been observed in a related circuit~\cite{ZhangPRL2025}, but we are not aware of a device that combines them in the required configuration; whether this operating point can be reached remains to be established experimentally.
+ 
++
++A parameterized multi-tone calibration test further separates bandwidth from control drift. Interleaving calibrated complex reflections at $\omega/J=-2,0,2$ provides an additional constraint because $\Sigma_r(0)=-iS$ is independent of bandwidth on the fixed-$S$ path. Appendix~\ref{app:drift} treats unknown constant detuning and loss offsets, block-averaged Ornstein--Uhlenbeck (OU) drift, shot noise and optional gain and local-oscillator phase errors. In one linear passive benchmark at $r=100$, 60 tone integrations with $10^6$ incident photons each, flux $0.01J$, $\eta_{\rm det}=0.5$, assumed $(\sigma_d,\sigma_\eta)=(0.005,0.0025)$ and correlation time $J\tau_c=10^7$ give a local relative standard deviation of $3.29\%$ for $\eps$. Fitting two additional constant gain and phase offsets changes this to $5.47\%$. Adding assumed OU gain noise of standard deviation $0.005$ and phase noise of $0.01$ rad at the same correlation time raises it to $10.9\%$. If the reservoir-induced loss strength is also fitted as an independent constant scale, together with gain and phase, its uncertainty raises the relative error to $18.3\%$ even without those additional time-dependent gain and phase noises. The acquisition uses $6\times10^7$ photons and lasts about $955$ s for $J/2\pi=1$ MHz, before calibration and other overheads. These are predictions of a local classical noise model, not measured drift levels, QFI values or a demonstration of simultaneous nonlinear quantum sensing. The benchmark assumes a calibrated low-power linear response; Kerr shifts and phase-bath output noise require the separate quantum model rather than the vacuum shot-noise replacement alone.
++
+ \textit{Cavity magnonics.} In dissipatively coupled cavity magnonics~\cite{Harder2018} the cavity has loaded damping $\beta_L=8.49\times10^{-3}$ at $\omega_c/2\pi=13.205$~GHz, that is, an energy linewidth $2\beta_L\omega_c/2\pi\approx224$~MHz in our convention. The reported couplings describe magnon--photon coupling in a different geometry, so a concrete three-mode design would be needed for a quantitative mapping. As a scale estimate only, a coherent coupling $g/2\pi=17$~MHz to such a cavity would give $J/2\pi\approx5.2$~MHz and $r\approx43$, where the asymptotic formula underestimates the exact splitting by $11\%$ and the exact reduction~\eqref{eq:riccati} should be used.
+ 
+ %======================================================================
+@@ -395,7 +423,7 @@
+ 
+ A finite-bandwidth reservoir carries three layers of information about an EP. The zeroth memory moment $S$ fixes the Markovian generator and the EP location. The first moment $T$ decides, through the single number $\tr(NT)$, whether the EP unfolds as $r^{-1/2}$. Higher moments always enter $\Delta_2$ but control the leading behavior only when $\tr(NT)=0$. Because $\tr(NT)$ is basis independent and, for a single correlation time, fixed by $A_0$ and $S$, statements such as ``common reservoirs destroy the EP while independent ones preserve it'' do not hold in general; the decisive property is the anisotropy of the memory relative to the EP eigenvector structure. For applications, the square-root responsivity of an EP survives a finite bandwidth after an $O(r^{-1})$ recalibration of the operating point, the QFI rate for a Hamiltonian parameter, with a coherent probe, vacuum or equal-occupation thermal inputs, and a fixed finite Markovian resolvent bound, does not diverge at the EP and depends on the bandwidth only at $O(r^{-1})$, and the contraction $\tr(NT)$ can be inferred from the leading pole splitting or restored-EP displacement when the remaining parameters are calibrated and the relevant poles are observable. This does not reconstruct the full memory matrix, as the isospectral E3 example shows.
+ 
+-Our analysis covers second-order EPs and reservoirs that are sums of Lorentzians, in the large-bandwidth regime $r\gg\|B\|,\|V\|^2$. The leading criterion holds for any number of system modes, and the pole and response statements are temperature independent for linear bosonic reservoirs. The results also cover detuned auxiliary modes [Eq.~\eqref{eq:kappadetuned}], vanishing local loss, including singular $D+S$ when there is no real-axis dark mode [Eq.~\eqref{eq:resolventbound}], and unequal temperatures of the system and auxiliary channels [Eq.~\eqref{eq:fdisp}]. Appendixes~\ref{app:cr} and \ref{app:nonlinear} bound the residual counter-rotating response in a fixed-damping model, establish the white-dephasing first-moment replacement, and test Kerr mean response with explicit occupation and cutoff checks. These results do not extend the QFI theorem to Kerr or dephasing noise. The calibration analysis also separates random readout noise from control uncertainty: an uncalibrated squared splitting alone does not identify memory in the presence of two free control drifts. We have not treated higher-order EPs, reservoirs with a divergent first memory moment, device-specific dressed dissipation beyond the RWA, general colored phase noise in a coupled system, nonlinear quantum sensing, active or nonreciprocal sensors, or nonclassical probes, and the implementation parameters of Sec.~\ref{sec:platforms} remain to be tested experimentally. Adiabatic elimination near EPs in coupled waveguides was studied in Ref.~\cite{Sharaf2018}.
++Our analysis covers second-order EPs and reservoirs that are sums of Lorentzians, in the large-bandwidth regime $r\gg\|B\|,\|V\|^2$. The leading criterion holds for any number of system modes, and the pole and response statements are temperature independent for linear bosonic reservoirs. The results also cover detuned auxiliary modes [Eq.~\eqref{eq:kappadetuned}], vanishing local loss, including singular $D+S$ when there is no real-axis dark mode [Eq.~\eqref{eq:resolventbound}], and unequal temperatures of the system and auxiliary channels [Eq.~\eqref{eq:fdisp}]. Appendixes~\ref{app:cr} and \ref{app:nonlinear} bound the residual counter-rotating response in a fixed-damping model, establish the white-dephasing first-moment replacement, and test Kerr mean response with explicit occupation and cutoff checks. The finite-time output-state calculations of Appendix~\ref{app:outputqfi} include Kerr terms, white or specified Gaussian OU phase noise, counter-rotating couplings and detection loss within specified models; they do not extend the uniform steady-state QFI theorem to these corrections. The calibration analysis also separates random readout noise from control uncertainty: an uncalibrated squared splitting alone does not identify memory in the presence of two free control drifts. We have not treated higher-order EPs, reservoirs with a divergent first memory moment, device-specific dressed dissipation beyond the RWA, colored phase noise beyond the specified Gaussian OU model, a general nonlinear steady-state QFI rate, active or nonreciprocal sensors, or nonclassical probes, and the implementation parameters and drift spectra of Sec.~\ref{sec:platforms} remain to be measured in an actual device. The multi-tone study is a parameterized calibration test, not a substitute for those measurements. Adiabatic elimination near EPs in coupled waveguides was studied in Ref.~\cite{Sharaf2018}.
+ 
+ \begin{acknowledgments}
+ [Acknowledgments and funding.] 
+@@ -517,7 +545,59 @@
+  e^{-\kappa t-\gamma_\phi[t-\tau_\phi(1-e^{-t/\tau_\phi})]},
+  \label{eq:coloredphase}
+ \end{equation}
+-which approaches $a(0)e^{-(\kappa+\gamma_\phi)t}$ as $\tau_\phi\to0$. Its relative difference from that white model is bounded by $e^{\gamma_\phi\tau_\phi}-1$. This scalar commuting-noise example identifies the role of the correlation time; it is not a bound for independently fluctuating frequencies in the coupled device. Such colored noise can require a different memory model and is outside the amplitude and QFI theorems proved here.
++which approaches $a(0)e^{-(\kappa+\gamma_\phi)t}$ as $\tau_\phi\to0$. Its relative difference from that white model is bounded by $e^{\gamma_\phi\tau_\phi}-1$. This scalar commuting-noise example identifies the role of the correlation time; it is not a bound for independently fluctuating frequencies in the coupled device. Such colored noise can require a different memory model and is outside the amplitude and steady-state QFI theorems. A coupled-system output-state calculation for specified Gaussian OU frequency noise is given in Appendix~\ref{app:outputqfi}.
++
++\subsection{Finite-time quantum output states}\label{app:outputqfi}
++
++We use a parameter-independent pure initial system state and vacuum input fields, with the system understood to include the auxiliary mode. For a fixed set of jumps $J_\mu$, the two-sided master equation~\cite{Gammelmark2014,Yang2023} is
++\begin{equation}
++\begin{aligned}
++ \dot X={}&-i(H_+X-XH_-) +\sum_\mu J_\mu XJ_\mu\dg\\
++ &-\tfrac12\sum_\mu(J_\mu\dg J_\mu X+XJ_\mu\dg J_\mu),
++\end{aligned}
++ \label{eq:twosided}
++\end{equation}
++where $H_\pm=H_{\delta\pm h/2}$ and $X(0)=|\psi_0\rangle\langle\psi_0|$. Writing $|\Psi_\pm\rangle$ for the joint system--environment states gives $X=\tr_{\rm env}|\Psi_+\rangle\langle\Psi_-|$. Uhlmann's theorem then gives the root fidelity of the complete environment alone as
++\begin{equation}
++ f_{\rm all}(h,T)=\|X(T)\|_1,\qquad
++ \mathcal I_{\rm all}=8\lim_{h\to0}\frac{1-f_{\rm all}(h,T)}{h^2}.
++ \label{eq:outputfidelity}
++\end{equation}
++Using $|\tr X|$ instead computes the pure joint-state fidelity and retains information in the terminal system. Including phase jumps in Eq.~\eqref{eq:twosided} retains their environment in $\mathcal I_{\rm all}$; it does not compute the field QFI after that environment is discarded~\cite{Yang2026}. The QFI of the terminal intracavity density matrix is another distinct quantity.
++
++For the actual amplitude-output subsystem we therefore construct the joint system--field state explicitly in a truncated Fock basis. Each of $N$ time bins contains a fresh vacuum mode for each of the three amplitude channels. A symmetric sequence of system evolution, white-phase evolution, loss collisions, white-phase evolution and system evolution approximates the continuous dynamics. The system and phase half steps have durations $\Delta t/2$, with $\Delta t=T/N$. In a number basis, tracing over the phase environment applies the exact half-step map
++\begin{equation}
++ \rho_{\boldsymbol n,\boldsymbol m}\mapsto
++ e^{-\frac{\Delta t}{2}\sum_j\gamma_{\phi,j}(n_j-m_j)^2}
++ \rho_{\boldsymbol n,\boldsymbol m}.
++\end{equation}
++This map acts on the system jointly with all retained field modes. Each fresh-bin beam splitter has $\cos\vartheta_j=e^{-d_j\Delta t}$ with $(d_1,d_2,d_3)=(3,1,r/2)$. Tracing the terminal system yields $\rho_{\rm amp}(\delta,T)$; tracing the other amplitude channels yields $\rho_p$. Applying independent vacuum beam-splitter loss to the remaining temporal modes yields $\rho_{p,\eta_{\rm det}}$. The construction preserves positivity and trace at each finite step. A maximum total-excitation cutoff regularizes the system and emitted fields; convergence must be checked because counter-rotating terms do not conserve excitation number.
++
++At regular parameter points, we evaluate the symmetric logarithmic derivative QFI of each reduced output state without a Gaussian or first-moment closure,
++\begin{equation}
++ \mathcal I=2\sum_{\lambda_j+\lambda_k>0}
++ \frac{|\langle j|\partial_\delta\rho|k\rangle|^2}{\lambda_j+\lambda_k},
++ \label{eq:sldoutput}
++\end{equation}
++where $\rho|j\rangle=\lambda_j|j\rangle$. The derivative is centered with step $0.002$, and denominators below $10^{-11}$ are omitted only after checking sensitivity to the support threshold. No substantial negative eigenvalue is clipped. The tests compare thresholds $10^{-10}$--$10^{-12}$ and halve the derivative step; in the stated RWA check the relative QFI changes are below $10^{-7}$, well below the time-bin error.
++
++At cutoff three, increasing the bins from four to eight changes the QFIs reported in Table~\ref{tab:outputqfi} by less than $1\%$ in each case. At four bins, raising the cutoff from three to four changes them by less than $0.06\%$. Two-, four- and eight-bin values show the expected approach with second-order time steps in the non-RWA test; a separate RWA calculation at cutoff two uses up to 16 bins. These are observed convergence checks, not certified bounds on the continuum or infinite-Fock-space error. The non-RWA row uses $\omega_0/J=50$ to permit a resolved short-window test; it is not an extrapolation to the proposed microwave frequencies. Continuous-time all-environment calculations at $\omega_0/J=500,5000$ and system cutoffs three and four are also provided, but are only upper bounds on the accessible output when the phase environment is hidden.
++
++An independent benchmark starts a single damped mode in $|1\rangle$, with amplitude rate $\kappa$ and a frequency parameter. Let $P=1-e^{-2\kappa T}$ and $m_j=\int_0^T2\kappa t^j e^{-2\kappa t}\,dt$. The output is a mixture of vacuum and a single emitted temporal mode, and its exact QFI is $4(m_2-m_1^2/P)$. For $\kappa=0.7$, $T=0.9$, Eq.~\eqref{eq:outputfidelity} gives $0.1789764$, while the joint-state value is $0.4178209$. The explicit time-bin density matrix also agrees with its discrete single-photon formula. Without hidden phase channels, the three-mode collision result converges to the trace-norm result. Partial tracing and detector loss obey Eq.~\eqref{eq:outputordering}; in the single-photon benchmark a loss of efficiency $\eta$ scales the field QFI by $\eta$.
++
++We also replace the white phase jumps by independent stationary classical Gaussian OU frequencies, with covariance $\langle\xi_j(t)\xi_j(s)\rangle=(\gamma_{\phi,j}/\tau_\phi)e^{-|t-s|/\tau_\phi}$. The Hamiltonian then contains $\sum_j\xi_j(t)\hat n_j$. We sample exact Gaussian block-average covariances, propagate pure joint system--amplitude-field trajectories, trace out the terminal system and unmeasured ports, and average the resulting port density operators before applying Eq.~\eqref{eq:sldoutput}. Averaging trajectory QFIs instead would retain inaccessible information about the noise. The same noise trajectories are used in centered parameter derivatives, with antithetic pairs to reduce sampling error.
++
++At 16 bins and 1024 trajectories, the RWA case with $JT=0.3$, $J\tau_\phi=0.1$ and the same $r,K,\gamma_\phi$ as Table~\ref{tab:outputqfi} gives $\mathcal I_p=1.21096\times10^{-3}$ and $\mathcal I_{p,1/2}=6.06027\times10^{-4}$. With the counter-rotating Hamiltonian, $\omega_0/J=50$, $JT=0.05$ and $J\tau_\phi=0.02$, these values are $1.78791\times10^{-5}$ and $8.94335\times10^{-6}$. At eight bins, increasing the sample count from 512 to 2048 changes the port QFI by less than $0.1\%$ in both cases. The listed eight- to 16-bin results differ by less than $0.25\%$, including sampling variation; these are not independent certified bounds on time discretization or Monte Carlo error. At four bins, raising the cutoff from three to four changes the port QFI by less than $0.06\%$. These checks treat a specified colored-noise model in the coupled system, rather than only the free scalar envelope of Eq.~\eqref{eq:coloredphase}. They do not validate an arbitrary or measured noise spectrum.
++
++A finite-time nonsingularity bound also follows without solving the output state. If the initial joint state and all bath couplings are parameter independent and $\partial_\delta H=E$, the generator of the joint parameter change is $G_\delta=\int_0^T U_\delta(t)\dg(E\otimes\mathbb 1)U_\delta(t)\,dt$. Thus $\mathcal I_{\rm joint}=4\operatorname{Var}(G_\delta)$, and Cauchy--Schwarz gives
++\begin{equation}
++ \mathcal I_{\rm rad}\le\mathcal I_{\rm joint}
++ \le4T\int_0^T\operatorname{Var}_{\rho(t)}(E)\,dt.
++ \label{eq:finiteqfibound}
++\end{equation}
++Here $\mathcal I_{\rm rad}$ denotes any retained output subsystem; the inequality also covers the port and inefficient detector. A uniformly finite integrated second moment is therefore sufficient to exclude an EP divergence at a fixed observation time, including Kerr and non-RWA terms and the fixed phase-noise dilation or a parameter-independent classical frequency process. With a system excitation cutoff $C$, $\|E\|\le C/2$ and the simpler bound is $\mathcal I_{\rm joint}\le C^2T^2$. In an untruncated bosonic model, bounded occupation alone is insufficient; the second moment in Eq.~\eqref{eq:finiteqfibound} must be controlled. This is a standard joint-state variance bound followed by a partial trace, not a nonlinear steady-state rate or a bound uniform in bandwidth without further resource assumptions.
++
++Apart from the explicit classical OU variants, these calculations assume vacuum amplitude inputs, white phase jumps, the specified prepared state, fixed local dissipators and a finite observation window. The non-RWA initial bare coherent state and vacuum need not be a ground-state preparation of a coupled device. Their preparation energy and the physical bath spectrum require a microscopic circuit model. These tests do not establish thermal or more general colored phase environments, or a uniform nonlinear steady-state rate.
+ 
+ \subsection{Local statistical validation of pole extraction}\label{app:ringdown}
+ 
+@@ -549,6 +629,28 @@
+  \le4\|N_A\|_F\|\delta A\|_F+2\|\delta A\|_F^2.
+ \end{equation}
+ Here $|\tr(N_A\delta A)|\le\|N_A\|_F\|\delta A\|_F$ and $|q(\delta A)|\le\|\delta A\|_F^2/2$ follow from Cauchy--Schwarz and the traceless projection. The bound concerns the effective generator: an uncertainty in a raw device parameter must first be propagated through the reduction. It supplies a conservative calibration criterion but does not replace device-specific drift measurements.
++
++\subsection{Parameterized drift and multi-tone calibration}\label{app:drift}
++
++We assume that the measured complex reflection is $S_{pp}(\omega)=1-2iD_{pp}\chi_{pp}(\omega)$ and interleave the frequencies $(-2,0,2)J$ for 60 integrations. The local mean Jacobian $J$ has columns for $\eps$, $d$ and $\eta$; the derivative with respect to $\eta$ includes its effect on $D_{pp}$. Independent vacuum heterodyne noise has variance $1/(2\eta_{\rm det}n_{\rm in})$ in each normalized real quadrature. With incident flux $\mathcal P$, the integration time is $T_m=n_{\rm in}/\mathcal P$, rather than an independently fixed time. Unknown constant control offsets are fitted, while the zero-mean OU drift variances and correlation time are assumed known.
++
++For a stationary unit-variance OU covariance $e^{-|t-s|/\tau_c}$, the covariance of averages over successive nonoverlapping intervals is
++\begin{equation}
++\begin{aligned}
++ R_0&=\frac{2\tau_c}{T_m}-\frac{2\tau_c^2}{T_m^2}(1-e^{-T_m/\tau_c}),\\
++ R_k&=\frac{\tau_c^2}{T_m^2}(1-e^{-T_m/\tau_c})^2
++ e^{-(k-1)T_m/\tau_c},\quad k\ge1.
++\end{aligned}
++ \label{eq:oublock}
++\end{equation}
++Thus short-correlation drift is averaged within an integration; treating one average as an instantaneous drift sample would overstate its variance. We propagate this covariance through the local mean derivatives to form $K$ and freeze it at the nominal parameters. The classical local information is $\mathcal J=J^TK^{-1}J$. For nuisance parameters $c$, the information for $\eps$ after fitting them is
++\begin{equation}
++ \mathcal J_{\eps|c}=\mathcal J_{\eps\eps}
++ -\mathcal J_{\eps c}\mathcal J_{cc}^{-1}\mathcal J_{c\eps}.
++\end{equation}
++This is a specified Gaussian statistical model, not the quantum Fisher matrix. The multi-tone Jacobian has rank three, unlike the squared-splitting-only Jacobian. Optional columns for a constant gain and phase give rank five; OU gain and phase fluctuations are propagated into $K$ separately. Allowing an additional reservoir-loss scale $s$, with $\Sigma_r\mapsto s\Sigma_r$, gives rank six at the three tones, with a larger uncertainty. A linewidth change at fixed physical coupling changes both $\eps$ and $S$; it cannot be represented as a fixed-$S$ bandwidth variation alone. The scale test exposes that additional calibration requirement, rather than assuming every auxiliary drift follows the path of the unfolding theorem.
++
++The accompanying data scan $n_{\rm in}=10^3$--$10^6$, $J\tau_c=10^3$--$10^9$ and control-drift standard deviations $\sigma_d=0.001$--$0.02$, with $\sigma_\eta=\sigma_d/2$. In the three-parameter example quoted in Sec.~\ref{sec:platforms}, 4000 local Gaussian simulations give an RMS error divided by the predicted standard deviation of $1.020$. Exact noiseless reflection calculations for the tested finite offsets give local linearization remainders below $0.16\%$ and bandwidth bias below $0.022\%$ of the nominal $\eps$. These checks validate the assumed local calculation, not the assumed OU spectrum. In particular, nonstationary drift, additional device parameters, unknown drift hyperparameters and nonlinear field fluctuations require a different likelihood. The quoted acquisition times exclude preparation, frequency settling and independent calibration overheads; no measured drift spectrum or experimentally achieved precision is supplied.
+ 
+ \subsection{Uniform response bound, Eq.~\eqref{eq:respbound}}
+ 
+@@ -658,7 +760,7 @@
+ 
+ Slow poles are zeros of $F_r(z)=\det[z-B-\Sigma_r(z)]$, which involves only $O(1)$ quantities. They are found by Newton iteration started from Theorem~\ref{thm:unfold}. A root is accepted only if the step falls below $\max(10^{-13}|z|,10\epsilon_F/|F_r'|)$ within the iteration limit, where $\epsilon_F\approx10^{-15}$ is the round-off error of $F_r$, and if $|F_r|\le10^{-10}$. The second root is obtained by deflation and then polished on the undeflated $F_r$ with the same test. Root pairs whose implied splitting is below $10^{-7}$ are reported as unresolved at working precision; this does not certify an exact double root (E2 with $\alpha=1+10^{-10}$ at $r=10^6$ has a genuine splitting of $3\times10^{-8}$), and exact degeneracy is asserted only where it is proved (E2 with $\alpha=1$). All roots were cross-checked against eigenvalues of the full matrix~\eqref{eq:model} for $r\le10^4$; the deviation is below $10^{-11}$ for E1 and E2 ($\alpha=2$) and $4\times10^{-9}$ for E3, consistent with the conditioning of nearly defective eigenvalues. Restored EPs solve $F_r=F_r'=0$ and are confirmed by a single vanishing singular value of $A_r-z^*$.
+ 
+-The identities in the proof of Theorem~\ref{thm:unfold}, the coefficients $A_1$, $A_2$, and $\Delta_2$ for E1--E3, the exact degeneracy of E2 with $\alpha=1$ through $O(\eps^6)$, and the coefficients in Eq.~\eqref{eq:dstar} were verified in exact rational arithmetic. The constant $C=10.548934556\ldots$ for E1 was evaluated from its closed form with rigorous rational bounds. The response supremum was computed on $|\omega|\le30$ and made global with the tail bound of Appendix~\ref{app:proofs}. Equation~\eqref{eq:fisher} and the unitarity of $S$ were checked against the full $(2+m)$-mode scattering matrix to a relative precision of $10^{-8}$. For a passive three-mode example, Eq.~\eqref{eq:nmode} agrees with the full model to $3\times10^{-5}$ at $r=10^6$. The code (Python with NumPy and Matplotlib) registers 208 checks with explicit tolerances and stops with an error if any fails. Five additional regression tests check the exact-EP limits, analytic derivatives, noiseless fitting, and the counter-rotating expansion; five further tests check the physical-correction models in Appendixes~\ref{app:cr} and \ref{app:nonlinear}; five round-five tests check the singular-loss response and QFI bounds, exclusion of a dark mode, control-error propagation, local splitting ambiguity and a deterministic discriminant-error bound; the local Monte Carlo and calibration calculations are described in Appendixes~\ref{app:ringdown} and \ref{app:cr}. The extensions in Sec.~\ref{sec:model} and Sec.~\ref{sec:sensing} were checked against the full model: Eq.~\eqref{eq:kappadetuned} for a common detuning and for unequal detunings (relative error below $2\times10^{-3}$ at $r=10^5$), the bound without local loss for $r\ge r_0$, and Eq.~\eqref{eq:fdisp} against the full scattering matrix with unequal occupations (relative precision $5\times10^{-9}$). In addition, 59 statements were formalized in Lean~4 with Mathlib and checked by the Lean kernel, without unproved steps and with only the standard axioms. They comprise Lemma~\ref{lem:q}; the expansion of $q(\Aeff)$ in Theorem~\ref{thm:unfold}, including Eqs.~\eqref{eq:delta2} and \eqref{eq:zerocontraction}; the Riccati fixed-point form and the coefficients in Eq.~\eqref{eq:aeff} for arbitrary $n$ and $m$; the block triangularization of Sec.~\ref{sec:criterion} and the resulting factorization of $\det(z-A_r)$; Corollary~\ref{cor:uniform} and its counterexample; the spectral symmetry and the reality of $\Delta$ in Proposition~\ref{prop:sym}; the exact values for E1 and E3; the first- and second-order restoration coefficients in Eq.~\eqref{eq:dstar}, through $O(\eps^2)$ of the second-order effective generator; the four estimates in the proof of Eq.~\eqref{eq:respbound}; the matrix identities in the proof of Proposition~\ref{prop:noise}, including those for unequal temperatures; and the first-order coefficient with detuned auxiliary modes. The new resolvent extension and calibration analysis are not included in those Lean proofs. Not formalized are the existence and analyticity of $X(\eps)$, the continuity argument that isolates the slow pair, the uniform estimates of Proposition~\ref{prop:cross}, Proposition~\ref{prop:sense}, the final assembly of the bounds~\eqref{eq:respbound} and \eqref{eq:fisherbound}, and the quantum-information facts used in Proposition~\ref{prop:noise}.
++The identities in the proof of Theorem~\ref{thm:unfold}, the coefficients $A_1$, $A_2$, and $\Delta_2$ for E1--E3, the exact degeneracy of E2 with $\alpha=1$ through $O(\eps^6)$, and the coefficients in Eq.~\eqref{eq:dstar} were verified in exact rational arithmetic. The constant $C=10.548934556\ldots$ for E1 was evaluated from its closed form with rigorous rational bounds. The response supremum was computed on $|\omega|\le30$ and made global with the tail bound of Appendix~\ref{app:proofs}. Equation~\eqref{eq:fisher} and the unitarity of $S$ were checked against the full $(2+m)$-mode scattering matrix to a relative precision of $10^{-8}$. For a passive three-mode example, Eq.~\eqref{eq:nmode} agrees with the full model to $3\times10^{-5}$ at $r=10^6$. The code (Python with NumPy and Matplotlib) registers 208 checks with explicit tolerances and stops with an error if any fails. Five additional regression tests check the exact-EP limits, analytic derivatives, noiseless fitting, and the counter-rotating expansion; five further tests check the physical-correction models in Appendixes~\ref{app:cr} and \ref{app:nonlinear}; five round-five tests check the singular-loss response and QFI bounds, exclusion of a dark mode, control-error propagation, local splitting ambiguity and a deterministic discriminant-error bound; eight additional tests check the finite-time output-state methods, partial traces, detector loss, the colored-noise zero-amplitude limit and the multi-tone drift model; the local Monte Carlo and calibration calculations are described in Appendixes~\ref{app:ringdown} and \ref{app:cr}. The extensions in Sec.~\ref{sec:model} and Sec.~\ref{sec:sensing} were checked against the full model: Eq.~\eqref{eq:kappadetuned} for a common detuning and for unequal detunings (relative error below $2\times10^{-3}$ at $r=10^5$), the bound without local loss for $r\ge r_0$, and Eq.~\eqref{eq:fdisp} against the full scattering matrix with unequal occupations (relative precision $5\times10^{-9}$). In addition, 59 statements were formalized in Lean~4 with Mathlib and checked by the Lean kernel, without unproved steps and with only the standard axioms. They comprise Lemma~\ref{lem:q}; the expansion of $q(\Aeff)$ in Theorem~\ref{thm:unfold}, including Eqs.~\eqref{eq:delta2} and \eqref{eq:zerocontraction}; the Riccati fixed-point form and the coefficients in Eq.~\eqref{eq:aeff} for arbitrary $n$ and $m$; the block triangularization of Sec.~\ref{sec:criterion} and the resulting factorization of $\det(z-A_r)$; Corollary~\ref{cor:uniform} and its counterexample; the spectral symmetry and the reality of $\Delta$ in Proposition~\ref{prop:sym}; the exact values for E1 and E3; the first- and second-order restoration coefficients in Eq.~\eqref{eq:dstar}, through $O(\eps^2)$ of the second-order effective generator; the four estimates in the proof of Eq.~\eqref{eq:respbound}; the matrix identities in the proof of Proposition~\ref{prop:noise}, including those for unequal temperatures; and the first-order coefficient with detuned auxiliary modes. The resolvent extension, calibration analysis, finite-time output-state calculations and drift study are not included in those Lean proofs. Not formalized are the existence and analyticity of $X(\eps)$, the continuity argument that isolates the slow pair, the uniform estimates of Proposition~\ref{prop:cross}, Proposition~\ref{prop:sense}, the final assembly of the bounds~\eqref{eq:respbound} and \eqref{eq:fisherbound}, and the quantum-information facts used in Proposition~\ref{prop:noise}.
+ 
+ \bibliography{refs}
+ 
+--- before/README.md
++++ after/README.md
+@@ -1,6 +1,6 @@
+ # 论文初稿：有限带宽如何展开异常点
+ 
+-- 稿件：`paper.tex` 与 `paper.pdf`，英文，REVTeX/PRA 格式。当前英文稿已完成第五轮迭代；中文稿尚未同步第四、第五轮及其间的参考文献更新。
++- 稿件：`paper.tex` 与 `paper.pdf`，英文，REVTeX/PRA 格式。当前英文稿已完成第六轮迭代；中文稿尚未同步第四至第六轮及其间的参考文献更新。
+ - 参考文献：`refs.bib`（BibTeX，按 APS 建议带文章标题）。编译方法：`pdflatex paper && bibtex paper && pdflatex paper && pdflatex paper`；中文版用 `xelatex paper_zh && bibtex paper_zh && xelatex paper_zh && xelatex paper_zh`。
+ - 结构（2026-11-25 重写）：引言、模型、展开判据、算例、交叉与精确 EP、恢复 EP、对传感的意义、实现方案的参数要求、结论，附录 A 为证明，附录 B 为数值方法。重写前的版本保存在 `archive/`。
+ - 模型锁定：`model.md`（G1 待你确认）。
+@@ -82,7 +82,7 @@
+ 
+ - 只处理二阶 EP；主判据已推广到 n 模，但第二阶系数 Δ₂ 只对两模给出。
+ - 储库为洛伦兹谱之和；对极点和响应的结论与温度无关。
+-- 噪声分析只针对相干探测、真空或同温热输入的无源传感器；不涉及有源、非互易或非经典探测光的情形。不同温输入只给出位移部分，不是完整热输出 QFI；Kerr、纯退相干及非 RWA 的完整输出 QFI 仍未求解。
++- 噪声分析只针对相干探测、真空或同温热输入的无源传感器；不涉及有源、非互易或非经典探测光的情形。不同温输入只给出位移部分，不是完整热输出 QFI；第六轮针对指定模型建立有限时间输出态计算，包含 Kerr、白退相干和非 RWA 算例；一般非线性稳态 QFI 速率和真实器件浴谱仍未验证。
+ - 第 V 节的精确 EP 需要反 PT 对称性（命题 3）；没有这种对称性时，还需要再加一个实控制量。
+ 
+ ## 第五轮更新（2026-11-29）
+@@ -100,3 +100,25 @@
+ ```
+ 
+ 新脚本写入 results/calibration_bounds.json。第五轮重新执行原有 208 项数值/代数检查及全部 15 项回归测试；原图保留。未重新执行 1600 次振铃 Monte Carlo、完整第四轮 Kerr 截断扫描或 Lean 内核检查。其旧结果随源码保留，但不是本轮新增验证。新增证明明确不列入原有 59 条 Lean 结果。完整复现说明见 ROUND5_REPRODUCIBILITY.txt。
++
++## 第六轮更新（2026-11-29）
++
++本轮按用户确认开展参数化验证，没有实测器件漂移数据。主展开判据、Delta_2、EP恢复和原稳态相干探针QFI的核心公式保持原样。
++
++新增有限时间输出态计算：双侧主方程的迹范数给出包含全部环境的输出保真度；不能用迹的绝对值冒充它，也不能把包含隐藏退相干浴的信息当作单端口可测信息。显式时间分箱算法保留三个振幅输出场，迹掉退相干环境和末态系统后，再计算单端口与探测损耗后的混合输出态QFI。采用一般SLD公式，不作Gaussian或平均场闭合。包含反旋转、Kerr和白退相干同时非零的数值算例，并记录时间分箱、激发截断和数值导数检查。这些是指定固定局域跳跃模型的有限时间计算，不是一般稳态速率定理或真实电路认证。
++
++补充有限时间能量矩上界 I_output <= 4T integral Var(E) dt。在Hamiltonian参数、参数无关初态与浴耦合的假设下，若二阶矩积分有统一上界，可排除固定观测时间下的EP信息发散。无限维模型不能只靠平均占据有界来替代此条件。
++
++漂移研究使用交错三频率复反射、显式入射光子数与积分时间、分段平均OU协方差及GLS干扰参数消除。扫描控制漂移、增益/相位噪声和储库损耗强度的不确定性。结果均标明假设，不能用来声称器件实测稳定性或实际灵敏度。固定物理耦合下辅助线宽漂移会同时改变S与带宽；代码提供额外储库损耗比例参数检查这一校准需求。
++
++新增脚本与数据：
++
++```bash
++python3 code/test_round6.py
++python3 code/validate_output_qfi.py
++python3 code/drift_validation.py
++```
++
++仅需NumPy。完整输出态验证的最大场密度矩阵为2925维，需要约数GB可用内存；轻量回归测试无需运行全部大矩阵算例。额外的validate_colored_output.py对指定经典Gaussian OU频率噪声先平均输出密度矩阵再算QFI，覆盖耦合系统而不止自由标量包络；时间分箱、样本数与截断误差单独检查，不将其称为一般有色噪声定理。原208项数值/代数检查与全部23项回归测试在本轮重新通过。原图保留，没有重新生成。未重新执行Lean内核、此前1600次振铃Monte Carlo或第四轮完整稳态Kerr扫描。新增论证不纳入既有59条Lean结果。
++
++参考文献新增Gammelmark–Mølmer 2014、Yang–Huelga–Plenio 2023和Yang等2026，共36条；用途及核查来源见第六轮引文核查表。复现与局限详见ROUND6_REPRODUCIBILITY.txt和ROUND6_REPORT.txt。
+--- before/refs.bib
++++ after/refs.bib
+@@ -189,3 +189,19 @@
+   series = {Advances in Chemical Physics}, volume = {15},
+   editor = {Shuler, K. E.}, publisher = {Wiley}, year = {1969},
+   doi = {10.1002/9780470143605.ch6}}
++
++@article{Gammelmark2014,
++  author = {Gammelmark, S{\o}ren and M{\o}lmer, Klaus},
++  title = {Fisher Information and the Quantum {Cram\'er--Rao} Sensitivity Limit of Continuous Measurements},
++  journal = {Phys. Rev. Lett.}, volume = {112}, pages = {170401}, year = {2014},
++  doi = {10.1103/PhysRevLett.112.170401}}
++@article{Yang2023,
++  author = {Yang, Dayou and Huelga, Susana F. and Plenio, Martin B.},
++  title = {Efficient Information Retrieval for Sensing via Continuous Measurement},
++  journal = {Phys. Rev. X}, volume = {13}, pages = {031012}, year = {2023},
++  doi = {10.1103/PhysRevX.13.031012}}
++@article{Yang2026,
++  author = {Yang, Dayou and Ketkar, Moulik and Audenaert, Koenraad and Huelga, Susana F. and Plenio, Martin B.},
++  title = {Quantum {Cram\'er--Rao} Precision Limit of Noisy Continuous Sensing},
++  journal = {Phys. Rev. Lett.}, volume = {136}, pages = {070802}, year = {2026},
++  doi = {10.1103/ltfw-4fwn}, eprint = {2504.12400}, archivePrefix = {arXiv}}
+--- /dev/null
++++ after/code/output_qfi.py
+@@ -0,0 +1,319 @@
++"""Finite-time quantum output states, with explicit monitored/hidden channel scope.
++
++All rates are in J units. This is a prepared coherent-state ring-down protocol,
++not the steady-state coherent-flux QFI theorem. A two-sided Lindblad evolution
++computes the *complete environment* root fidelity via a trace norm, with the
++terminal system traced out. If phase baths are included, this is an upper bound
++for radiative output alone. A separate collision construction traces phase
++noise out and retains all radiative time-bin modes. No mean-field closure is used.
++The optional counter-rotating Hamiltonian conditions on bare local vacuum jumps;
++it does not supply a dressed device-specific bath model.
++"""
++from functools import lru_cache
++from itertools import combinations_with_replacement
++from math import comb, factorial
++import numpy as np
++
++
++def expm(A):
++    """13/13 Pade scaling/squaring (Higham), using NumPy linear solves."""
++    A=np.asarray(A,complex);n=len(A);I=np.eye(n,dtype=complex)
++    norm=np.linalg.norm(A,1)
++    s=max(0,int(np.ceil(np.log2(norm/5.371920351148152)))) if norm else 0
++    A=A/(2.**s);A2=A@A;A4=A2@A2;A6=A4@A2
++    b=np.array([64764752532480000,32382376266240000,7771770303897600,
++        1187353796428800,129060195264000,10559470521600,670442572800,
++        33522128640,1323241920,40840800,960960,16380,182,1],float)
++    b/=b[0]
++    U=A@(A6@(b[13]*A6+b[11]*A4+b[9]*A2)+b[7]*A6+b[5]*A4+b[3]*A2+b[1]*I)
++    V=A6@(b[12]*A6+b[10]*A4+b[8]*A2)+b[6]*A6+b[4]*A4+b[2]*A2+b[0]*I
++    R=np.linalg.solve(V-U,V+U)
++    for _ in range(s):R=R@R
++    return R
++
++
++def two_sided_generator(H1,H2,jumps):
++    d=len(H1);I=np.eye(d)
++    L=-1j*(np.kron(I,H1)-np.kron(H2.T,I))
++    for c in jumps:
++        cc=c.conj().T@c
++        L+=np.kron(c.conj(),c)-.5*np.kron(I,cc)-.5*np.kron(cc.T,I)
++    return L
++
++
++def environment_qfi(H,E,jumps,rho0,T,steps=(.08,.04,.02)):
++    """Output-only QFI from ||X||_1; |tr X| instead retains terminal system."""
++    assert abs(np.trace(rho0@rho0)-1)<1e-10,'Initial system state must be pure and parameter independent'
++    d=len(H);v=rho0.ravel(order='F')
++    X0=(expm(T*two_sided_generator(H,H,jumps))@v).reshape((d,d),order='F')
++    base=np.linalg.svd(X0,compute_uv=False).sum();base_joint=abs(np.trace(X0))
++    assert max(abs(base-1),abs(base_joint-1))<2e-9
++    rows=[]
++    for h in steps:
++        X=(expm(T*two_sided_generator(H+h*E/2,H-h*E/2,jumps))@v).reshape((d,d),order='F')
++        root=np.linalg.svd(X,compute_uv=False).sum();joint=abs(np.trace(X))
++        assert root+1e-10>=joint and root<1+2e-9
++        rows.append({'step':float(h),'root_fidelity':float(root),'field_QFI':float(8*(base-root)/h**2),
++                     'joint_root_overlap':float(joint),'system_plus_field_QFI':float(8*(base_joint-joint)/h**2)})
++    xx=np.array(steps)**2
++    F=float(np.polyfit(xx,[r['field_QFI'] for r in rows],1)[1])
++    G=float(np.polyfit(xx,[r['system_plus_field_QFI'] for r in rows],1)[1])
++    assert F>-1e-7 and G+1e-7>=F
++    finite_bound=float(4*T*T*np.linalg.norm(E,2)**2)
++    assert G<=finite_bound*(1+1e-6)+1e-8
++    return {'field_QFI':F,'system_plus_field_QFI':G,'finite_time_joint_QFI_bound':finite_bound,'fidelity_steps':rows,
++            'base_trace_error':float(abs(np.trace(X0)-1)),'base_min_eigenvalue':float(np.linalg.eigvalsh((X0+X0.conj().T)/2).min())}
++
++
++@lru_cache(None)
++def basis(modes,cutoff):
++    states=[]
++    for n in range(cutoff+1):
++        for occupied in combinations_with_replacement(range(modes),n):
++            v=[0]*modes
++            for j in occupied:v[j]+=1
++            states.append(tuple(v))
++    return tuple(states)
++
++
++def annihilators(modes,cutoff):
++    states=basis(modes,cutoff);idx={v:i for i,v in enumerate(states)};out=[]
++    for j in range(modes):
++        a=np.zeros((len(states),len(states)),complex)
++        for col,v in enumerate(states):
++            if v[j]:
++                w=list(v);w[j]-=1;a[idx[tuple(w)],col]=np.sqrt(v[j])
++        out.append(a)
++    return out
++
++
++def model(cutoff=3,r=30.,K=(0.,0.),phase=(0.,0.),alpha=.3,w0=None,d=-1.,eta=1.):
++    aa=annihilators(3,cutoff);nn=[a.conj().T@a for a in aa];dim=len(aa[0]);I=np.eye(dim)
++    h=np.array([[d/2,1,np.sqrt(r)/2],[1,-d/2,np.sqrt(r)/2],[np.sqrt(r)/2,np.sqrt(r)/2,0]],complex)
++    H=sum(h[i,j]*aa[i].conj().T@aa[j] for i in range(3) for j in range(3))
++    for j in range(2):H+=K[j]*nn[j]@(nn[j]-I)/2
++    if w0 is not None:
++        H+=w0*sum(nn)
++        for j in range(2):H+=np.sqrt(r)/2*(aa[j]@aa[2]+aa[j].conj().T@aa[2].conj().T)
++    E=(nn[0]-nn[1])/2
++    jumps=[np.sqrt(2*(2+eta))*aa[0],np.sqrt(2*(2-eta))*aa[1],np.sqrt(r)*aa[2]]
++    jumps.extend(np.sqrt(2*phase[j])*nn[j] for j in range(2) if phase[j])
++    psi=np.zeros(dim,complex)
++    for i,v in enumerate(basis(3,cutoff)):
++        if not any(v[1:]):psi[i]=alpha**v[0]/np.sqrt(factorial(v[0]))
++    psi/=np.linalg.norm(psi)
++    return H,E,jumps,np.outer(psi,psi.conj()),{'initial_occupation':float(np.vdot(psi,sum(nn)@psi).real),'system_dimension':dim}
++
++
++def sld_qfi(rho,derivative,tol=1e-11):
++    rho=(rho+rho.conj().T)/2;derivative=(derivative+derivative.conj().T)/2
++    eig,U=np.linalg.eigh(rho)
++    assert eig.min()>-1e-9 and abs(np.trace(rho)-1)<1e-9
++    D=U.conj().T@derivative@U;den=eig[:,None]+eig[None,:];mask=den>tol
++    F=float(2*np.sum(abs(D[mask])**2/den[mask]).real)
++    return {'QFI':F,'min_eigenvalue':float(eig.min()),'trace_error':float(abs(np.trace(rho)-1)),
++            'support_threshold':tol,'derivative_trace_error':float(abs(np.trace(derivative)))}
++
++
++def single_photon_output(kappa,T,N,h):
++    dt=T/N;t=(np.arange(N)+.5)*dt
++    amp=np.sqrt(1-np.exp(-2*kappa*dt))*np.exp(-kappa*np.arange(N)*dt)
++    rho=np.zeros((N+1,N+1),complex);rho[0,0]=np.exp(-2*kappa*T);rho[1:,1:]=np.outer(amp,amp)
++    derivative=np.zeros_like(rho);derivative[1:,1:]=-1j*(t[:,None]-t[None,:])*rho[1:,1:]
++    return rho,derivative
++
++
++@lru_cache(None)
++def gate_groups(modes,cutoff,subset):
++    states=basis(modes,cutoff);idx={v:i for i,v in enumerate(states)}
++    outside=[j for j in range(modes) if j not in subset];groups={}
++    for v in states:groups.setdefault(tuple(v[j] for j in outside),None)
++    output=[]
++    for key in groups:
++        b=cutoff-sum(key)
++        if b==0:continue
++        inds=[]
++        for local in basis(len(subset),b):
++            v=[0]*modes
++            for j,x in zip(outside,key):v[j]=x
++            for j,x in zip(subset,local):v[j]=x
++            inds.append(idx[tuple(v)])
++        output.append((np.array(inds),b))
++    return tuple(output)
++
++
++def apply_gate(rho,groups,U):
++    for inds,b in groups:rho[inds,:]=U[b]@rho[inds,:]
++    for inds,b in groups:rho[:,inds]=rho[:,inds]@U[b].conj().T
++
++
++def collision_output(N=8,cutoff=2,T=.3,r=10.,K=(0.,0.),phase=(0.,0.),alpha=.3,delta=0.,w0=None):
++    """All radiative bins retained, system and phase environments traced out.
++
++    Strang collision discretization; exactly CP at every finite step/cutoff.
++    The time-bin and Fock cutoffs must be checked separately. No field first-
++    moment replacement is made for phase noise.
++    """
++    modes=3+3*N;states=basis(modes,cutoff);dim=len(states);idx={v:i for i,v in enumerate(states)};dt=T/N
++    H,E,_,_,_=model(cutoff,r,K,phase,alpha,w0);H=H+delta*E
++    Us={}
++    for b in range(1,cutoff+1):
++        d=comb(3+b,b);e,U=np.linalg.eigh(H[:d,:d]);Us[b]=(U*np.exp(-1j*dt*e/2))@U.conj().T
++    psi=np.zeros(dim,complex)
++    for i,v in enumerate(states):
++        if not any(v[1:]):psi[i]=alpha**v[0]/np.sqrt(factorial(v[0]))
++    psi/=np.linalg.norm(psi);rho=np.outer(psi,psi.conj())
++    ns=np.array([v[:2] for v in states],float)
++    phase_factor=np.ones((dim,dim))
++    for j in range(2):
++        if phase[j]:phase_factor*=np.exp(-phase[j]*dt/2*(ns[:,j,None]-ns[None,:,j])**2)
++    pair=annihilators(2,cutoff);generator=pair[0].conj().T@pair[1]-pair[1].conj().T@pair[0]
++    loss_gates=[]
++    for rate in [3.,1.,r/2]:
++        angle=np.arccos(np.exp(-rate*dt));gates={}
++        for b in range(1,cutoff+1):
++            d=comb(2+b,b);gates[b]=expm(angle*generator[:d,:d])
++        loss_gates.append(gates)
++    system_groups=gate_groups(modes,cutoff,(0,1,2))
++    for k in range(N):
++        apply_gate(rho,system_groups,Us);rho*=phase_factor
++        for j in range(3):apply_gate(rho,gate_groups(modes,cutoff,(j,3+3*k+j)),loss_gates[j])
++        rho*=phase_factor;apply_gate(rho,system_groups,Us)
++    field_states=basis(3*N,cutoff);field_index={v:i for i,v in enumerate(field_states)};groups={}
++    for i,v in enumerate(states):groups.setdefault(v[:3],[]).append((i,field_index[v[3:]]))
++    result=np.zeros((len(field_states),len(field_states)),complex)
++    for entries in groups.values():
++        si,fi=map(np.array,zip(*entries));result[np.ix_(fi,fi)]+=rho[np.ix_(si,si)]
++    assert abs(np.trace(result)-1)<1e-9
++    return result
++
++
++
++def retain_modes(operator,modes,cutoff,keep):
++    """Partial trace in the globally truncated Fock basis; valid for derivatives too."""
++    states=basis(modes,cutoff);outside=[j for j in range(modes) if j not in keep]
++    reduced=basis(len(keep),cutoff);idx={v:i for i,v in enumerate(reduced)};groups={}
++    for i,v in enumerate(states):groups.setdefault(tuple(v[j] for j in outside),[]).append((i,idx[tuple(v[j] for j in keep)]))
++    result=np.zeros((len(reduced),len(reduced)),complex)
++    for entries in groups.values():
++        si,ri=map(np.array,zip(*entries));result[np.ix_(ri,ri)]+=operator[np.ix_(si,si)]
++    return result
++
++
++def loss_channel(operator,modes,cutoff,efficiency):
++    """Independent vacuum beam-splitter losses on all retained modes."""
++    if not 0<=efficiency<=1:raise ValueError('Efficiency must lie in [0,1]')
++    states=basis(modes,cutoff);idx={v:i for i,v in enumerate(states)};result=np.zeros_like(operator)
++    for lost in states:
++        remaining=basis(modes,cutoff-sum(lost));si=[];ri=[];weights=[]
++        for v in remaining:
++            initial=tuple(a+b for a,b in zip(v,lost));coefficient=1
++            for a,b in zip(initial,lost):coefficient*=comb(a,b)
++            weight=np.sqrt(coefficient*efficiency**sum(v)*(1-efficiency)**sum(lost))
++            si.append(idx[initial]);ri.append(idx[v]);weights.append(weight)
++        weights=np.array(weights)
++        result[np.ix_(ri,ri)]+=operator[np.ix_(si,si)]*np.outer(weights,weights)
++    return result
++
++
++def radiative_qfi(N=8,cutoff=2,T=.3,r=10.,K=(0.,0.),phase=(0.,0.),alpha=.3,w0=None,h=.002,tol=1e-11,detector_efficiency=.5):
++    args=dict(N=N,cutoff=cutoff,T=T,r=r,K=K,phase=phase,alpha=alpha,w0=w0)
++    rho=collision_output(**args);plus=collision_output(**args,delta=h);minus=collision_output(**args,delta=-h)
++    derivative=(plus-minus)/(2*h)
++    ans=sld_qfi(rho,derivative,tol)
++    keep=tuple(range(0,3*N,3))
++    port=retain_modes(rho,3*N,cutoff,keep);port_derivative=retain_modes(derivative,3*N,cutoff,keep)
++    ans['single_port']=sld_qfi(port,port_derivative,tol)
++    detected=loss_channel(port,N,cutoff,detector_efficiency)
++    detected_derivative=loss_channel(port_derivative,N,cutoff,detector_efficiency)
++    ans['detected_single_port']=sld_qfi(detected,detected_derivative,tol)
++    ans['detector_efficiency']=detector_efficiency
++    ans['single_port_purity']=float(np.trace(port@port).real)
++    assert ans['QFI']+1e-8>=ans['single_port']['QFI']>=ans['detected_single_port']['QFI']-1e-8
++
++    ans.update({'time_bins':N,'total_excitation_cutoff':cutoff,'T':T,'r':r,'K':list(K),'phase':list(phase),
++                'alpha':alpha,'w0':w0,'derivative_step':h,'output_dimension':len(rho),'purity':float(np.trace(rho@rho).real)})
++    return ans
++
++@lru_cache(None)
++def vector_gate_groups(modes,cutoff,subset):
++    groups=gate_groups(modes,cutoff,subset);out=[]
++    for b in range(1,cutoff+1):
++        matching=[indices for indices,budget in groups if budget==b]
++        if matching:out.append((np.stack(matching,axis=1),b))
++    return tuple(out)
++
++
++def vector_gate(psi,groups,U):
++    for indices,b in groups:psi[indices]=U[b]@psi[indices]
++
++
++@lru_cache(None)
++def pure_port_blocks(N,cutoff):
++    modes=3+3*N;keep=tuple(3+3*k for k in range(N));outside=[j for j in range(modes) if j not in keep]
++    index={v:i for i,v in enumerate(basis(modes,cutoff))};blocks=[]
++    for b in range(cutoff+1):
++        columns=[]
++        for env in basis(len(outside),cutoff-b):
++            if sum(env)!=cutoff-b:continue
++            inds=[]
++            for local in basis(N,b):
++                state=[0]*modes
++                for j,n in zip(outside,env):state[j]=n
++                for j,n in zip(keep,local):state[j]=n
++                inds.append(index[tuple(state)])
++            columns.append(inds)
++        if columns:blocks.append(np.array(columns).T)
++    return tuple(blocks)
++
++
++def colored_port_qfi(N=4,cutoff=3,T=.3,r=10.,K=(1.,1.),phase=(.1,.2),alpha=.3,w0=None,tau=.1,samples=256,seed=20261129,h=.002,detector_efficiency=.5,tol=1e-11):
++    """Unobserved stationary Gaussian OU frequency noise, averaged at state level.
++
++    Covariance: <xi_j(t)xi_j(s)>=(gamma_j/tau)exp(-|t-s|/tau).
++    Exact OU block-average covariances are sampled with antithetic trajectories.
++    The Hamiltonian uses each block average; time-bin convergence is required.
++    Identical trajectories are used at delta=0,+h,-h. QFI is computed only after
++    averaging the reduced port density operators, never by averaging their QFIs.
++    """
++    from drift_validation import ou_block_covariance
++    assert samples%2==0 and tau>0
++    modes=3+3*N;states=basis(modes,cutoff);dim=len(states);dt=T/N;port_dim=comb(N+cutoff,cutoff)
++    H,E,_,_,_=model(cutoff,r,K,(0.,0.),alpha,w0)
++    aa=annihilators(3,cutoff);ns=[a.conj().T@a for a in aa]
++    psi0=np.zeros(dim,complex)
++    for i,v in enumerate(states):
++        if not any(v[1:]):psi0[i]=alpha**v[0]/np.sqrt(factorial(v[0]))
++    psi0/=np.linalg.norm(psi0)
++    rng=np.random.default_rng(seed);z=rng.normal(size=(samples//2,2,N));noise=z@np.linalg.cholesky(ou_block_covariance(N,dt,tau)).T
++    noise*=np.sqrt(np.array(phase)/tau)[None,:,None];noise=np.concatenate([noise,-noise],axis=0)
++    pair=annihilators(2,cutoff);generator=pair[0].conj().T@pair[1]-pair[1].conj().T@pair[0]
++    gates=[]
++    for rate in [3.,1.,r/2]:
++        angle=np.arccos(np.exp(-rate*dt));gates.append({b:expm(angle*generator[:comb(2+b,b),:comb(2+b,b)]) for b in range(1,cutoff+1)})
++    system_groups=vector_gate_groups(modes,cutoff,(0,1,2))
++    losses=[[vector_gate_groups(modes,cutoff,(j,3+3*k+j)) for j in range(3)] for k in range(N)]
++    blocks=pure_port_blocks(N,cutoff);averages=[]
++    for delta in [0.,h,-h]:
++        total=np.zeros((port_dim,port_dim),complex)
++        for sample in noise:
++            psi=psi0.copy()
++            for k in range(N):
++                HH=H+delta*E+sample[0,k]*ns[0]+sample[1,k]*ns[1];Us={}
++                for b in range(1,cutoff+1):
++                    d=comb(3+b,b);eig,U=np.linalg.eigh(HH[:d,:d]);Us[b]=(U*np.exp(-1j*dt*eig/2))@U.conj().T
++                vector_gate(psi,system_groups,Us)
++                for j in range(3):vector_gate(psi,losses[k][j],gates[j])
++                vector_gate(psi,system_groups,Us)
++            assert abs(np.vdot(psi,psi)-1)<1e-9
++            for indices in blocks:
++                M=psi[indices];d=len(indices);total[:d,:d]+=M@M.conj().T
++        averages.append(total/samples)
++    rho,plus,minus=averages;derivative=(plus-minus)/(2*h);out=sld_qfi(rho,derivative,tol)
++    detected=loss_channel(rho,N,cutoff,detector_efficiency);det_derivative=loss_channel(derivative,N,cutoff,detector_efficiency)
++    out['detected']=sld_qfi(detected,det_derivative,tol)
++    assert out['detected']['QFI']<=out['QFI']+1e-8
++    out.update({'N':N,'cutoff':cutoff,'T':T,'r':r,'K':list(K),'phase_covariance_gamma':list(phase),'tau':tau,'alpha':alpha,'w0':w0,
++       'samples':samples,'antithetic_pairs':samples//2,'seed':seed,'derivative_step':h,'detector_efficiency':detector_efficiency,
++       'purity':float(np.trace(rho@rho).real),'scope':'Full reduced single-port mixed output; unobserved classical Gaussian OU phase noise; finite time-bin and total-excitation approximation.'})
++    return out
+--- /dev/null
++++ after/code/drift_validation.py
+@@ -0,0 +1,122 @@
++"""Parameterized calibration with shot noise and block-averaged OU control drift.
++
++No device data are used. The observable is a calibrated complex reflection
++spectrum at interleaved tones. This is classical GLS information, not QFI.
++The local covariance is frozen at nominal parameters; controls have unknown
++constant offsets fitted jointly with epsilon. Zero-mean drift amplitudes and
++correlation times are assumed known. The base benchmark calibrates gain, phase and detector efficiency; optional
++columns fit constant gain, phase and reservoir-loss-scale offsets. Integration times and incident photon counts are linked explicitly.
++"""
++from pathlib import Path
++import json
++import numpy as np
++from fbep import common_aux
++
++
++def ou_block_covariance(N,T,tau):
++    """Unit-variance OU process, averaged over consecutive nonoverlapping blocks."""
++    if min(T,tau)<=0:raise ValueError('Positive integration and correlation times required')
++    x=T/tau;lag=abs(np.arange(N)[:,None]-np.arange(N)[None,:])
++    diag=1-x/3+x*x/12-x**3/60+x**4/360 if x<1e-3 else 2*(x+np.expm1(-x))/x**2
++    K=(-np.expm1(-x)/x)**2*np.exp(-np.maximum(lag-1,0)*x)
++    K[lag==0]=diag
++    return K
++
++
++def reflection(eps,d,eta,w,reservoir_scale=1.):
++    m=common_aux(d,eta)
++    Sigma=-1j*m.S if eps==0 else m.Sigma(w,1/eps)
++    X=np.linalg.inv(w*np.eye(2)-m.B-reservoir_scale*Sigma)
++    return 1-2j*(2+eta)*X[0,0]
++
++
++def means(parameters,frequencies):
++    values=np.array([reflection(*parameters,w) for w in frequencies])
++    return np.column_stack([values.real,values.imag]).ravel()
++
++
++def design(parameters,frequencies):
++    parameters=np.array(parameters,float);cols=[]
++    for j,h in enumerate([max(parameters[0]*1e-3,1e-6),1e-5,1e-5]):
++        p=parameters.copy();m=parameters.copy();p[j]+=h;m[j]-=h
++        cols.append((means(p,frequencies)-means(m,frequencies))/(2*h))
++    return np.column_stack(cols)
++
++
++def experiment(photons=1e5,flux=.01,efficiency=.5,sigma_d=.005,sigma_eta=.0025,tau=1e7,N=60,fit_gain_phase=False,sigma_gain=0.,sigma_phase=0.,fit_reservoir_scale=False,sigma_reservoir_scale=0.):
++    assert N%3==0
++    frequencies=np.tile([-2.,0.,2.],N//3);parameters=np.array([.01,-1.,1.]);J=design(parameters,frequencies)
++    T=photons/flux;read_variance=1/(2*efficiency*photons)
++    averaged=ou_block_covariance(N,T,tau)
++    pair_cov=np.kron(averaged,np.ones((2,2)))
++    covariance=read_variance*np.eye(2*N)
++    covariance+=sigma_d**2*pair_cov*np.outer(J[:,1],J[:,1])
++    covariance+=sigma_eta**2*pair_cov*np.outer(J[:,2],J[:,2])
++    mean=means(parameters,frequencies);phase_column=np.column_stack([-mean[1::2],mean[::2]]).ravel()
++    covariance+=sigma_gain**2*pair_cov*np.outer(mean,mean)
++    covariance+=sigma_phase**2*pair_cov*np.outer(phase_column,phase_column)
++    if fit_gain_phase:J=np.column_stack([J,mean,phase_column])
++    hh=1e-5;scale_derivative=np.array([(reflection(*parameters,w,reservoir_scale=1+hh)-reflection(*parameters,w,reservoir_scale=1-hh))/(2*hh) for w in frequencies])
++    scale_column=np.column_stack([scale_derivative.real,scale_derivative.imag]).ravel()
++    covariance+=sigma_reservoir_scale**2*pair_cov*np.outer(scale_column,scale_column)
++    if fit_reservoir_scale:J=np.column_stack([J,scale_column])
++
++
++    chol=np.linalg.cholesky(covariance);WJ=np.linalg.solve(chol,J)
++    _,s,Vh=np.linalg.svd(WJ,full_matrices=False)
++    assert s.min()>1e-8
++    cov_est=(Vh.T/s**2)@Vh
++    weights=np.linalg.solve(WJ.T@WJ,WJ.T)@np.linalg.inv(chol)
++    info=WJ.T@WJ
++    effective=info[0,0]-info[0,1:]@np.linalg.solve(info[1:,1:],info[1:,0])
++    assert effective>0
++    output={'r':100.,'N_tone_integrations':N,'tones_J':[-2.,0.,2.],'photons_per_integration':float(photons),
++        'total_incident_photons':float(N*photons),'flux_per_J':flux,'detector_efficiency':efficiency,
++        'integration_time_J':float(T),'total_time_J':float(N*T),'total_time_seconds_if_J_over_2pi_1MHz':float(N*T/(2*np.pi*1e6)),
++        'assumed_sigma_d':sigma_d,'assumed_sigma_eta':sigma_eta,'assumed_OU_tau_J':tau,
++        'read_quadrature_std':float(np.sqrt(read_variance)),'averaged_drift_variance_factor':float(averaged[0,0]),
++        'whitened_design_rank':int(np.linalg.matrix_rank(WJ)),'fit_constant_gain_and_phase':fit_gain_phase,
++        'assumed_sigma_gain':sigma_gain,'assumed_sigma_phase_rad':sigma_phase,
++        'fit_constant_reservoir_loss_scale':fit_reservoir_scale,'assumed_sigma_reservoir_scale':sigma_reservoir_scale,'whitened_design_condition':float(s.max()/s.min()),
++        'epsilon_std':float(np.sqrt(cov_est[0,0])),'epsilon_relative_std':float(np.sqrt(cov_est[0,0]))/.01,
++        'effective_epsilon_information':float(effective)}
++    return output,J,covariance,weights
++
++
++def validate():
++    rows=[]
++    for photons in [1e3,1e4,1e5,1e6]:
++        for tau in [1e3,1e5,1e7,1e9]:
++            rows.append(experiment(photons=photons,tau=tau)[0])
++    for sigma in [.001,.005,.02]:
++        for tau in [1e5,1e7,1e9]:
++            rows.append(experiment(photons=1e5,tau=tau,sigma_d=sigma,sigma_eta=sigma/2)[0])
++    row,J,K,W=experiment(photons=1e6,tau=1e7)
++    rng=np.random.default_rng(20261129)
++    noise=np.linalg.cholesky(K)@rng.normal(size=(len(K),4000));est=W@noise
++    rms=np.sqrt(np.mean(est[0]**2))
++    assert .94<rms/row['epsilon_std']<1.06
++    frequencies=np.tile([-2.,0.,2.],20);nominal=np.array([.01,-1.,1.]);y0=means(nominal,frequencies)
++    nonlinear=[]
++    for shift in [np.array([0.,.005,0.]),np.array([0.,0.,.0025]),np.array([.001,.005,.0025])]:
++        deviation=means(nominal+shift,frequencies)-y0;inferred=W@deviation
++        nonlinear.append({'true_shift':shift.tolist(),'noiseless_local_GLS_shift':inferred.tolist(),
++             'epsilon_bias_over_nominal_epsilon':float((inferred[0]-shift[0])/.01),
++             'relative_linearization_remainder':float(np.linalg.norm(deviation-J@shift)/np.linalg.norm(deviation))})
++    # Single-frequency complex Delta cannot estimate epsilon and two controls.
++    split_J=np.array([[-10.,-2.,-8.],[-20.,-4.,4.]])
++    assert np.linalg.matrix_rank(split_J)==2
++    null=np.array([1.,-5.,0.]);assert np.linalg.norm(split_J@null)==0
++    out={'scope':'Parameterized local Gaussian heterodyne model; no measured device data and no claim of full experimental certification.',
++         'scans':rows,'Monte_Carlo':{'trials':4000,'seed':20261129,'configuration':row,'empirical_epsilon_std':float(rms),
++                    'empirical_over_predicted':float(rms/row['epsilon_std'])},
++         'nonlinear_response_checks':nonlinear,
++         'gain_and_phase_nuisance_checks':[experiment(photons=1e6,tau=tt,fit_gain_phase=True,sigma_gain=sg,sigma_phase=sp)[0]
++              for sg,sp in [(0.,0.),(.005,.01)] for tt in [1e5,1e7,1e9]],
++         'reservoir_scale_checks':[experiment(photons=1e6,tau=1e7,fit_gain_phase=True,fit_reservoir_scale=True,sigma_reservoir_scale=ss)[0] for ss in [0.,.005]],
++         'limitations':'Gain and phase are nominally calibrated in the three-parameter benchmark; extra cases fit their constant offsets and assume explicit OU gain/phase noise. Nonstationary drift, an incorrect OU prior, other device parameters, Kerr and phase-bath quantum noise are not included in this classical drift validation.'}
++    path=Path(__file__).resolve().parents[1]/'results/drift_validation.json';path.write_text(json.dumps(out,indent=2)+'\n')
++    print(json.dumps({'example':row,'Monte_Carlo_ratio':out['Monte_Carlo']['empirical_over_predicted'],'nonlinear':nonlinear},indent=2))
++    return out
++
++if __name__=='__main__':validate()
+--- /dev/null
++++ after/code/validate_output_qfi.py
+@@ -0,0 +1,64 @@
++"""Run and archive round-six quantum output-state checks (NumPy only).
++
++Largest explicit output matrix: 2925 squared complex entries. Allow roughly
++1 GB of RAM for temporary arrays. Results are checkpointed after each case.
++The collision cases are finite time-bin approximations, not a uniform theorem.
++"""
++from pathlib import Path
++import json,time
++import numpy as np
++import output_qfi as q
++
++
++def validate():
++    path=Path(__file__).resolve().parents[1]/'results/output_qfi.json'
++    out={'protocol':'Parameter-independent prepared coherent amplitude alpha=0.3 in system mode 1; other modes vacuum; no subsequent drive. The finite-cutoff state is normalized.',
++      'scope':'Fixed local vacuum amplitude jumps, independent white phase jumps. Terminal system and unmonitored phase environment are traced for the explicit amplitude/port output. Non-RWA results assume bare fixed local jumps, not a dressed device model.',
++      'environment':[],'amplitude_output':[],'numerical_sensitivity':[]}
++    def save():path.write_text(json.dumps(out,indent=2)+'\n')
++    def env(label,C,T,**params):
++        H,E,j,rho,initial=q.model(cutoff=C,r=10,**params)
++        steps=[.2,.1,.05] if T<.1 else [.08,.04,.02]
++        result=q.environment_qfi(H,E,j,rho,T,steps)
++        row={'label':label,'cutoff':C,'T':T,'r':10.,'parameters':params,**initial,**result}
++        out['environment'].append(row);save();print('Environment',label,C,result['field_QFI'],flush=True)
++        return row
++    base=env('linear',3,.3)
++    env('Kerr',3,.3,K=(1.,1.))
++    env('phase',3,.3,phase=(.1,.2))
++    both=env('Kerr+phase',3,.3,K=(1.,1.),phase=(.1,.2))
++    env('Kerr+phase',4,.3,K=(1.,1.),phase=(.1,.2))
++    env('all_w500',3,.3,K=(1.,1.),phase=(.1,.2),w0=500.)
++    env('all_w5000',3,.3,K=(1.,1.),phase=(.1,.2),w0=5000.)
++    env('all_w5000',4,.3,K=(1.,1.),phase=(.1,.2),w0=5000.)
++    cr=env('all_w50_short',3,.05,K=(1.,1.),phase=(.1,.2),w0=50.)
++    env('all_w50_short',4,.05,K=(1.,1.),phase=(.1,.2),w0=50.)
++    configs=[]
++    for N in [4,8,16]:configs.append(dict(N=N,cutoff=2,T=.3,K=(1.,1.),phase=(.1,.2)))
++    for N in [2,4,8]:configs.append(dict(N=N,cutoff=3,T=.3,K=(1.,1.),phase=(.1,.2)))
++    configs.append(dict(N=4,cutoff=4,T=.3,K=(1.,1.),phase=(.1,.2)))
++    for N in [2,4,8]:configs.append(dict(N=N,cutoff=3,T=.05,w0=50.,K=(1.,1.),phase=(.1,.2)))
++    configs.append(dict(N=4,cutoff=4,T=.05,w0=50.,K=(1.,1.),phase=(.1,.2)))
++    for cfg in configs:
++        start=time.monotonic();row=q.radiative_qfi(**cfg)
++        upper=both['field_QFI'] if cfg.get('w0') is None else cr['field_QFI']
++        assert row['QFI']<upper*1.01
++        out['amplitude_output'].append(row);save()
++        print('Amplitude output',cfg,'QFI',row['QFI'],'port',row['single_port']['QFI'],'detected',row['detected_single_port']['QFI'],'seconds',time.monotonic()-start,flush=True)
++    # Derivative and support-threshold checks use the same state construction.
++    for h,tol in [(.001,1e-11),(.002,1e-10),(.002,1e-12)]:
++        row=q.radiative_qfi(N=4,cutoff=3,K=(1.,1.),phase=(.1,.2),h=h,tol=tol)
++        out['numerical_sensitivity'].append(row);save()
++    for h,tol in [(.001,1e-11),(.002,1e-10),(.002,1e-12)]:
++        row=q.radiative_qfi(N=4,cutoff=3,T=.05,w0=50.,K=(1.,1.),phase=(.1,.2),h=h,tol=tol)
++        out['numerical_sensitivity'].append(row);save()
++    # Independent, closed-form single-photon field-only benchmark.
++    k=.7;T=.9;a=np.array([[0,1],[0,0]],complex);n=a.conj().T@a
++    photon=q.environment_qfi(np.zeros((2,2)),n,[np.sqrt(2*k)*a],np.diag([0.,1.]),T,[.04,.02,.01])
++    rate=2*k;P=1-np.exp(-rate*T);m1=(1-np.exp(-rate*T)*(1+rate*T))/rate;m2=2*(1-np.exp(-rate*T)*(1+rate*T+(rate*T)**2/2))/rate**2
++    exact=4*(m2-m1*m1/P);assert abs(photon['field_QFI']-exact)<1e-7
++    out['single_photon_benchmark']={'exact_field_QFI':float(exact),**photon}
++    out['limitations']='Finite-time prepared-state protocol; no universal nonlinear/non-RWA/dephasing steady-state QFI rate, no dressed bath model, no colored phase bath, no hardware drift data or global numerical error certificate.'
++    save();return out
++
++if __name__=='__main__':validate()
+--- /dev/null
++++ after/code/validate_colored_output.py
+@@ -0,0 +1,25 @@
++"""Mixed single-port output QFI under unobserved stationary OU phase noise.
++The state is averaged before the QFI. This is a finite discretization and
++Monte Carlo validation, not a universal colored-noise bound or device data.
++"""
++from pathlib import Path
++import json,time
++import output_qfi as q
++
++
++def validate():
++    path=Path(__file__).resolve().parents[1]/'results/colored_output_qfi.json'
++    rows=[]
++    configs=[]
++    for N,M in [(4,1024),(8,512),(8,2048),(16,1024)]:configs.append(dict(N=N,cutoff=3,T=.3,tau=.1,samples=M))
++    configs.append(dict(N=4,cutoff=4,T=.3,tau=.1,samples=1024))
++    for N,M in [(4,1024),(8,512),(8,2048),(16,1024)]:configs.append(dict(N=N,cutoff=3,T=.05,tau=.02,w0=50.,samples=M))
++    configs.append(dict(N=4,cutoff=4,T=.05,tau=.02,w0=50.,samples=1024))
++    for h,tol in [(.001,1e-11),(.002,1e-10),(.002,1e-12)]:configs.append(dict(N=4,cutoff=3,T=.05,tau=.02,w0=50.,samples=1024,h=h,tol=tol))
++    for cfg in configs:
++        start=time.monotonic();row=q.colored_port_qfi(**cfg);rows.append(row)
++        path.write_text(json.dumps({'assumptions':'Independent classical stationary Gaussian OU frequencies; covariance gamma_j/tau * exp(-abs(t-s)/tau); alpha=.3, r=10, K=(1,1); unobserved noise, terminal system and other ports traced out; fixed bare vacuum amplitude jumps.',
++            'rows':rows,'limitations':'Monte Carlo state approximation, finite bins and total-excitation cap; no hardware spectrum or general colored-noise/steady-state theorem.'},indent=2)+'\n')
++        print(cfg,'QFI',row['QFI'],'detected',row['detected']['QFI'],'seconds',time.monotonic()-start,flush=True)
++
++if __name__=='__main__':validate()
+--- /dev/null
++++ after/code/test_round6.py
+@@ -0,0 +1,92 @@
++"""Independent analytic and cross-method checks for finite-time output QFI."""
++import importlib.util
++import unittest
++import numpy as np
++
++class OutputStateChecks(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        assert importlib.util.find_spec('output_qfi') is not None, 'Round-six output-state solver is not yet implemented'
++        import output_qfi
++        cls.q=output_qfi
++
++    def test_exponential_against_hermitian_spectral_formula(self):
++        rng=np.random.default_rng(6);A=rng.normal(size=(7,7))+1j*rng.normal(size=(7,7));H=(A+A.conj().T)/2
++        e,U=np.linalg.eigh(H)
++        np.testing.assert_allclose(self.q.expm(-2j*H),(U*np.exp(-2j*e))@U.conj().T,atol=1e-12)
++
++    def test_field_only_QFI_of_decaying_single_photon(self):
++        k=.7;T=.9;a=np.array([[0,1],[0,0]],complex);n=a.conj().T@a;rho=np.diag([0.,1.])
++        ans=self.q.environment_qfi(np.zeros((2,2)),n,[np.sqrt(2*k)*a],rho,T,steps=[.04,.02,.01])
++        rate=2*k;P=1-np.exp(-rate*T)
++        m1=(1-np.exp(-rate*T)*(1+rate*T))/rate
++        m2=2*(1-np.exp(-rate*T)*(1+rate*T+(rate*T)**2/2))/rate**2
++        expected=4*(m2-m1*m1/P)
++        self.assertAlmostEqual(ans['field_QFI'],expected,places=6)
++        self.assertGreater(ans['system_plus_field_QFI'],ans['field_QFI'])
++
++    def test_explicit_field_state_matches_transfer_QFI_without_hidden_phase_bath(self):
++        a=np.array([[0,1],[0,0]],complex);n=a.conj().T@a
++        # This independent one-mode collision benchmark has an analytic field density matrix.
++        rho,drho=self.q.single_photon_output(.7,.9,16,.0001)
++        F=self.q.sld_qfi(rho,drho)['QFI']
++        times=(np.arange(16)+.5)*.9/16;weights=np.diag(rho)[1:].real
++        expected=4*(np.sum(weights*times**2)-np.sum(weights*times)**2/np.sum(weights))
++        self.assertAlmostEqual(F,expected,places=11)
++        p=np.linalg.eigvalsh(rho)
++        self.assertGreaterEqual(p.min(),-1e-12)
++        self.assertAlmostEqual(np.trace(rho).real,1.,places=12)
++
++    def test_partial_trace_and_detector_loss_on_single_photon(self):
++        N=8;k=.7;T=.9;rho,derivative=self.q.single_photon_output(k,T,N,.001)
++        keep=(0,2,4,6);r=self.q.retain_modes(rho,N,1,keep);dr=self.q.retain_modes(derivative,N,1,keep)
++        F=self.q.sld_qfi(r,dr)['QFI']
++        lossy=self.q.loss_channel(r,len(keep),1,.4);d_lossy=self.q.loss_channel(dr,len(keep),1,.4)
++        self.assertAlmostEqual(self.q.sld_qfi(lossy,d_lossy)['QFI'],.4*F,places=10)
++        self.assertAlmostEqual(np.trace(lossy).real,1.,places=12)
++        self.assertLessEqual(F,self.q.sld_qfi(rho,derivative)['QFI'])
++
++    def test_collision_output_converges_to_transfer_formula_without_hidden_channels(self):
++        H,E,jumps,rho0,_=self.q.model(cutoff=2,r=10)
++        exact=self.q.environment_qfi(H,E,jumps,rho0,.3)['field_QFI']
++        coarse=self.q.radiative_qfi(N=4,cutoff=2)['QFI']
++        fine=self.q.radiative_qfi(N=8,cutoff=2)['QFI']
++        self.assertLess(abs(fine-exact),abs(coarse-exact))
++        self.assertLess(abs(fine/exact-1),.005)
++
++    def test_interleaved_spectra_resolve_local_bandwidth_direction(self):
++        import drift_validation as dv
++        row,J,K,W=dv.experiment(photons=1e5,N=12)
++        self.assertEqual(np.linalg.matrix_rank(J),3)
++        np.testing.assert_allclose(W@J,np.eye(3),atol=1e-10)
++        # The zero-frequency self-energy is exactly independent of bandwidth.
++        p=np.array([.01,-1.,1.]);J0=dv.design(p,[0.])
++        self.assertLess(np.linalg.norm(J0[:,0]),1e-10)
++        row5,J5,K5,W5=dv.experiment(photons=1e5,N=12,fit_gain_phase=True,sigma_gain=.005,sigma_phase=.01)
++        self.assertEqual(np.linalg.matrix_rank(J5),5)
++        np.testing.assert_allclose(W5@J5,np.eye(5),atol=1e-9)
++        row6,J6,K6,W6=dv.experiment(photons=1e5,N=12,fit_gain_phase=True,fit_reservoir_scale=True)
++        self.assertEqual(np.linalg.matrix_rank(J6),6)
++        self.assertGreater(row6['epsilon_std'],row['epsilon_std'])
++        np.testing.assert_allclose(W6@J6,np.eye(6),atol=1e-8)
++
++
++
++    def test_colored_noise_solver_reduces_to_no_phase_density_matrix(self):
++        args=dict(N=2,cutoff=2,T=.1,K=(1.,1.))
++        direct=self.q.radiative_qfi(**args)
++        colored=self.q.colored_port_qfi(**args,phase=(0.,0.),tau=.1,samples=8)
++        self.assertAlmostEqual(colored['QFI'],direct['single_port']['QFI'],places=9)
++        self.assertAlmostEqual(colored['detected']['QFI'],direct['detected_single_port']['QFI'],places=9)
++
++    def test_drift_block_covariance_against_numerical_integration(self):
++        assert importlib.util.find_spec('drift_validation') is not None,'Drift solver is not yet implemented'
++        import drift_validation as dv
++        T=2.;tau=.7;K=dv.ou_block_covariance(3,T,tau)
++        x=(np.arange(2000)+.5)*T/2000
++        for lag in [0,1,2]:
++            numerical=np.exp(-abs(x[:,None]-(x[None,:]+lag*T))/tau).mean()
++            self.assertAlmostEqual(K[0,lag],numerical,places=6)
++        self.assertGreater(np.linalg.eigvalsh(K).min(),0.)
++
++if __name__=='__main__':unittest.main(verbosity=2)
+--- /dev/null
++++ after/results/output_qfi.json
+@@ -0,0 +1,1169 @@
++{
++  "protocol": "Parameter-independent prepared coherent amplitude alpha=0.3 in system mode 1; other modes vacuum; no subsequent drive. The finite-cutoff state is normalized.",
++  "scope": "Fixed local vacuum amplitude jumps, independent white phase jumps. Terminal system and unmonitored phase environment are traced for the explicit amplitude/port output. Non-RWA results assume bare fixed local jumps, not a dressed device model.",
++  "environment": [
++    {
++      "label": "linear",
++      "cutoff": 3,
++      "T": 0.3,
++      "r": 10.0,
++      "parameters": {},
++      "initial_occupation": 0.08999000613706351,
++      "system_dimension": 20,
++      "field_QFI": 0.001286139248759162,
++      "system_plus_field_QFI": 0.0024761915376249792,
++      "fidelity_steps": [
++        {
++          "step": 0.08,
++          "root_fidelity": 0.9999989710952046,
++          "field_QFI": 0.001286130994204715,
++          "joint_root_overlap": 0.9999980190663286,
++          "system_plus_field_QFI": 0.002476167089288106
++        },
++        {
++          "step": 0.04,
++          "root_fidelity": 0.9999997427725631,
++          "field_QFI": 0.0012861371845307445,
++          "joint_root_overlap": 0.9999995047629152,
++          "system_plus_field_QFI": 0.0024761854239274683
++        },
++        {
++          "step": 0.02,
++          "root_fidelity": 0.9999999356930633,
++          "field_QFI": 0.001286138733291864,
++          "joint_root_overlap": 0.9999998761904995,
++          "system_plus_field_QFI": 0.0024761900108138946
++        }
++      ],
++      "base_trace_error": 7.485662548497908e-20,
++      "base_min_eigenvalue": -9.60495067690908e-20,
++      "finite_time_joint_QFI_bound": 0.8099999999999999
++    },
++    {
++      "label": "Kerr",
++      "cutoff": 3,
++      "T": 0.3,
++      "r": 10.0,
++      "parameters": {
++        "K": [
++          1.0,
++          1.0
++        ]
++      },
++      "initial_occupation": 0.08999000613706351,
++      "system_dimension": 20,
++      "field_QFI": 0.001285258447517035,
++      "system_plus_field_QFI": 0.002475819133411032,
++      "fidelity_steps": [
++        {
++          "step": 0.08,
++          "root_fidelity": 0.9999989717998409,
++          "field_QFI": 0.0012852501991844623,
++          "joint_root_overlap": 0.9999980193642392,
++          "system_plus_field_QFI": 0.002475794700917966
++        },
++        {
++          "step": 0.04,
++          "root_fidelity": 0.9999997429487235,
++          "field_QFI": 0.001285256383543043,
++          "joint_root_overlap": 0.9999995048373949,
++          "system_plus_field_QFI": 0.0024758130251489874
++        },
++        {
++          "step": 0.02,
++          "root_fidelity": 0.9999999357371036,
++          "field_QFI": 0.0012852579334143854,
++          "joint_root_overlap": 0.9999998762091196,
++          "system_plus_field_QFI": 0.0024758176064842985
++        }
++      ],
++      "base_trace_error": 1.1102231415185334e-16,
++      "base_min_eigenvalue": -1.8736960134918204e-22,
++      "finite_time_joint_QFI_bound": 0.8099999999999999
++    },
++    {
++      "label": "phase",
++      "cutoff": 3,
++      "T": 0.3,
++      "r": 10.0,
++      "parameters": {
++        "phase": [
++          0.1,
++          0.2
++        ]
++      },
++      "initial_occupation": 0.08999000613706351,
++      "system_dimension": 20,
++      "field_QFI": 0.0012869679713127058,
++      "system_plus_field_QFI": 0.0024780134338237,
++      "fidelity_steps": [
++        {
++          "step": 0.08,
++          "root_fidelity": 0.9999989704322374,
++          "field_QFI": 0.001286959703528101,
++          "joint_root_overlap": 0.9999980176088278,
++          "system_plus_field_QFI": 0.0024779889655490717
++        },
++        {
++          "step": 0.04,
++          "root_fidelity": 0.99999974260682,
++          "field_QFI": 0.0012869659010705803,
++          "joint_root_overlap": 0.9999995043985375,
++          "system_plus_field_QFI": 0.002478007313788666
++        },
++        {
++          "step": 0.02,
++          "root_fidelity": 0.9999999356516274,
++          "field_QFI": 0.0012869674570481493,
++          "joint_root_overlap": 0.9999998760994049,
++          "system_plus_field_QFI": 0.002478011906781319
++        }
++      ],
++      "base_trace_error": 2.2204478201549754e-16,
++      "base_min_eigenvalue": 3.0080548041328474e-15,
++      "finite_time_joint_QFI_bound": 0.8099999999999999
++    },
++    {
++      "label": "Kerr+phase",
++      "cutoff": 3,
++      "T": 0.3,
++      "r": 10.0,
++      "parameters": {
++        "K": [
++          1.0,
++          1.0
++        ],
++        "phase": [
++          0.1,
++          0.2
++        ]
++      },
++      "initial_occupation": 0.08999000613706351,
++      "system_dimension": 20,
++      "field_QFI": 0.0012867402969981194,
++      "system_plus_field_QFI": 0.002477650780074077,
++      "fidelity_steps": [
++        {
++          "step": 0.08,
++          "root_fidelity": 0.999998970614373,
++          "field_QFI": 0.001286732033700666,
++          "joint_root_overlap": 0.9999980178989378,
++          "system_plus_field_QFI": 0.0024776263275738675
++        },
++        {
++          "step": 0.04,
++          "root_fidelity": 0.9999997426523546,
++          "field_QFI": 0.001286738227079809,
++          "joint_root_overlap": 0.9999995044710667,
++          "system_plus_field_QFI": 0.0024776446660990104
++        },
++        {
++          "step": 0.02,
++          "root_fidelity": 0.9999999356630108,
++          "field_QFI": 0.0012867397836124894,
++          "joint_root_overlap": 0.9999998761175373,
++          "system_plus_field_QFI": 0.002477649252430325
++        }
++      ],
++      "base_trace_error": 1.110226451913665e-16,
++      "base_min_eigenvalue": 3.245247777764019e-15,
++      "finite_time_joint_QFI_bound": 0.8099999999999999
++    },
++    {
++      "label": "Kerr+phase",
++      "cutoff": 4,
++      "T": 0.3,
++      "r": 10.0,
++      "parameters": {
++        "K": [
++          1.0,
++          1.0
++        ],
++        "phase": [
++          0.1,
++          0.2
++        ]
++      },
++      "initial_occupation": 0.08999977513864572,
++      "system_dimension": 35,
++      "field_QFI": 0.001287096848198721,
++      "system_plus_field_QFI": 0.002478378741538334,
++      "fidelity_steps": [
++        {
++          "step": 0.08,
++          "root_fidelity": 0.9999989703291384,
++          "field_QFI": 0.001287088576690243,
++          "joint_root_overlap": 0.9999980173166066,
++          "system_plus_field_QFI": 0.0024783542415529602
++        },
++        {
++          "step": 0.04,
++          "root_fidelity": 0.9999997425810438,
++          "field_QFI": 0.0012870947796450594,
++          "joint_root_overlap": 0.9999995043254771,
++          "system_plus_field_QFI": 0.0024783726138011275
++        },
++        {
++          "step": 0.02,
++          "root_fidelity": 0.9999999356451832,
++          "field_QFI": 0.0012870963317368478,
++          "joint_root_overlap": 0.9999998760811393,
++          "system_plus_field_QFI": 0.0024783772123448955
++        }
++      ],
++      "base_trace_error": 1.1102261453019564e-16,
++      "base_min_eigenvalue": 5.323206003456768e-20,
++      "finite_time_joint_QFI_bound": 1.44
++    },
++    {
++      "label": "all_w500",
++      "cutoff": 3,
++      "T": 0.3,
++      "r": 10.0,
++      "parameters": {
++        "K": [
++          1.0,
++          1.0
++        ],
++        "phase": [
++          0.1,
++          0.2
++        ],
++        "w0": 500.0
++      },
++      "initial_occupation": 0.08999000613706351,
++      "system_dimension": 20,
++      "field_QFI": 0.0012870696444733374,
++      "system_plus_field_QFI": 0.0024776083216299085,
++      "fidelity_steps": [
++        {
++          "step": 0.08,
++          "root_fidelity": 0.9999989703511947,
++          "field_QFI": 0.0012870610271997762,
++          "joint_root_overlap": 0.9999980179332003,
++          "system_plus_field_QFI": 0.0024775835201495955
++        },
++        {
++          "step": 0.04,
++          "root_fidelity": 0.9999997425865566,
++          "field_QFI": 0.0012870672994047538,
++          "joint_root_overlap": 0.9999995044796305,
++          "system_plus_field_QFI": 0.002477601929729012
++        },
++        {
++          "step": 0.02,
++          "root_fidelity": 0.999999935646554,
++          "field_QFI": 0.001287069248956385,
++          "joint_root_overlap": 0.9999998761196707,
++          "system_plus_field_QFI": 0.002477606915185504
++        }
++      ],
++      "base_trace_error": 1.6431300764559425e-14,
++      "base_min_eigenvalue": 8.126089560602374e-13,
++      "finite_time_joint_QFI_bound": 0.8099999999999999
++    },
++    {
++      "label": "all_w5000",
++      "cutoff": 3,
++      "T": 0.3,
++      "r": 10.0,
++      "parameters": {
++        "K": [
++          1.0,
++          1.0
++        ],
++        "phase": [
++          0.1,
++          0.2
++        ],
++        "w0": 5000.0
++      },
++      "initial_occupation": 0.08999000613706351,
++      "system_dimension": 20,
++      "field_QFI": 0.0012867344803083969,
++      "system_plus_field_QFI": 0.0024776027614710943,
++      "fidelity_steps": [
++        {
++          "step": 0.08,
++          "root_fidelity": 0.9999989706185295,
++          "field_QFI": 0.0012867270240968232,
++          "joint_root_overlap": 0.9999980179368624,
++          "system_plus_field_QFI": 0.0024775791079845177
++        },
++        {
++          "step": 0.04,
++          "root_fidelity": 0.9999997426535759,
++          "field_QFI": 0.0012867328641474884,
++          "joint_root_overlap": 0.9999995044807303,
++          "system_plus_field_QFI": 0.0024775970924872937
++        },
++        {
++          "step": 0.02,
++          "root_fidelity": 0.9999999356634574,
++          "field_QFI": 0.0012867338283761853,
++          "joint_root_overlap": 0.9999998761200938,
++          "system_plus_field_QFI": 0.002477601099837301
++        }
++      ],
++      "base_trace_error": 1.4876988529979009e-13,
++      "base_min_eigenvalue": 9.104557805479337e-15,
++      "finite_time_joint_QFI_bound": 0.8099999999999999
++    },
++    {
++      "label": "all_w5000",
++      "cutoff": 4,
++      "T": 0.3,
++      "r": 10.0,
++      "parameters": {
++        "K": [
++          1.0,
++          1.0
++        ],
++        "phase": [
++          0.1,
++          0.2
++        ],
++        "w0": 5000.0
++      },
++      "initial_occupation": 0.08999977513864572,
++      "system_dimension": 35,
++      "field_QFI": 0.0012870914987972435,
++      "system_plus_field_QFI": 0.002478334852247984,
++      "fidelity_steps": [
++        {
++          "step": 0.08,
++          "root_fidelity": 0.9999989703331784,
++          "field_QFI": 0.0012870847129753393,
++          "joint_root_overlap": 0.9999980173514766,
++          "system_plus_field_QFI": 0.0024783118401927595
++        },
++        {
++          "step": 0.04,
++          "root_fidelity": 0.999999742582631,
++          "field_QFI": 0.0012870915888640866,
++          "joint_root_overlap": 0.9999995043347719,
++          "system_plus_field_QFI": 0.0024783308844034124
++        },
++        {
++          "step": 0.02,
++          "root_fidelity": 0.9999999356464621,
++          "field_QFI": 0.0012870897347916355,
++          "joint_root_overlap": 0.999999876084345,
++          "system_plus_field_QFI": 0.0024783320751176063
++        }
++      ],
++      "base_trace_error": 9.487965968447167e-13,
++      "base_min_eigenvalue": 3.5048081058506144e-19,
++      "finite_time_joint_QFI_bound": 1.44
++    },
++    {
++      "label": "all_w50_short",
++      "cutoff": 3,
++      "T": 0.05,
++      "r": 10.0,
++      "parameters": {
++        "K": [
++          1.0,
++          1.0
++        ],
++        "phase": [
++          0.1,
++          0.2
++        ],
++        "w0": 50.0
++      },
++      "initial_occupation": 0.08999000613706351,
++      "system_dimension": 20,
++      "field_QFI": 1.8228238844268194e-05,
++      "system_plus_field_QFI": 0.0001854820352050386,
++      "fidelity_steps": [
++        {
++          "step": 0.2,
++          "root_fidelity": 0.9999999088589107,
++          "field_QFI": 1.8228217602000992e-05,
++          "joint_root_overlap": 0.9999990725920771,
++          "system_plus_field_QFI": 0.0001854815843582713
++        },
++        {
++          "step": 0.1,
++          "root_fidelity": 0.9999999772147066,
++          "field_QFI": 1.822823367803039e-05,
++          "joint_root_overlap": 0.9999997681475957,
++          "system_plus_field_QFI": 0.0001854819225322046
++        },
++        {
++          "step": 0.05,
++          "root_fidelity": 0.9999999943036745,
++          "field_QFI": 1.822823740837975e-05,
++          "joint_root_overlap": 0.9999999420368717,
++          "system_plus_field_QFI": 0.00018548200699797232
++        }
++      ],
++      "base_trace_error": 1.1102231811456928e-15,
++      "base_min_eigenvalue": 1.8016341819683413e-11,
++      "finite_time_joint_QFI_bound": 0.022500000000000006
++    },
++    {
++      "label": "all_w50_short",
++      "cutoff": 4,
++      "T": 0.05,
++      "r": 10.0,
++      "parameters": {
++        "K": [
++          1.0,
++          1.0
++        ],
++        "phase": [
++          0.1,
++          0.2
++        ],
++        "w0": 50.0
++      },
++      "initial_occupation": 0.08999977513864572,
++      "system_dimension": 35,
++      "field_QFI": 1.8237667724167274e-05,
++      "system_plus_field_QFI": 0.00018559546115885314,
++      "fidelity_steps": [
++        {
++          "step": 0.2,
++          "root_fidelity": 0.9999999088117509,
++          "field_QFI": 1.823764885777734e-05,
++          "joint_root_overlap": 0.999999072024945,
++          "system_plus_field_QFI": 0.00018559501004933307
++        },
++        {
++          "step": 0.1,
++          "root_fidelity": 0.9999999772029149,
++          "field_QFI": 1.8237664267672923e-05,
++          "joint_root_overlap": 0.9999997680058081,
++          "system_plus_field_QFI": 0.0001855953496665563
++        },
++        {
++          "step": 0.05,
++          "root_fidelity": 0.9999999943007247,
++          "field_QFI": 1.8237665599940552e-05,
++          "joint_root_overlap": 0.9999999420014227,
++          "system_plus_field_QFI": 0.0001855954320006958
++        }
++      ],
++      "base_trace_error": 4.7739590067138825e-15,
++      "base_min_eigenvalue": 1.3237608984503593e-14,
++      "finite_time_joint_QFI_bound": 0.04000000000000001
++    }
++  ],
++  "amplitude_output": [
++    {
++      "QFI": 0.0012345010617664017,
++      "min_eigenvalue": 3.655031527168962e-14,
++      "trace_error": 1.1102230246251565e-16,
++      "support_threshold": 1e-11,
++      "derivative_trace_error": 7.887936839532289e-14,
++      "single_port": {
++        "QFI": 0.0011917014079132265,
++        "min_eigenvalue": 2.563146933502114e-09,
++        "trace_error": 3.3306690738754696e-16,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 7.887936723065259e-14
++      },
++      "detected_single_port": {
++        "QFI": 0.0005969391957800283,
++        "min_eigenvalue": 6.408990736643594e-10,
++        "trace_error": 3.3306690738754696e-16,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 7.887935537219132e-14
++      },
++      "detector_efficiency": 0.5,
++      "single_port_purity": 0.9968736252532289,
++      "time_bins": 4,
++      "total_excitation_cutoff": 2,
++      "T": 0.3,
++      "r": 10.0,
++      "K": [
++        1.0,
++        1.0
++      ],
++      "phase": [
++        0.1,
++        0.2
++      ],
++      "alpha": 0.3,
++      "w0": null,
++      "derivative_step": 0.002,
++      "output_dimension": 91,
++      "purity": 0.9967383875470792
++    },
++    {
++      "QFI": 0.0012266580053982177,
++      "min_eigenvalue": 1.4539779766908842e-16,
++      "trace_error": 2.220446049250313e-16,
++      "support_threshold": 1e-11,
++      "derivative_trace_error": 4.812147422787662e-14,
++      "single_port": {
++        "QFI": 0.0011835790732916789,
++        "min_eigenvalue": 7.401282724063764e-11,
++        "trace_error": 4.440892098500626e-16,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 4.812145368732765e-14
++      },
++      "detected_single_port": {
++        "QFI": 0.0005928288808817276,
++        "min_eigenvalue": 1.850320744613454e-11,
++        "trace_error": 4.440892098500626e-16,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 4.81214344173281e-14
++      },
++      "detector_efficiency": 0.5,
++      "single_port_purity": 0.99693020887663,
++      "time_bins": 8,
++      "total_excitation_cutoff": 2,
++      "T": 0.3,
++      "r": 10.0,
++      "K": [
++        1.0,
++        1.0
++      ],
++      "phase": [
++        0.1,
++        0.2
++      ],
++      "alpha": 0.3,
++      "w0": null,
++      "derivative_step": 0.002,
++      "output_dimension": 325,
++      "purity": 0.9967947063068852
++    },
++    {
++      "QFI": 0.0012248518408121286,
++      "min_eigenvalue": -2.5313575410419485e-17,
++      "trace_error": 4.440892098500626e-16,
++      "support_threshold": 1e-11,
++      "derivative_trace_error": 7.576292655342312e-14,
++      "single_port": {
++        "QFI": 0.0011817046689781149,
++        "min_eigenvalue": 2.8343915975373207e-12,
++        "trace_error": 4.440892098500626e-16,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 7.576291300089597e-14
++      },
++      "detected_single_port": {
++        "QFI": 0.0005918792906021388,
++        "min_eigenvalue": 7.085978993975557e-13,
++        "trace_error": 4.440892098500626e-16,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 7.576288997218771e-14
++      },
++      "detector_efficiency": 0.5,
++      "single_port_purity": 0.9969443955975653,
++      "time_bins": 16,
++      "total_excitation_cutoff": 2,
++      "T": 0.3,
++      "r": 10.0,
++      "K": [
++        1.0,
++        1.0
++      ],
++      "phase": [
++        0.1,
++        0.2
++      ],
++      "alpha": 0.3,
++      "w0": null,
++      "derivative_step": 0.002,
++      "output_dimension": 1225,
++      "purity": 0.9968088739540027
++    },
++    {
++      "QFI": 0.00128588565536712,
++      "min_eigenvalue": 1.7319974402398466e-17,
++      "trace_error": 2.220446049250313e-16,
++      "support_threshold": 1e-11,
++      "derivative_trace_error": 1.0976869274104978e-14,
++      "single_port": {
++        "QFI": 0.0012443120034423625,
++        "min_eigenvalue": 5.5188999644006063e-11,
++        "trace_error": 1.1102230246251565e-16,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 1.0976881652035664e-14
++      },
++      "detected_single_port": {
++        "QFI": 0.000623344608007652,
++        "min_eigenvalue": 7.679117313821781e-12,
++        "trace_error": 2.220446049250313e-16,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 1.0976868363766864e-14
++      },
++      "detector_efficiency": 0.5,
++      "single_port_purity": 0.9967219714482282,
++      "time_bins": 2,
++      "total_excitation_cutoff": 3,
++      "T": 0.3,
++      "r": 10.0,
++      "K": [
++        1.0,
++        1.0
++      ],
++      "phase": [
++        0.1,
++        0.2
++      ],
++      "alpha": 0.3,
++      "w0": null,
++      "derivative_step": 0.002,
++      "output_dimension": 84,
++      "purity": 0.996571982472353
++    },
++    {
++      "QFI": 0.0012442740123092483,
++      "min_eigenvalue": -1.3352011169392565e-17,
++      "trace_error": 2.220446049250313e-16,
++      "support_threshold": 1e-11,
++      "derivative_trace_error": 4.831265088094345e-14,
++      "single_port": {
++        "QFI": 0.0012012730029180086,
++        "min_eigenvalue": 1.3524881112241574e-13,
++        "trace_error": 0.0,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 4.831266598857016e-14
++      },
++      "detected_single_port": {
++        "QFI": 0.0006016674339776215,
++        "min_eigenvalue": 1.6910550716508674e-14,
++        "trace_error": 4.440892098500626e-16,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 4.831267652523881e-14
++      },
++      "detector_efficiency": 0.5,
++      "single_port_purity": 0.9969493234833415,
++      "time_bins": 4,
++      "total_excitation_cutoff": 3,
++      "T": 0.3,
++      "r": 10.0,
++      "K": [
++        1.0,
++        1.0
++      ],
++      "phase": [
++        0.1,
++        0.2
++      ],
++      "alpha": 0.3,
++      "w0": null,
++      "derivative_step": 0.002,
++      "output_dimension": 455,
++      "purity": 0.9967956771081014
++    },
++    {
++      "QFI": 0.0012361880845696749,
++      "min_eigenvalue": -2.3948942680106102e-17,
++      "trace_error": 0.0,
++      "support_threshold": 1e-11,
++      "derivative_trace_error": 4.1902818798384275e-14,
++      "single_port": {
++        "QFI": 0.0011929017525133777,
++        "min_eigenvalue": 9.14673758821626e-16,
++        "trace_error": 2.220446049250313e-16,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 4.190282478717191e-14
++      },
++      "detected_single_port": {
++        "QFI": 0.000597453944960091,
++        "min_eigenvalue": 1.0593873918867121e-16,
++        "trace_error": 0.0,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 4.190283123256324e-14
++      },
++      "detector_efficiency": 0.5,
++      "single_port_purity": 0.9970069580174619,
++      "time_bins": 8,
++      "total_excitation_cutoff": 3,
++      "T": 0.3,
++      "r": 10.0,
++      "K": [
++        1.0,
++        1.0
++      ],
++      "phase": [
++        0.1,
++        0.2
++      ],
++      "alpha": 0.3,
++      "w0": null,
++      "derivative_step": 0.002,
++      "output_dimension": 2925,
++      "purity": 0.9968530968625158
++    },
++    {
++      "QFI": 0.0012446659307586685,
++      "min_eigenvalue": -2.042657098695489e-17,
++      "trace_error": 0.0,
++      "support_threshold": 1e-11,
++      "derivative_trace_error": 1.886924985466367e-13,
++      "single_port": {
++        "QFI": 0.0012016593987665039,
++        "min_eigenvalue": 7.15251956749851e-18,
++        "trace_error": 4.440892098500626e-16,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 1.8869249046332436e-13
++      },
++      "detected_single_port": {
++        "QFI": 0.0006018428610057138,
++        "min_eigenvalue": 4.471419481308806e-19,
++        "trace_error": 4.440892098500626e-16,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 1.8869246596890376e-13
++      },
++      "detector_efficiency": 0.5,
++      "single_port_purity": 0.9969509685998974,
++      "time_bins": 4,
++      "total_excitation_cutoff": 4,
++      "T": 0.3,
++      "r": 10.0,
++      "K": [
++        1.0,
++        1.0
++      ],
++      "phase": [
++        0.1,
++        0.2
++      ],
++      "alpha": 0.3,
++      "w0": null,
++      "derivative_step": 0.002,
++      "output_dimension": 1820,
++      "purity": 0.9967968518229824
++    },
++    {
++      "QFI": 1.709536160436131e-05,
++      "min_eigenvalue": -1.7048925585262181e-18,
++      "trace_error": 6.661338147750939e-16,
++      "support_threshold": 1e-11,
++      "derivative_trace_error": 3.8188140945419294e-13,
++      "single_port": {
++        "QFI": 1.6985123688708345e-05,
++        "min_eigenvalue": 2.8391742777109855e-14,
++        "trace_error": 7.771561172376096e-16,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 3.8188141010270254e-13
++      },
++      "detected_single_port": {
++        "QFI": 8.49704282246478e-06,
++        "min_eigenvalue": 3.555820092229877e-15,
++        "trace_error": 8.881784197001252e-16,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 3.8188140966598995e-13
++      },
++      "detector_efficiency": 0.5,
++      "single_port_purity": 0.9994198023794721,
++      "time_bins": 2,
++      "total_excitation_cutoff": 3,
++      "T": 0.05,
++      "r": 10.0,
++      "K": [
++        1.0,
++        1.0
++      ],
++      "phase": [
++        0.1,
++        0.2
++      ],
++      "alpha": 0.3,
++      "w0": 50.0,
++      "derivative_step": 0.002,
++      "output_dimension": 84,
++      "purity": 0.9985331619952971
++    },
++    {
++      "QFI": 1.7747702626031973e-05,
++      "min_eigenvalue": -5.55483271422795e-18,
++      "trace_error": 3.6637359812630166e-15,
++      "support_threshold": 1e-11,
++      "derivative_trace_error": 4.0597059446910417e-13,
++      "single_port": {
++        "QFI": 1.7621547298628217e-05,
++        "min_eigenvalue": 6.538823241302897e-17,
++        "trace_error": 3.1086244689504383e-15,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 4.0597059423583924e-13
++      },
++      "detected_single_port": {
++        "QFI": 8.815192759550744e-06,
++        "min_eigenvalue": 8.172452071420911e-18,
++        "trace_error": 2.886579864025407e-15,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 4.059705941365921e-13
++      },
++      "detector_efficiency": 0.5,
++      "single_port_purity": 0.9994309379591167,
++      "time_bins": 4,
++      "total_excitation_cutoff": 3,
++      "T": 0.05,
++      "r": 10.0,
++      "K": [
++        1.0,
++        1.0
++      ],
++      "phase": [
++        0.1,
++        0.2
++      ],
++      "alpha": 0.3,
++      "w0": 50.0,
++      "derivative_step": 0.002,
++      "output_dimension": 455,
++      "purity": 0.9985715182392602
++    },
++    {
++      "QFI": 1.7910515524352763e-05,
++      "min_eigenvalue": -9.330602622036728e-18,
++      "trace_error": 1.7763568394002505e-15,
++      "support_threshold": 1e-11,
++      "derivative_trace_error": 9.448852621744246e-13,
++      "single_port": {
++        "QFI": 1.7780985464602888e-05,
++        "min_eigenvalue": 5.783351905401974e-19,
++        "trace_error": 5.551115123125783e-16,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 9.448852616855608e-13
++      },
++      "detected_single_port": {
++        "QFI": 8.894896265495395e-06,
++        "min_eigenvalue": -3.0612439894011685e-17,
++        "trace_error": 0.0,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 9.448852612725392e-13
++      },
++      "detector_efficiency": 0.5,
++      "single_port_purity": 0.9994333946801424,
++      "time_bins": 8,
++      "total_excitation_cutoff": 3,
++      "T": 0.05,
++      "r": 10.0,
++      "K": [
++        1.0,
++        1.0
++      ],
++      "phase": [
++        0.1,
++        0.2
++      ],
++      "alpha": 0.3,
++      "w0": 50.0,
++      "derivative_step": 0.002,
++      "output_dimension": 2925,
++      "purity": 0.9985798326727435
++    },
++    {
++      "QFI": 1.7746274891830452e-05,
++      "min_eigenvalue": -3.511395070334503e-18,
++      "trace_error": 3.774758283725532e-15,
++      "support_threshold": 1e-11,
++      "derivative_trace_error": 2.2790484088964543e-12,
++      "single_port": {
++        "QFI": 1.763186646369604e-05,
++        "min_eigenvalue": -4.434665347970113e-19,
++        "trace_error": 3.1086244689504383e-15,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 2.2790484078631506e-12
++      },
++      "detected_single_port": {
++        "QFI": 8.819930223360917e-06,
++        "min_eigenvalue": -1.4641121376986882e-17,
++        "trace_error": 3.4416913763379853e-15,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 2.2790484077357e-12
++      },
++      "detector_efficiency": 0.5,
++      "single_port_purity": 0.9994355903011813,
++      "time_bins": 4,
++      "total_excitation_cutoff": 4,
++      "T": 0.05,
++      "r": 10.0,
++      "K": [
++        1.0,
++        1.0
++      ],
++      "phase": [
++        0.1,
++        0.2
++      ],
++      "alpha": 0.3,
++      "w0": 50.0,
++      "derivative_step": 0.002,
++      "output_dimension": 1820,
++      "purity": 0.9985665729833365
++    }
++  ],
++  "numerical_sensitivity": [
++    {
++      "QFI": 0.001244274022761841,
++      "min_eigenvalue": -1.3352011169392565e-17,
++      "trace_error": 2.220446049250313e-16,
++      "support_threshold": 1e-11,
++      "derivative_trace_error": 1.0240031953611686e-13,
++      "single_port": {
++        "QFI": 0.0012012730130180004,
++        "min_eigenvalue": 1.3524881112241574e-13,
++        "trace_error": 0.0,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 1.0240027301547921e-13
++      },
++      "detected_single_port": {
++        "QFI": 0.0006016674390326698,
++        "min_eigenvalue": 1.6910550716508674e-14,
++        "trace_error": 4.440892098500626e-16,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 1.0240030033564249e-13
++      },
++      "detector_efficiency": 0.5,
++      "single_port_purity": 0.9969493234833415,
++      "time_bins": 4,
++      "total_excitation_cutoff": 3,
++      "T": 0.3,
++      "r": 10.0,
++      "K": [
++        1.0,
++        1.0
++      ],
++      "phase": [
++        0.1,
++        0.2
++      ],
++      "alpha": 0.3,
++      "w0": null,
++      "derivative_step": 0.001,
++      "output_dimension": 455,
++      "purity": 0.9967956771081014
++    },
++    {
++      "QFI": 0.0012442740084433344,
++      "min_eigenvalue": -1.3352011169392565e-17,
++      "trace_error": 2.220446049250313e-16,
++      "support_threshold": 1e-10,
++      "derivative_trace_error": 4.831265088094345e-14,
++      "single_port": {
++        "QFI": 0.0012012730018972392,
++        "min_eigenvalue": 1.3524881112241574e-13,
++        "trace_error": 0.0,
++        "support_threshold": 1e-10,
++        "derivative_trace_error": 4.831266598857016e-14
++      },
++      "detected_single_port": {
++        "QFI": 0.0006016674333777184,
++        "min_eigenvalue": 1.6910550716508674e-14,
++        "trace_error": 4.440892098500626e-16,
++        "support_threshold": 1e-10,
++        "derivative_trace_error": 4.831267652523881e-14
++      },
++      "detector_efficiency": 0.5,
++      "single_port_purity": 0.9969493234833415,
++      "time_bins": 4,
++      "total_excitation_cutoff": 3,
++      "T": 0.3,
++      "r": 10.0,
++      "K": [
++        1.0,
++        1.0
++      ],
++      "phase": [
++        0.1,
++        0.2
++      ],
++      "alpha": 0.3,
++      "w0": null,
++      "derivative_step": 0.002,
++      "output_dimension": 455,
++      "purity": 0.9967956771081014
++    },
++    {
++      "QFI": 0.0012442740126646363,
++      "min_eigenvalue": -1.3352011169392565e-17,
++      "trace_error": 2.220446049250313e-16,
++      "support_threshold": 1e-12,
++      "derivative_trace_error": 4.831265088094345e-14,
++      "single_port": {
++        "QFI": 0.0012012730029873782,
++        "min_eigenvalue": 1.3524881112241574e-13,
++        "trace_error": 0.0,
++        "support_threshold": 1e-12,
++        "derivative_trace_error": 4.831266598857016e-14
++      },
++      "detected_single_port": {
++        "QFI": 0.0006016674340930653,
++        "min_eigenvalue": 1.6910550716508674e-14,
++        "trace_error": 4.440892098500626e-16,
++        "support_threshold": 1e-12,
++        "derivative_trace_error": 4.831267652523881e-14
++      },
++      "detector_efficiency": 0.5,
++      "single_port_purity": 0.9969493234833415,
++      "time_bins": 4,
++      "total_excitation_cutoff": 3,
++      "T": 0.3,
++      "r": 10.0,
++      "K": [
++        1.0,
++        1.0
++      ],
++      "phase": [
++        0.1,
++        0.2
++      ],
++      "alpha": 0.3,
++      "w0": null,
++      "derivative_step": 0.002,
++      "output_dimension": 455,
++      "purity": 0.9967956771081014
++    },
++    {
++      "QFI": 1.7747702631013218e-05,
++      "min_eigenvalue": -5.55483271422795e-18,
++      "trace_error": 3.6637359812630166e-15,
++      "support_threshold": 1e-11,
++      "derivative_trace_error": 4.561123441917821e-12,
++      "single_port": {
++        "QFI": 1.762154730370614e-05,
++        "min_eigenvalue": 6.538823241302897e-17,
++        "trace_error": 3.1086244689504383e-15,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 4.561123442122962e-12
++      },
++      "detected_single_port": {
++        "QFI": 8.815192762085527e-06,
++        "min_eigenvalue": 8.172452071420911e-18,
++        "trace_error": 2.886579864025407e-15,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 4.5611234418268455e-12
++      },
++      "detector_efficiency": 0.5,
++      "single_port_purity": 0.9994309379591167,
++      "time_bins": 4,
++      "total_excitation_cutoff": 3,
++      "T": 0.05,
++      "r": 10.0,
++      "K": [
++        1.0,
++        1.0
++      ],
++      "phase": [
++        0.1,
++        0.2
++      ],
++      "alpha": 0.3,
++      "w0": 50,
++      "derivative_step": 0.001,
++      "output_dimension": 455,
++      "purity": 0.9985715182392602
++    },
++    {
++      "QFI": 1.7747702337421407e-05,
++      "min_eigenvalue": -5.55483271422795e-18,
++      "trace_error": 3.6637359812630166e-15,
++      "support_threshold": 1e-10,
++      "derivative_trace_error": 4.0597059446910417e-13,
++      "single_port": {
++        "QFI": 1.7621547295937227e-05,
++        "min_eigenvalue": 6.538823241302897e-17,
++        "trace_error": 3.1086244689504383e-15,
++        "support_threshold": 1e-10,
++        "derivative_trace_error": 4.0597059423583924e-13
++      },
++      "detected_single_port": {
++        "QFI": 8.815192715965942e-06,
++        "min_eigenvalue": 8.172452071420911e-18,
++        "trace_error": 2.886579864025407e-15,
++        "support_threshold": 1e-10,
++        "derivative_trace_error": 4.059705941365921e-13
++      },
++      "detector_efficiency": 0.5,
++      "single_port_purity": 0.9994309379591167,
++      "time_bins": 4,
++      "total_excitation_cutoff": 3,
++      "T": 0.05,
++      "r": 10.0,
++      "K": [
++        1.0,
++        1.0
++      ],
++      "phase": [
++        0.1,
++        0.2
++      ],
++      "alpha": 0.3,
++      "w0": 50,
++      "derivative_step": 0.002,
++      "output_dimension": 455,
++      "purity": 0.9985715182392602
++    },
++    {
++      "QFI": 1.7747702650408928e-05,
++      "min_eigenvalue": -5.55483271422795e-18,
++      "trace_error": 3.6637359812630166e-15,
++      "support_threshold": 1e-12,
++      "derivative_trace_error": 4.0597059446910417e-13,
++      "single_port": {
++        "QFI": 1.762154730473862e-05,
++        "min_eigenvalue": 6.538823241302897e-17,
++        "trace_error": 3.1086244689504383e-15,
++        "support_threshold": 1e-12,
++        "derivative_trace_error": 4.0597059423583924e-13
++      },
++      "detected_single_port": {
++        "QFI": 8.815192760278035e-06,
++        "min_eigenvalue": 8.172452071420911e-18,
++        "trace_error": 2.886579864025407e-15,
++        "support_threshold": 1e-12,
++        "derivative_trace_error": 4.059705941365921e-13
++      },
++      "detector_efficiency": 0.5,
++      "single_port_purity": 0.9994309379591167,
++      "time_bins": 4,
++      "total_excitation_cutoff": 3,
++      "T": 0.05,
++      "r": 10.0,
++      "K": [
++        1.0,
++        1.0
++      ],
++      "phase": [
++        0.1,
++        0.2
++      ],
++      "alpha": 0.3,
++      "w0": 50,
++      "derivative_step": 0.002,
++      "output_dimension": 455,
++      "purity": 0.9985715182392602
++    }
++  ],
++  "single_photon_benchmark": {
++    "exact_field_QFI": 0.17897639933930193,
++    "field_QFI": 0.17897639933752335,
++    "system_plus_field_QFI": 0.4178209111581806,
++    "fidelity_steps": [
++      {
++        "step": 0.04,
++        "root_fidelity": 0.9999642053346232,
++        "field_QFI": 0.17897332688365797,
++        "joint_root_overlap": 0.9999164375221039,
++        "system_plus_field_QFI": 0.4178123894799102
++      },
++      {
++        "step": 0.02,
++        "root_fidelity": 0.9999910512184389,
++        "field_QFI": 0.1789756312198243,
++        "joint_root_overlap": 0.9999791090609635,
++        "system_plus_field_QFI": 0.4178187807268863
++      },
++      {
++        "step": 0.01,
++        "root_fidelity": 0.9999977627974085,
++        "field_QFI": 0.17897620731233133,
++        "joint_root_overlap": 0.9999947772452679,
++        "system_plus_field_QFI": 0.41782037856208376
++      }
++    ],
++    "base_trace_error": 1.1102230246251565e-16,
++    "base_min_eigenvalue": 0.28365402649977034
++  },
++  "limitations": "Finite-time prepared-state protocol; no universal nonlinear/non-RWA/dephasing steady-state QFI rate, no dressed bath model, no colored phase bath, no hardware drift data or global numerical error certificate."
++}
+--- /dev/null
++++ after/results/colored_output_qfi.json
+@@ -0,0 +1,474 @@
++{
++  "assumptions": "Independent classical stationary Gaussian OU frequencies; covariance gamma_j/tau * exp(-abs(t-s)/tau); alpha=.3, r=10, K=(1,1); unobserved noise, terminal system and other ports traced out; fixed bare vacuum amplitude jumps.",
++  "rows": [
++    {
++      "QFI": 0.0012217329357474512,
++      "min_eigenvalue": 1.8999245481433353e-18,
++      "trace_error": 1.6764367671839864e-14,
++      "support_threshold": 1e-11,
++      "derivative_trace_error": 3.254748224381778e-13,
++      "detected": {
++        "QFI": 0.0006114304399345777,
++        "min_eigenvalue": 2.450615333858907e-19,
++        "trace_error": 1.6764367671839864e-14,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 3.25474807522415e-13
++      },
++      "N": 4,
++      "cutoff": 3,
++      "T": 0.3,
++      "r": 10.0,
++      "K": [
++        1.0,
++        1.0
++      ],
++      "phase_covariance_gamma": [
++        0.1,
++        0.2
++      ],
++      "tau": 0.1,
++      "alpha": 0.3,
++      "w0": null,
++      "samples": 1024,
++      "antithetic_pairs": 512,
++      "seed": 20261129,
++      "derivative_step": 0.002,
++      "detector_efficiency": 0.5,
++      "purity": 0.9985139128706401,
++      "scope": "Full reduced single-port mixed output; unobserved classical Gaussian OU phase noise; finite time-bin and total-excitation approximation."
++    },
++    {
++      "QFI": 0.0012122794166195964,
++      "min_eigenvalue": -1.3187006171807641e-17,
++      "trace_error": 6.8833827526759706e-15,
++      "support_threshold": 1e-11,
++      "derivative_trace_error": 3.9652063755641143e-13,
++      "detected": {
++        "QFI": 0.000606707898484263,
++        "min_eigenvalue": -3.682281650676196e-17,
++        "trace_error": 7.327471962526033e-15,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 3.965206472931544e-13
++      },
++      "N": 8,
++      "cutoff": 3,
++      "T": 0.3,
++      "r": 10.0,
++      "K": [
++        1.0,
++        1.0
++      ],
++      "phase_covariance_gamma": [
++        0.1,
++        0.2
++      ],
++      "tau": 0.1,
++      "alpha": 0.3,
++      "w0": null,
++      "samples": 512,
++      "antithetic_pairs": 256,
++      "seed": 20261129,
++      "derivative_step": 0.002,
++      "detector_efficiency": 0.5,
++      "purity": 0.9984739844595312,
++      "scope": "Full reduced single-port mixed output; unobserved classical Gaussian OU phase noise; finite time-bin and total-excitation approximation."
++    },
++    {
++      "QFI": 0.001213254569827978,
++      "min_eigenvalue": -3.619731220784275e-18,
++      "trace_error": 1.887379141862766e-14,
++      "support_threshold": 1e-11,
++      "derivative_trace_error": 3.194019530454633e-13,
++      "detected": {
++        "QFI": 0.0006071595461461898,
++        "min_eigenvalue": -2.473739844394486e-18,
++        "trace_error": 1.9095836023552692e-14,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 3.1940193140228255e-13
++      },
++      "N": 8,
++      "cutoff": 3,
++      "T": 0.3,
++      "r": 10.0,
++      "K": [
++        1.0,
++        1.0
++      ],
++      "phase_covariance_gamma": [
++        0.1,
++        0.2
++      ],
++      "tau": 0.1,
++      "alpha": 0.3,
++      "w0": null,
++      "samples": 2048,
++      "antithetic_pairs": 1024,
++      "seed": 20261129,
++      "derivative_step": 0.002,
++      "detector_efficiency": 0.5,
++      "purity": 0.9985400243359988,
++      "scope": "Full reduced single-port mixed output; unobserved classical Gaussian OU phase noise; finite time-bin and total-excitation approximation."
++    },
++    {
++      "QFI": 0.0012109646313584234,
++      "min_eigenvalue": -1.0502908589654909e-18,
++      "trace_error": 2.0095036745715333e-14,
++      "support_threshold": 1e-11,
++      "derivative_trace_error": 3.9695808847971836e-13,
++      "detected": {
++        "QFI": 0.0006060270367189383,
++        "min_eigenvalue": -1.0192522186103414e-17,
++        "trace_error": 1.9761969838327786e-14,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 3.9695807768170264e-13
++      },
++      "N": 16,
++      "cutoff": 3,
++      "T": 0.3,
++      "r": 10.0,
++      "K": [
++        1.0,
++        1.0
++      ],
++      "phase_covariance_gamma": [
++        0.1,
++        0.2
++      ],
++      "tau": 0.1,
++      "alpha": 0.3,
++      "w0": null,
++      "samples": 1024,
++      "antithetic_pairs": 512,
++      "seed": 20261129,
++      "derivative_step": 0.002,
++      "detector_efficiency": 0.5,
++      "purity": 0.9985129894487381,
++      "scope": "Full reduced single-port mixed output; unobserved classical Gaussian OU phase noise; finite time-bin and total-excitation approximation."
++    },
++    {
++      "QFI": 0.0012221382558241347,
++      "min_eigenvalue": -2.846573166606596e-19,
++      "trace_error": 1.4765966227514582e-14,
++      "support_threshold": 1e-11,
++      "derivative_trace_error": 5.410394393135725e-13,
++      "detected": {
++        "QFI": 0.0006116108132490481,
++        "min_eigenvalue": -1.9330884920930281e-16,
++        "trace_error": 1.4654943925052066e-14,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 5.410394499271269e-13
++      },
++      "N": 4,
++      "cutoff": 4,
++      "T": 0.3,
++      "r": 10.0,
++      "K": [
++        1.0,
++        1.0
++      ],
++      "phase_covariance_gamma": [
++        0.1,
++        0.2
++      ],
++      "tau": 0.1,
++      "alpha": 0.3,
++      "w0": null,
++      "samples": 1024,
++      "antithetic_pairs": 512,
++      "seed": 20261129,
++      "derivative_step": 0.002,
++      "detector_efficiency": 0.5,
++      "purity": 0.9985160377028055,
++      "scope": "Full reduced single-port mixed output; unobserved classical Gaussian OU phase noise; finite time-bin and total-excitation approximation."
++    },
++    {
++      "QFI": 1.7679458413915864e-05,
++      "min_eigenvalue": 1.8259862944191275e-22,
++      "trace_error": 0.0,
++      "support_threshold": 1e-11,
++      "derivative_trace_error": 2.2965132547214594e-13,
++      "detected": {
++        "QFI": 8.84353560895781e-06,
++        "min_eigenvalue": 2.3345689429714024e-23,
++        "trace_error": 4.440892098500626e-16,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 2.2965132558879295e-13
++      },
++      "N": 4,
++      "cutoff": 3,
++      "T": 0.05,
++      "r": 10.0,
++      "K": [
++        1.0,
++        1.0
++      ],
++      "phase_covariance_gamma": [
++        0.1,
++        0.2
++      ],
++      "tau": 0.02,
++      "alpha": 0.3,
++      "w0": 50.0,
++      "samples": 1024,
++      "antithetic_pairs": 512,
++      "seed": 20261129,
++      "derivative_step": 0.002,
++      "detector_efficiency": 0.5,
++      "purity": 0.999542944059407,
++      "scope": "Full reduced single-port mixed output; unobserved classical Gaussian OU phase noise; finite time-bin and total-excitation approximation."
++    },
++    {
++      "QFI": 1.7837103164313967e-05,
++      "min_eigenvalue": -3.4471209567594786e-19,
++      "trace_error": 1.5543122344752192e-15,
++      "support_threshold": 1e-11,
++      "derivative_trace_error": 3.6787283060243304e-13,
++      "detected": {
++        "QFI": 8.922375705950917e-06,
++        "min_eigenvalue": -5.3546439656639147e-20,
++        "trace_error": 1.5543122344752192e-15,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 3.6787283103354924e-13
++      },
++      "N": 8,
++      "cutoff": 3,
++      "T": 0.05,
++      "r": 10.0,
++      "K": [
++        1.0,
++        1.0
++      ],
++      "phase_covariance_gamma": [
++        0.1,
++        0.2
++      ],
++      "tau": 0.02,
++      "alpha": 0.3,
++      "w0": 50.0,
++      "samples": 512,
++      "antithetic_pairs": 256,
++      "seed": 20261129,
++      "derivative_step": 0.002,
++      "detector_efficiency": 0.5,
++      "purity": 0.9995409276506749,
++      "scope": "Full reduced single-port mixed output; unobserved classical Gaussian OU phase noise; finite time-bin and total-excitation approximation."
++    },
++    {
++      "QFI": 1.7839966654771802e-05,
++      "min_eigenvalue": -2.0569818009899468e-19,
++      "trace_error": 3.3306690738754696e-16,
++      "support_threshold": 1e-11,
++      "derivative_trace_error": 3.4301795850070364e-13,
++      "detected": {
++        "QFI": 8.923764449586129e-06,
++        "min_eigenvalue": -1.2689070851892558e-18,
++        "trace_error": 2.220446049250313e-16,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 3.430179586651575e-13
++      },
++      "N": 8,
++      "cutoff": 3,
++      "T": 0.05,
++      "r": 10.0,
++      "K": [
++        1.0,
++        1.0
++      ],
++      "phase_covariance_gamma": [
++        0.1,
++        0.2
++      ],
++      "tau": 0.02,
++      "alpha": 0.3,
++      "w0": 50.0,
++      "samples": 2048,
++      "antithetic_pairs": 1024,
++      "seed": 20261129,
++      "derivative_step": 0.002,
++      "detector_efficiency": 0.5,
++      "purity": 0.9995459808015014,
++      "scope": "Full reduced single-port mixed output; unobserved classical Gaussian OU phase noise; finite time-bin and total-excitation approximation."
++    },
++    {
++      "QFI": 1.7879105721420475e-05,
++      "min_eigenvalue": -8.341949020836465e-18,
++      "trace_error": 2.220446049250313e-16,
++      "support_threshold": 1e-11,
++      "derivative_trace_error": 1.951671036273439e-13,
++      "detected": {
++        "QFI": 8.943348824419439e-06,
++        "min_eigenvalue": -8.219504702882428e-18,
++        "trace_error": 0.0,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 1.9516710515537914e-13
++      },
++      "N": 16,
++      "cutoff": 3,
++      "T": 0.05,
++      "r": 10.0,
++      "K": [
++        1.0,
++        1.0
++      ],
++      "phase_covariance_gamma": [
++        0.1,
++        0.2
++      ],
++      "tau": 0.02,
++      "alpha": 0.3,
++      "w0": 50.0,
++      "samples": 1024,
++      "antithetic_pairs": 512,
++      "seed": 20261129,
++      "derivative_step": 0.002,
++      "detector_efficiency": 0.5,
++      "purity": 0.9995444906978215,
++      "scope": "Full reduced single-port mixed output; unobserved classical Gaussian OU phase noise; finite time-bin and total-excitation approximation."
++    },
++    {
++      "QFI": 1.7689872971785113e-05,
++      "min_eigenvalue": -1.5817704985476585e-16,
++      "trace_error": 6.661338147750939e-16,
++      "support_threshold": 1e-11,
++      "derivative_trace_error": 6.294235334535964e-13,
++      "detected": {
++        "QFI": 8.848324931382169e-06,
++        "min_eigenvalue": -1.4154674233306213e-18,
++        "trace_error": 1.1102230246251565e-16,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 6.294235333732242e-13
++      },
++      "N": 4,
++      "cutoff": 4,
++      "T": 0.05,
++      "r": 10.0,
++      "K": [
++        1.0,
++        1.0
++      ],
++      "phase_covariance_gamma": [
++        0.1,
++        0.2
++      ],
++      "tau": 0.02,
++      "alpha": 0.3,
++      "w0": 50.0,
++      "samples": 1024,
++      "antithetic_pairs": 512,
++      "seed": 20261129,
++      "derivative_step": 0.002,
++      "detector_efficiency": 0.5,
++      "purity": 0.999547633389412,
++      "scope": "Full reduced single-port mixed output; unobserved classical Gaussian OU phase noise; finite time-bin and total-excitation approximation."
++    },
++    {
++      "QFI": 1.7679458418509663e-05,
++      "min_eigenvalue": 1.8259862944191275e-22,
++      "trace_error": 0.0,
++      "support_threshold": 1e-11,
++      "derivative_trace_error": 2.12045346188169e-13,
++      "detected": {
++        "QFI": 8.843535611247206e-06,
++        "min_eigenvalue": 2.3345689429714024e-23,
++        "trace_error": 4.440892098500626e-16,
++        "support_threshold": 1e-11,
++        "derivative_trace_error": 2.120453462460862e-13
++      },
++      "N": 4,
++      "cutoff": 3,
++      "T": 0.05,
++      "r": 10.0,
++      "K": [
++        1.0,
++        1.0
++      ],
++      "phase_covariance_gamma": [
++        0.1,
++        0.2
++      ],
++      "tau": 0.02,
++      "alpha": 0.3,
++      "w0": 50,
++      "samples": 1024,
++      "antithetic_pairs": 512,
++      "seed": 20261129,
++      "derivative_step": 0.001,
++      "detector_efficiency": 0.5,
++      "purity": 0.999542944059407,
++      "scope": "Full reduced single-port mixed output; unobserved classical Gaussian OU phase noise; finite time-bin and total-excitation approximation."
++    },
++    {
++      "QFI": 1.7679458398572245e-05,
++      "min_eigenvalue": 1.8259862944191275e-22,
++      "trace_error": 0.0,
++      "support_threshold": 1e-10,
++      "derivative_trace_error": 2.2965132547214594e-13,
++      "detected": {
++        "QFI": 8.843535597010414e-06,
++        "min_eigenvalue": 2.3345689429714024e-23,
++        "trace_error": 4.440892098500626e-16,
++        "support_threshold": 1e-10,
++        "derivative_trace_error": 2.2965132558879295e-13
++      },
++      "N": 4,
++      "cutoff": 3,
++      "T": 0.05,
++      "r": 10.0,
++      "K": [
++        1.0,
++        1.0
++      ],
++      "phase_covariance_gamma": [
++        0.1,
++        0.2
++      ],
++      "tau": 0.02,
++      "alpha": 0.3,
++      "w0": 50,
++      "samples": 1024,
++      "antithetic_pairs": 512,
++      "seed": 20261129,
++      "derivative_step": 0.002,
++      "detector_efficiency": 0.5,
++      "purity": 0.999542944059407,
++      "scope": "Full reduced single-port mixed output; unobserved classical Gaussian OU phase noise; finite time-bin and total-excitation approximation."
++    },
++    {
++      "QFI": 1.7679458416125685e-05,
++      "min_eigenvalue": 1.8259862944191275e-22,
++      "trace_error": 0.0,
++      "support_threshold": 1e-12,
++      "derivative_trace_error": 2.2965132547214594e-13,
++      "detected": {
++        "QFI": 8.84353561014871e-06,
++        "min_eigenvalue": 2.3345689429714024e-23,
++        "trace_error": 4.440892098500626e-16,
++        "support_threshold": 1e-12,
++        "derivative_trace_error": 2.2965132558879295e-13
++      },
++      "N": 4,
++      "cutoff": 3,
++      "T": 0.05,
++      "r": 10.0,
++      "K": [
++        1.0,
++        1.0
++      ],
++      "phase_covariance_gamma": [
++        0.1,
++        0.2
++      ],
++      "tau": 0.02,
++      "alpha": 0.3,
++      "w0": 50,
++      "samples": 1024,
++      "antithetic_pairs": 512,
++      "seed": 20261129,
++      "derivative_step": 0.002,
++      "detector_efficiency": 0.5,
++      "purity": 0.999542944059407,
++      "scope": "Full reduced single-port mixed output; unobserved classical Gaussian OU phase noise; finite time-bin and total-excitation approximation."
++    }
++  ],
++  "limitations": "Monte Carlo state approximation, finite bins and total-excitation cap; no hardware spectrum or general colored-noise/steady-state theorem."
++}
+--- /dev/null
++++ after/results/drift_validation.json
+@@ -0,0 +1,1114 @@
++{
++  "scope": "Parameterized local Gaussian heterodyne model; no measured device data and no claim of full experimental certification.",
++  "scans": [
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 1000.0,
++      "total_incident_photons": 60000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 100000.0,
++      "total_time_J": 6000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 0.9549296585513721,
++      "assumed_sigma_d": 0.005,
++      "assumed_sigma_eta": 0.0025,
++      "assumed_OU_tau_J": 1000.0,
++      "read_quadrature_std": 0.03162277660168379,
++      "averaged_drift_variance_factor": 0.0198,
++      "whitened_design_rank": 3,
++      "fit_constant_gain_and_phase": false,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 3.7295235065690826,
++      "epsilon_std": 0.010362509109999396,
++      "epsilon_relative_std": 1.0362509109999396,
++      "effective_epsilon_information": 9312.582845221106
++    },
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 1000.0,
++      "total_incident_photons": 60000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 100000.0,
++      "total_time_J": 6000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 0.9549296585513721,
++      "assumed_sigma_d": 0.005,
++      "assumed_sigma_eta": 0.0025,
++      "assumed_OU_tau_J": 100000.0,
++      "read_quadrature_std": 0.03162277660168379,
++      "averaged_drift_variance_factor": 0.7357588823428847,
++      "whitened_design_rank": 3,
++      "fit_constant_gain_and_phase": false,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 3.729434556587453,
++      "epsilon_std": 0.010362565706745893,
++      "epsilon_relative_std": 1.0362565706745892,
++      "effective_epsilon_information": 9312.481121291692
++    },
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 1000.0,
++      "total_incident_photons": 60000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 100000.0,
++      "total_time_J": 6000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 0.9549296585513721,
++      "assumed_sigma_d": 0.005,
++      "assumed_sigma_eta": 0.0025,
++      "assumed_OU_tau_J": 10000000.0,
++      "read_quadrature_std": 0.03162277660168379,
++      "averaged_drift_variance_factor": 0.9966749833610622,
++      "whitened_design_rank": 3,
++      "fit_constant_gain_and_phase": false,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 3.7310532808009595,
++      "epsilon_std": 0.010362506651318099,
++      "epsilon_relative_std": 1.03625066513181,
++      "effective_epsilon_information": 9312.587264359587
++    },
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 1000.0,
++      "total_incident_photons": 60000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 100000.0,
++      "total_time_J": 6000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 0.9549296585513721,
++      "assumed_sigma_d": 0.005,
++      "assumed_sigma_eta": 0.0025,
++      "assumed_OU_tau_J": 1000000000.0,
++      "read_quadrature_std": 0.03162277660168379,
++      "averaged_drift_variance_factor": 0.9999666674999833,
++      "whitened_design_rank": 3,
++      "fit_constant_gain_and_phase": false,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 3.7314298010741456,
++      "epsilon_std": 0.010362504879786507,
++      "epsilon_relative_std": 1.0362504879786507,
++      "effective_epsilon_information": 9312.590448443767
++    },
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 10000.0,
++      "total_incident_photons": 600000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 1000000.0,
++      "total_time_J": 60000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 9.549296585513721,
++      "assumed_sigma_d": 0.005,
++      "assumed_sigma_eta": 0.0025,
++      "assumed_OU_tau_J": 1000.0,
++      "read_quadrature_std": 0.01,
++      "averaged_drift_variance_factor": 0.001998,
++      "whitened_design_rank": 3,
++      "fit_constant_gain_and_phase": false,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 3.729523368339193,
++      "epsilon_std": 0.0032769131245079866,
++      "epsilon_relative_std": 0.32769131245079863,
++      "effective_epsilon_information": 93125.82741073446
++    },
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 10000.0,
++      "total_incident_photons": 600000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 1000000.0,
++      "total_time_J": 60000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 9.549296585513721,
++      "assumed_sigma_d": 0.005,
++      "assumed_sigma_eta": 0.0025,
++      "assumed_OU_tau_J": 100000.0,
++      "read_quadrature_std": 0.01,
++      "averaged_drift_variance_factor": 0.18000090799859525,
++      "whitened_design_rank": 3,
++      "fit_constant_gain_and_phase": false,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 3.7287011629903573,
++      "epsilon_std": 0.0032770277360991864,
++      "epsilon_relative_std": 0.3277027736099186,
++      "effective_epsilon_information": 93119.31351248547
++    },
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 10000.0,
++      "total_incident_photons": 600000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 1000000.0,
++      "total_time_J": 60000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 9.549296585513721,
++      "assumed_sigma_d": 0.005,
++      "assumed_sigma_eta": 0.0025,
++      "assumed_OU_tau_J": 10000000.0,
++      "read_quadrature_std": 0.01,
++      "averaged_drift_variance_factor": 0.9674836071919155,
++      "whitened_design_rank": 3,
++      "fit_constant_gain_and_phase": false,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 3.7361074847604687,
++      "epsilon_std": 0.0032769416537948197,
++      "epsilon_relative_std": 0.327694165379482,
++      "effective_epsilon_information": 93124.20589765476
++    },
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 10000.0,
++      "total_incident_photons": 600000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 1000000.0,
++      "total_time_J": 60000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 9.549296585513721,
++      "assumed_sigma_d": 0.005,
++      "assumed_sigma_eta": 0.0025,
++      "assumed_OU_tau_J": 1000000000.0,
++      "read_quadrature_std": 0.01,
++      "averaged_drift_variance_factor": 0.9996667499831413,
++      "whitened_design_rank": 3,
++      "fit_constant_gain_and_phase": false,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 3.7823120884826653,
++      "epsilon_std": 0.003276912426867437,
++      "epsilon_relative_std": 0.3276912426867437,
++      "effective_epsilon_information": 93125.86706291427
++    },
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 100000.0,
++      "total_incident_photons": 6000000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 10000000.0,
++      "total_time_J": 600000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 95.49296585513721,
++      "assumed_sigma_d": 0.005,
++      "assumed_sigma_eta": 0.0025,
++      "assumed_OU_tau_J": 1000.0,
++      "read_quadrature_std": 0.0031622776601683794,
++      "averaged_drift_variance_factor": 0.00019998,
++      "whitened_design_rank": 3,
++      "fit_constant_gain_and_phase": false,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 3.7295233545162083,
++      "epsilon_std": 0.001036250917373865,
++      "epsilon_relative_std": 0.1036250917373865,
++      "effective_epsilon_information": 931258.2730658683
++    },
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 100000.0,
++      "total_incident_photons": 6000000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 10000000.0,
++      "total_time_J": 600000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 95.49296585513721,
++      "assumed_sigma_d": 0.005,
++      "assumed_sigma_eta": 0.0025,
++      "assumed_OU_tau_J": 100000.0,
++      "read_quadrature_std": 0.0031622776601683794,
++      "averaged_drift_variance_factor": 0.0198,
++      "whitened_design_rank": 3,
++      "fit_constant_gain_and_phase": false,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 3.7285636581106725,
++      "epsilon_std": 0.0010362929377715285,
++      "epsilon_relative_std": 0.10362929377715284,
++      "effective_epsilon_information": 931182.751853359
++    },
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 100000.0,
++      "total_incident_photons": 6000000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 10000000.0,
++      "total_time_J": 600000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 95.49296585513721,
++      "assumed_sigma_d": 0.005,
++      "assumed_sigma_eta": 0.0025,
++      "assumed_OU_tau_J": 10000000.0,
++      "read_quadrature_std": 0.0031622776601683794,
++      "averaged_drift_variance_factor": 0.7357588823428847,
++      "whitened_design_rank": 3,
++      "fit_constant_gain_and_phase": false,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 3.7246093265514832,
++      "epsilon_std": 0.0010368458612069237,
++      "epsilon_relative_std": 0.10368458612069237,
++      "effective_epsilon_information": 930189.8646728396
++    },
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 100000.0,
++      "total_incident_photons": 6000000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 10000000.0,
++      "total_time_J": 600000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 95.49296585513721,
++      "assumed_sigma_d": 0.005,
++      "assumed_sigma_eta": 0.0025,
++      "assumed_OU_tau_J": 1000000000.0,
++      "read_quadrature_std": 0.0031622776601683794,
++      "averaged_drift_variance_factor": 0.9966749833610622,
++      "whitened_design_rank": 3,
++      "fit_constant_gain_and_phase": false,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 5.667325486150293,
++      "epsilon_std": 0.0010362655873598072,
++      "epsilon_relative_std": 0.10362655873598073,
++      "effective_epsilon_information": 931231.9063713823
++    },
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 1000000.0,
++      "total_incident_photons": 60000000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 100000000.0,
++      "total_time_J": 6000000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 954.9296585513721,
++      "assumed_sigma_d": 0.005,
++      "assumed_sigma_eta": 0.0025,
++      "assumed_OU_tau_J": 1000.0,
++      "read_quadrature_std": 0.001,
++      "averaged_drift_variance_factor": 1.99998e-05,
++      "whitened_design_rank": 3,
++      "fit_constant_gain_and_phase": false,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 3.7295233531339087,
++      "epsilon_std": 0.00032769131265235997,
++      "epsilon_relative_std": 0.03276913126523599,
++      "effective_epsilon_information": 9312582.729617205
++    },
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 1000000.0,
++      "total_incident_photons": 60000000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 100000000.0,
++      "total_time_J": 6000000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 954.9296585513721,
++      "assumed_sigma_d": 0.005,
++      "assumed_sigma_eta": 0.0025,
++      "assumed_OU_tau_J": 100000.0,
++      "read_quadrature_std": 0.001,
++      "averaged_drift_variance_factor": 0.001998,
++      "whitened_design_rank": 3,
++      "fit_constant_gain_and_phase": false,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 3.728549911756078,
++      "epsilon_std": 0.0003277047833209978,
++      "epsilon_relative_std": 0.03277047833209978,
++      "effective_epsilon_information": 9311817.13726589
++    },
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 1000000.0,
++      "total_incident_photons": 60000000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 100000000.0,
++      "total_time_J": 6000000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 954.9296585513721,
++      "assumed_sigma_d": 0.005,
++      "assumed_sigma_eta": 0.0025,
++      "assumed_OU_tau_J": 10000000.0,
++      "read_quadrature_std": 0.001,
++      "averaged_drift_variance_factor": 0.18000090799859525,
++      "whitened_design_rank": 3,
++      "fit_constant_gain_and_phase": false,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 3.670353786175587,
++      "epsilon_std": 0.0003287218728637725,
++      "epsilon_relative_std": 0.03287218728637725,
++      "effective_epsilon_information": 9254283.393965177
++    },
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 1000000.0,
++      "total_incident_photons": 60000000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 100000000.0,
++      "total_time_J": 6000000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 954.9296585513721,
++      "assumed_sigma_d": 0.005,
++      "assumed_sigma_eta": 0.0025,
++      "assumed_OU_tau_J": 1000000000.0,
++      "read_quadrature_std": 0.001,
++      "averaged_drift_variance_factor": 0.9674836071919155,
++      "whitened_design_rank": 3,
++      "fit_constant_gain_and_phase": false,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 8.670917404308048,
++      "epsilon_std": 0.00032794141658208637,
++      "epsilon_relative_std": 0.03279414165820864,
++      "effective_epsilon_information": 9298383.697279498
++    },
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 100000.0,
++      "total_incident_photons": 6000000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 10000000.0,
++      "total_time_J": 600000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 95.49296585513721,
++      "assumed_sigma_d": 0.001,
++      "assumed_sigma_eta": 0.0005,
++      "assumed_OU_tau_J": 100000.0,
++      "read_quadrature_std": 0.0031622776601683794,
++      "averaged_drift_variance_factor": 0.0198,
++      "whitened_design_rank": 3,
++      "fit_constant_gain_and_phase": false,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 3.7294943159515803,
++      "epsilon_std": 0.0010362521864307177,
++      "epsilon_relative_std": 0.10362521864307177,
++      "effective_epsilon_information": 931255.9921172999
++    },
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 100000.0,
++      "total_incident_photons": 6000000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 10000000.0,
++      "total_time_J": 600000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 95.49296585513721,
++      "assumed_sigma_d": 0.001,
++      "assumed_sigma_eta": 0.0005,
++      "assumed_OU_tau_J": 10000000.0,
++      "read_quadrature_std": 0.0031622776601683794,
++      "averaged_drift_variance_factor": 0.7357588823428847,
++      "whitened_design_rank": 3,
++      "fit_constant_gain_and_phase": false,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 3.7291445606072022,
++      "epsilon_std": 0.0010362748087829122,
++      "epsilon_relative_std": 0.10362748087829121,
++      "effective_epsilon_information": 931215.3330741497
++    },
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 100000.0,
++      "total_incident_photons": 6000000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 10000000.0,
++      "total_time_J": 600000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 95.49296585513721,
++      "assumed_sigma_d": 0.001,
++      "assumed_sigma_eta": 0.0005,
++      "assumed_OU_tau_J": 1000000000.0,
++      "read_quadrature_std": 0.0031622776601683794,
++      "averaged_drift_variance_factor": 0.9966749833610622,
++      "whitened_design_rank": 3,
++      "fit_constant_gain_and_phase": false,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 3.7382834985919007,
++      "epsilon_std": 0.0010362511979131988,
++      "epsilon_relative_std": 0.10362511979131989,
++      "effective_epsilon_information": 931257.7688357336
++    },
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 100000.0,
++      "total_incident_photons": 6000000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 10000000.0,
++      "total_time_J": 600000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 95.49296585513721,
++      "assumed_sigma_d": 0.005,
++      "assumed_sigma_eta": 0.0025,
++      "assumed_OU_tau_J": 100000.0,
++      "read_quadrature_std": 0.0031622776601683794,
++      "averaged_drift_variance_factor": 0.0198,
++      "whitened_design_rank": 3,
++      "fit_constant_gain_and_phase": false,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 3.7285636581106725,
++      "epsilon_std": 0.0010362929377715285,
++      "epsilon_relative_std": 0.10362929377715284,
++      "effective_epsilon_information": 931182.751853359
++    },
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 100000.0,
++      "total_incident_photons": 6000000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 10000000.0,
++      "total_time_J": 600000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 95.49296585513721,
++      "assumed_sigma_d": 0.005,
++      "assumed_sigma_eta": 0.0025,
++      "assumed_OU_tau_J": 10000000.0,
++      "read_quadrature_std": 0.0031622776601683794,
++      "averaged_drift_variance_factor": 0.7357588823428847,
++      "whitened_design_rank": 3,
++      "fit_constant_gain_and_phase": false,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 3.7246093265514832,
++      "epsilon_std": 0.0010368458612069237,
++      "epsilon_relative_std": 0.10368458612069237,
++      "effective_epsilon_information": 930189.8646728396
++    },
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 100000.0,
++      "total_incident_photons": 6000000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 10000000.0,
++      "total_time_J": 600000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 95.49296585513721,
++      "assumed_sigma_d": 0.005,
++      "assumed_sigma_eta": 0.0025,
++      "assumed_OU_tau_J": 1000000000.0,
++      "read_quadrature_std": 0.0031622776601683794,
++      "averaged_drift_variance_factor": 0.9966749833610622,
++      "whitened_design_rank": 3,
++      "fit_constant_gain_and_phase": false,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 5.667325486150293,
++      "epsilon_std": 0.0010362655873598072,
++      "epsilon_relative_std": 0.10362655873598073,
++      "effective_epsilon_information": 931231.9063713823
++    },
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 100000.0,
++      "total_incident_photons": 6000000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 10000000.0,
++      "total_time_J": 600000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 95.49296585513721,
++      "assumed_sigma_d": 0.02,
++      "assumed_sigma_eta": 0.01,
++      "assumed_OU_tau_J": 100000.0,
++      "read_quadrature_std": 0.0031622776601683794,
++      "averaged_drift_variance_factor": 0.0198,
++      "whitened_design_rank": 3,
++      "fit_constant_gain_and_phase": false,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 3.714859726654461,
++      "epsilon_std": 0.0010369144823255154,
++      "epsilon_relative_std": 0.10369144823255154,
++      "effective_epsilon_information": 930066.7521924847
++    },
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 100000.0,
++      "total_incident_photons": 6000000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 10000000.0,
++      "total_time_J": 600000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 95.49296585513721,
++      "assumed_sigma_d": 0.02,
++      "assumed_sigma_eta": 0.01,
++      "assumed_OU_tau_J": 10000000.0,
++      "read_quadrature_std": 0.0031622776601683794,
++      "averaged_drift_variance_factor": 0.7357588823428847,
++      "whitened_design_rank": 3,
++      "fit_constant_gain_and_phase": false,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 4.781269354561376,
++      "epsilon_std": 0.001043671175042153,
++      "epsilon_relative_std": 0.1043671175042153,
++      "effective_epsilon_information": 918063.2905106696
++    },
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 100000.0,
++      "total_incident_photons": 6000000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 10000000.0,
++      "total_time_J": 600000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 95.49296585513721,
++      "assumed_sigma_d": 0.02,
++      "assumed_sigma_eta": 0.01,
++      "assumed_OU_tau_J": 1000000000.0,
++      "read_quadrature_std": 0.0031622776601683794,
++      "averaged_drift_variance_factor": 0.9966749833610622,
++      "whitened_design_rank": 3,
++      "fit_constant_gain_and_phase": false,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 17.661571512149603,
++      "epsilon_std": 0.0010364088187658912,
++      "epsilon_relative_std": 0.10364088187658911,
++      "effective_epsilon_information": 930974.5321841465
++    }
++  ],
++  "Monte_Carlo": {
++    "trials": 4000,
++    "seed": 20261129,
++    "configuration": {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 1000000.0,
++      "total_incident_photons": 60000000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 100000000.0,
++      "total_time_J": 6000000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 954.9296585513721,
++      "assumed_sigma_d": 0.005,
++      "assumed_sigma_eta": 0.0025,
++      "assumed_OU_tau_J": 10000000.0,
++      "read_quadrature_std": 0.001,
++      "averaged_drift_variance_factor": 0.18000090799859525,
++      "whitened_design_rank": 3,
++      "fit_constant_gain_and_phase": false,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 3.670353786175587,
++      "epsilon_std": 0.0003287218728637725,
++      "epsilon_relative_std": 0.03287218728637725,
++      "effective_epsilon_information": 9254283.393965177
++    },
++    "empirical_epsilon_std": 0.00033518019196751916,
++    "empirical_over_predicted": 1.0196467580556257
++  },
++  "nonlinear_response_checks": [
++    {
++      "true_shift": [
++        0.0,
++        0.005,
++        0.0
++      ],
++      "noiseless_local_GLS_shift": [
++        9.911075614296163e-07,
++        0.005000443828274061,
++        -2.35856609620143e-06
++      ],
++      "epsilon_bias_over_nominal_epsilon": 9.911075614296163e-05,
++      "relative_linearization_remainder": 0.0007334507771660548
++    },
++    {
++      "true_shift": [
++        0.0,
++        0.0,
++        0.0025
++      ],
++      "noiseless_local_GLS_shift": [
++        4.2965610721150795e-07,
++        -9.704504259147595e-07,
++        0.0024985488592351966
++      ],
++      "epsilon_bias_over_nominal_epsilon": 4.2965610721150795e-05,
++      "relative_linearization_remainder": 0.0009487854508966574
++    },
++    {
++      "true_shift": [
++        0.001,
++        0.005,
++        0.0025
++      ],
++      "noiseless_local_GLS_shift": [
++        0.0010021148204869376,
++        0.0050030768684595685,
++        0.002501134821356841
++      ],
++      "epsilon_bias_over_nominal_epsilon": 0.0002114820486937615,
++      "relative_linearization_remainder": 0.00159246187192278
++    }
++  ],
++  "gain_and_phase_nuisance_checks": [
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 1000000.0,
++      "total_incident_photons": 60000000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 100000000.0,
++      "total_time_J": 6000000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 954.9296585513721,
++      "assumed_sigma_d": 0.005,
++      "assumed_sigma_eta": 0.0025,
++      "assumed_OU_tau_J": 100000.0,
++      "read_quadrature_std": 0.001,
++      "averaged_drift_variance_factor": 0.001998,
++      "whitened_design_rank": 5,
++      "fit_constant_gain_and_phase": true,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 12.871262855679547,
++      "epsilon_std": 0.0005437799303895269,
++      "epsilon_relative_std": 0.05437799303895269,
++      "effective_epsilon_information": 3381844.624082189
++    },
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 1000000.0,
++      "total_incident_photons": 60000000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 100000000.0,
++      "total_time_J": 6000000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 954.9296585513721,
++      "assumed_sigma_d": 0.005,
++      "assumed_sigma_eta": 0.0025,
++      "assumed_OU_tau_J": 10000000.0,
++      "read_quadrature_std": 0.001,
++      "averaged_drift_variance_factor": 0.18000090799859525,
++      "whitened_design_rank": 5,
++      "fit_constant_gain_and_phase": true,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 13.110825278470974,
++      "epsilon_std": 0.0005469715890716748,
++      "epsilon_relative_std": 0.05469715890716748,
++      "effective_epsilon_information": 3342492.6628995445
++    },
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 1000000.0,
++      "total_incident_photons": 60000000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 100000000.0,
++      "total_time_J": 6000000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 954.9296585513721,
++      "assumed_sigma_d": 0.005,
++      "assumed_sigma_eta": 0.0025,
++      "assumed_OU_tau_J": 1000000000.0,
++      "read_quadrature_std": 0.001,
++      "averaged_drift_variance_factor": 0.9674836071919155,
++      "whitened_design_rank": 5,
++      "fit_constant_gain_and_phase": true,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 19.702349369907108,
++      "epsilon_std": 0.0005445245238420127,
++      "epsilon_relative_std": 0.05445245238420127,
++      "effective_epsilon_information": 3372602.1470030323
++    },
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 1000000.0,
++      "total_incident_photons": 60000000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 100000000.0,
++      "total_time_J": 6000000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 954.9296585513721,
++      "assumed_sigma_d": 0.005,
++      "assumed_sigma_eta": 0.0025,
++      "assumed_OU_tau_J": 100000.0,
++      "read_quadrature_std": 0.001,
++      "averaged_drift_variance_factor": 0.001998,
++      "whitened_design_rank": 5,
++      "fit_constant_gain_and_phase": true,
++      "assumed_sigma_gain": 0.005,
++      "assumed_sigma_phase_rad": 0.01,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 12.86685655661243,
++      "epsilon_std": 0.0005532414435814323,
++      "epsilon_relative_std": 0.05532414435814323,
++      "effective_epsilon_information": 3267161.3911552317
++    },
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 1000000.0,
++      "total_incident_photons": 60000000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 100000000.0,
++      "total_time_J": 6000000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 954.9296585513721,
++      "assumed_sigma_d": 0.005,
++      "assumed_sigma_eta": 0.0025,
++      "assumed_OU_tau_J": 10000000.0,
++      "read_quadrature_std": 0.001,
++      "averaged_drift_variance_factor": 0.18000090799859525,
++      "whitened_design_rank": 5,
++      "fit_constant_gain_and_phase": true,
++      "assumed_sigma_gain": 0.005,
++      "assumed_sigma_phase_rad": 0.01,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 12.766213297070035,
++      "epsilon_std": 0.0010876710440319614,
++      "epsilon_relative_std": 0.10876710440319613,
++      "effective_epsilon_information": 845288.3164150687
++    },
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 1000000.0,
++      "total_incident_photons": 60000000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 100000000.0,
++      "total_time_J": 6000000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 954.9296585513721,
++      "assumed_sigma_d": 0.005,
++      "assumed_sigma_eta": 0.0025,
++      "assumed_OU_tau_J": 1000000000.0,
++      "read_quadrature_std": 0.001,
++      "averaged_drift_variance_factor": 0.9674836071919155,
++      "whitened_design_rank": 5,
++      "fit_constant_gain_and_phase": true,
++      "assumed_sigma_gain": 0.005,
++      "assumed_sigma_phase_rad": 0.01,
++      "fit_constant_reservoir_loss_scale": false,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 10.715072860856868,
++      "epsilon_std": 0.0006929053918202945,
++      "epsilon_relative_std": 0.06929053918202945,
++      "effective_epsilon_information": 2082821.8182708686
++    }
++  ],
++  "reservoir_scale_checks": [
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 1000000.0,
++      "total_incident_photons": 60000000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 100000000.0,
++      "total_time_J": 6000000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 954.9296585513721,
++      "assumed_sigma_d": 0.005,
++      "assumed_sigma_eta": 0.0025,
++      "assumed_OU_tau_J": 10000000.0,
++      "read_quadrature_std": 0.001,
++      "averaged_drift_variance_factor": 0.18000090799859525,
++      "whitened_design_rank": 6,
++      "fit_constant_gain_and_phase": true,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": true,
++      "assumed_sigma_reservoir_scale": 0.0,
++      "whitened_design_condition": 76.75334807009084,
++      "epsilon_std": 0.0018338168600686665,
++      "epsilon_relative_std": 0.18338168600686663,
++      "effective_epsilon_information": 297363.78591908514
++    },
++    {
++      "r": 100.0,
++      "N_tone_integrations": 60,
++      "tones_J": [
++        -2.0,
++        0.0,
++        2.0
++      ],
++      "photons_per_integration": 1000000.0,
++      "total_incident_photons": 60000000.0,
++      "flux_per_J": 0.01,
++      "detector_efficiency": 0.5,
++      "integration_time_J": 100000000.0,
++      "total_time_J": 6000000000.0,
++      "total_time_seconds_if_J_over_2pi_1MHz": 954.9296585513721,
++      "assumed_sigma_d": 0.005,
++      "assumed_sigma_eta": 0.0025,
++      "assumed_OU_tau_J": 10000000.0,
++      "read_quadrature_std": 0.001,
++      "averaged_drift_variance_factor": 0.18000090799859525,
++      "whitened_design_rank": 6,
++      "fit_constant_gain_and_phase": true,
++      "assumed_sigma_gain": 0.0,
++      "assumed_sigma_phase_rad": 0.0,
++      "fit_constant_reservoir_loss_scale": true,
++      "assumed_sigma_reservoir_scale": 0.005,
++      "whitened_design_condition": 76.97394597547137,
++      "epsilon_std": 0.001874710331643582,
++      "epsilon_relative_std": 0.1874710331643582,
++      "effective_epsilon_information": 284532.3523402717
++    }
++  ],
++  "limitations": "Gain and phase are nominally calibrated in the three-parameter benchmark; extra cases fit their constant offsets and assume explicit OU gain/phase noise. Nonstationary drift, an incorrect OU prior, other device parameters, Kerr and phase-bath quantum noise are not included in this classical drift validation."
++}
+--- /dev/null
++++ after/ROUND6_REPRODUCIBILITY.txt
+@@ -0,0 +1,34 @@
++Iteration 6 reproducibility (2026-11-29)
++
++Scope: parameterized validation, as requested in the absence of measured drift data. The English manuscript is authoritative. The Chinese manuscript has not been synchronized with rounds 4--6.
++
++New calculations require Python 3 and NumPy only:
++  python3 code/test_round6.py
++  python3 code/validate_output_qfi.py
++  python3 code/drift_validation.py
++  python3 code/validate_colored_output.py
++All regression tests:
++  python3 -m unittest discover -s code -p 'test_*.py' -v
++
++validate_output_qfi.py checkpoints results/output_qfi.json. It computes field-only root fidelities with a two-sided master equation and, separately, explicit mixed amplitude-output states after tracing the phase environment and terminal system. It also traces unmeasured ports and applies detector loss. The largest retained field density matrix has dimension 2925; allow a few GB of available RAM. Large output matrices are not written to disk. The eight new unit tests are lightweight independent benchmarks. The source uses a NumPy Pade-13 matrix exponential with scaling/squaring; the scheme follows Higham, The Scaling and Squaring Method for the Matrix Exponential Revisited, SIAM Review 51, 747 (2009), DOI 10.1137/090768539. Its public author manuscript is https://eprints.maths.manchester.ac.uk/1351/1/Binder1.pdf.
++
++Quantum protocol: parameter-independent normalized coherent-state Fock projection, amplitude 0.3 in mode 1, other system/auxiliary modes and input fields in vacuum, no subsequent drive. The parameter is differential detuning. All-environment calculations include the formal white-dephasing output; they are upper bounds for radiative/port output when that bath is unobserved. The explicit time-bin calculation traces it out. QFIs are finite-time values, not steady-state rates. Non-RWA calculations condition on the specified fixed bare local vacuum jumps. They do not derive a dressed device bath or a ground-state preparation. Time-bin, excitation-cutoff, derivative-step and support-threshold checks are numerical convergence studies, not global certified error bounds.
++
++drift_validation.py writes results/drift_validation.json. It models interleaved normalized complex reflections at -2,0,2 in J units, heterodyne vacuum shot noise, unknown constant control offsets and explicitly assumed OU drift. Integration time equals incident photons per point divided by flux. Extra cases fit constant gain, phase and reservoir loss scale and assume additional gain/phase fluctuations. The covariance is frozen in a local Gaussian likelihood. This is classical GLS information, not QFI or measured device performance. Nonlinear output statistics and the new finite-time quantum protocol are not silently merged into this linear spectral calibration model.
++
++Original checks:
++  python3 code/verify_all.py
++  python3 code/proof_checks.py
++  python3 code/extensions.py
++  python3 code/noise_sensing.py
++  python3 code/robustness.py
++These plot-generating commands additionally need Matplotlib. The numerical portions of all 208 checks were rerun, omitting plotting blocks in the current runtime where Matplotlib is unavailable. Earlier figure PDFs are retained. The old isospectral check was also rerun. The 1600-fit ring-down experiment, full round-four steady-state cutoff scan and Lean kernel were not rerun. Their prior results are retained with their original scope.
++
++Build in a clean isolated directory with REVTeX4-2 and BibTeX:
++  pdflatex paper.tex
++  bibtex paper
++  pdflatex paper.tex
++  pdflatex paper.tex
++The delivered PDF is this separately validated build, copied to the main project. The original-directory compilation warning noted in round 5 has not been independently resolved. Earlier Lean sources and pinned build configuration are included under lean-source/; cached Mathlib binaries are excluded. No new formal proof claim is made for the output-state bound or drift analysis.
++
++validate_colored_output.py additionally writes results/colored_output_qfi.json. It samples independent stationary Gaussian OU frequency fluctuations with exact block-average covariances, propagates pure joint system--amplitude-field trajectories with Kerr and optional non-RWA terms, then averages the reduced single-port density operators before evaluating QFI. Common random trajectories are used for the parameter derivative, with antithetic pairs. Sample-count and time-bin studies are observed convergence checks, not confidence-certified exact continuum values. This colored-noise calculation is separate from the slow classical readout drift model.
+--- /dev/null
++++ after/ROUND6_REPORT.txt
+@@ -0,0 +1,55 @@
++第六轮迭代报告（2026-11-29）
++
++本轮目标：重点处理非RWA、Kerr、退相干下的完整输出态QFI，以及实际器件漂移仍未验证的问题。用户明确确认没有实测漂移数据，先做参数化验证。以下数值是指定模型的计算结果，不是器件实测数据。本轮完成后停止，等待下一轮授权。
++
++一、本轮发现的问题与处理
++
++1. 原先的平均振幅检验不足以验证输出态QFI；包含全部环境或末态系统的信息也不能冒充实际探测端口的信息。
++本轮建立双侧主方程，使用跨参数算符X的迹范数计算完整环境输出的根保真度，取曲率得到有限时间QFI。使用|tr X|得到的是包括末态系统的纯联合态QFI，通常更大。加入白退相干跳跃时，完整环境还包含形式上的退相干浴输出，仍不是把该环境丢弃后的微波端口QFI。
++为处理这个区别，另行显式构造系统与三个振幅输出场的时间分箱状态，精确应用白相位噪声的有限步量子通道，迹掉末态系统和不可观测的退相干环境，然后进一步迹掉其他振幅通道，得到单端口完整混合输出态。最后应用真空损耗通道模拟探测效率，使用一般SLD公式计算QFI，没有将非Gaussian态替换成均值或Gaussian近似。
++因此比较的是 I_detected <= I_port <= I_amplitude <= I_all_environment <= I_system+environment。这里的端口QFI允许任意该输出态上的量子测量，不等于已证明homodyne即可达到。其他损耗通道已经被迹掉，不假定可以读取辅助制冷环境。
++
++2. 对Kerr、白退相干、非RWA同时存在的指定模型，已从均值检查推进到有限时间输出态计算。
++采用E1名义控制、r=10、初始模1为振幅0.3的相干态Fock投影、其他模式及输入场真空，随后不加驱动。目标参数是差分失谐，E=(n1-n2)/2。K1=K2=1，白相位率为(0.1,0.2)，非RWA模型使用此前明确的坐标耦合Hamiltonian和固定裸态局域真空跳跃。
++RWA、JT=0.3：8个时间分箱、总激发截断3时，全振幅输出QFI=0.0012361881，单端口QFI=0.0011929018，效率0.5后为0.0005974539。连续时间双侧主方程给出的包含相位浴的环境QFI为0.0012867403。
++非RWA、omega0/J=50、JT=0.05，其他参数相同：相应数值为1.7910516e-5、1.7780985e-5、8.8948963e-6；包含相位浴的环境QFI为1.8228239e-5。两行观测时间不同，不把它们解读成等资源性能对比。
++在所列白噪声算例中，分箱4升至8的数值变化小于1%；在4箱时激发截断3升至4，各报告输出QFI变化小于0.06%。另检查2、4、8箱的时间步趋势，RWA截断2还检查至16箱。导数步长减半、SLD支持阈值1e-10至1e-12的变化远小于时间分箱差异。密度矩阵迹、正性和探测损耗后的信息单调性均检查。没有把这些观测到的收敛变化说成严格的连续时间、无限Fock空间误差证书。
++omega0/J=500和5000的连续时间全环境QFI及截断3、4结果也已给出，但隐藏相位环境存在时，这些数值只作可测端口的上界。omega0/J=50的显式场计算是为可分辨短窗设计的数值测试，不能直接当作真实微波电路预测。固定裸态耗散模型没有解决缀饰跃迁算符与真实浴谱问题；非RWA裸态初态的制备能量也未校准。
++
++3. 对有色相位噪声，新增耦合系统完整单端口混合输出态计算，而不再只有自由单模包络。
++使用独立平稳经典Gaussian OU频率噪声，协方差为(gamma_j/tau_phi) exp(-|t-s|/tau_phi)。采样其精确分段平均协方差，在含Kerr及可选非RWA项的耦合系统中传播联合纯态轨迹，迹掉末态系统和其他输出端口，然后先平均单端口密度矩阵，再求QFI。没有平均轨迹QFI。导数两侧使用相同随机轨迹，并使用反向配对减少抽样误差。
++RWA、JT=0.3、J tau_phi=0.1、16箱和1024轨迹时，单端口QFI=0.0012109646，效率0.5后为0.0006060270。
++非RWA、omega0/J=50、JT=0.05、J tau_phi=0.02时，相应值为1.7879106e-5和8.9433488e-6。
++8箱时512升至2048条轨迹，所列端口QFI变化均小于0.1%；8至16箱的所列结果变化小于0.25%，其中包含抽样变化，不能独立当作时间离散化误差上界。4箱时截断3升至4，变化小于0.06%。另检查非RWA有色算例的导数步长与支持阈值，并通过噪声幅度为零时回到确定性输出态的交叉验证。这些结果只覆盖指定OU模型，不代表任意非Gaussian噪声或器件实测噪声谱。
++
++4. 补充有限时间QFI的解析资源上界。
++若初态及系统—浴耦合与待估Hamiltonian参数无关，且partial_delta H=E，联合态参数生成元是G=integral U(t)^dagger E U(t) dt。由联合纯态QFI=4 Var(G)、Cauchy–Schwarz及迹掉不可观测部分的信息单调性，得到 I_output <= 4T integral_0^T Var_rho(t)(E) dt。只要二阶矩积分在参数邻域内一致有限，固定观测时间下就不会仅因趋近EP而信息发散。系统激发截断C时得到较松的界I_joint<=C^2 T^2；未截断玻色模型必须控制相应二阶矩，不能只假设平均占据有限。
++这是标准参数生成元方差界在本模型中的应用，不作为新的量子估计理论。它覆盖有限时间、固定噪声耦合与相应能量矩条件，不能推出一般非线性稳态QFI速率或无额外资源条件的带宽一致界。原相干探针稳态定理的适用范围没有被扩大。
++
++5. 实际器件漂移没有数据，已改为明确假设、资源成本和干扰参数的参数化验证。
++采用交错omega/J=-2,0,2的复反射；零频自能在固定S路径上与带宽无关，提供控制校准信息。联合拟合epsilon与未知常数失谐、损耗偏移，加入分段平均OU漂移协方差。每积分点n个入射光子、通量P时，积分时间为n/P，不能把SNR与时长独立任意指定。探测效率和真空heterodyne噪声都显式给出。
++示例：r=100、60个积分点，每点1e6入射光子、通量0.01J、效率0.5，假设sigma_d=0.005、sigma_eta=0.0025、J tau_c=1e7。局部GLS给epsilon相对标准差3.287%。增加未知常数增益和相位后为5.470%。再假设同相关时间下增益OU标准差0.005、相位OU标准差0.01 rad，变为10.877%。若另把储库损耗比例作为未知常数拟合，与增益、相位一并考虑，即使不加这些额外时变增益相位噪声，也变为18.338%。
++同一示例消耗6e7入射光子，在J/(2pi)=1 MHz时采集约955秒，不含独立校准等额外成本。扫描每点1e3至1e6光子、J tau_c=1e3至1e9、控制漂移标准差0.001至0.02，所有输入均标为假设。4000次局部Gaussian模拟的误差RMS为预测标准差的1.020倍。对所测有限参数偏移，完整反射计算的线性化残差小于0.16%，epsilon偏差小于名义值0.022%。
++此处是线性被动光谱的局部经典统计模型，不是QFI，也没有把此前的有限时间量子态算例与该连续弱探针方案混成一个已验证实验。Kerr功率偏移、退相干输出噪声、非平稳漂移和未知OU超参数仍须进入具体实验似然。辅助线宽在固定物理耦合下变化时，S也会变化；额外储库比例参数体现了这个校准需求，不能把所有漂移都当成固定S路径的epsilon变化。
++
++二、参考文献及验证
++
++新增3条必要文献，未删除既有条目：Gammelmark–Mølmer 2014支持连续输出的双侧演化背景；Yang–Huelga–Plenio 2023支持发射场而非系统—场联合态的信息区分；Yang等2026支持隐藏环境下的信息限制与处理背景。新计算仍在本文给出具体方法，引用不代替验证。Yang2026的正式DOI使用作者最终版本记录的10.1103/ltfw-4fwn，不使用未能访问的旧式数字DOI链接。详见第六轮引文核查表。
++
++原208项数值/代数检查重新执行全部通过；全部23项回归测试重新通过，其中新增8项。新的完整白噪声输出态、连续时间全环境、有色相位轨迹及漂移脚本均实际执行，数据保存为JSON。未重新执行此前1600次振铃Monte Carlo、第四轮完整稳态Kerr扫描或Lean内核。新增结果不列入原有59条形式化证明。
++
++核心10组公式逐字比较保持不变，包括模型、自能、记忆矩、有效生成元、Delta_2、零收缩、恢复点、原响应界和原QFI公式/误差界。36个引用键全部有条目且无闲置条目。隔离目录中完成BibTeX和多遍pdfTeX，最终PDF为19页，无未解析引用、overfull或LaTeX错误，已检查全篇缩略图及新增段落的页面渲染。原图保留，未声称重新绘制；环境缺少Matplotlib，原有脚本仅省略绘图段执行数值部分。
++
++源码包独立解压后，全部23项回归测试和漂移脚本再次运行通过。大型完整输出态算例在本轮隔离工作快照中实际执行，没有在临时解压目录重复。
++
++第五轮记录的原项目目录编译环境问题没有在本轮另行修复。交付PDF采用隔离目录中独立验证通过的编译结果，并复制到原项目和“循环”目录；这与稿件缺失引用键不是一回事。
++
++三、本轮仍不能声称解决的事项
++
++没有实测漂移时序、实际探测效率、缀饰态耗散和器件浴谱，不能声称真实器件已经通过验证。用户已确认先做参数化验证。
++完整输出态的数值结果是有限时间、指定初态、有限分箱与截断下的结果，附有观察到的收敛检查，不是任意强驱动、任意温度、任意噪声、连续波稳态或所有带宽的统一QFI公式/定理。尤其仍未证明原O(1/r)稳态QFI误差界在一般Kerr、非RWA及有色噪声下保持。
++未证明非Gaussian端口输出QFI可以由现有homodyne装置达到；最优读出和实际电路制备成本仍需设计与测试。作者、单位、致谢占位内容仍待作者提供；中文稿尚未同步第四至第六轮。
++
++本轮结论：输出态QFI问题已推进到明确区分可测与隐藏输出、可复现的完整混合输出态计算、指定有色噪声算例和有限时间资源界；漂移问题已推进到含增益/相位/储库强度不确定性的参数化统计与资源预算。没有将这些条件化结果写成真实器件的全面认证。
++
++本轮结束。只有用户确认后才开始第七轮。

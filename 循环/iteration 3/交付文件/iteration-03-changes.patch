@@ -1,0 +1,253 @@
+--- before/paper.tex
++++ after/paper.tex
+@@ -19,7 +19,7 @@
+ \affiliation{[Affiliation]}
+ 
+ \begin{abstract}
+-Exceptional points (EPs) of passive coupled resonators are usually designed with Markovian effective generators, although the reservoir that produces the dissipation always has a finite bandwidth $r$. We show that the two slow poles near a second-order EP split as $(z_+-z_-)^2=4\eps z_0\tr(NT)+\Delta_2\eps^2+O(\eps^3)$ with $\eps=1/r$, where $z_0$ is the Markovian EP eigenvalue, $N$ its nilpotent part, $T$ the first time moment of the memory kernel, and $\Delta_2$ is given in closed form. Square-root unfolding therefore occurs if and only if $\tr(NT)\neq0$. For reservoirs with a single correlation time this number is fixed by Markovian data, so it cannot distinguish a common reservoir from independent ones that induce the same losses; only memory anisotropy adds information. Near $\tr(NT)=0$ the splitting follows a universal crossover, and an anti-$\mathcal{PT}$ symmetry turns its zero into an exact EP of the finite-bandwidth model. For sensing with a coherent probe and vacuum or equal-occupation thermal inputs, the real-frequency response and the quantum Fisher information rate for a Hamiltonian parameter change only at $O(r^{-1})$, uniformly in frequency under a fixed positive damping bound, and the latter does not diverge as the EP is approached. We also state the requirements for a superconducting implementation.
++Exceptional points (EPs) of passive coupled resonators are usually designed with Markovian effective generators, although the reservoir that produces the dissipation always has a finite bandwidth $r$. We show that the two slow poles near a second-order EP split as $(z_+-z_-)^2=4\eps z_0\tr(NT)+\Delta_2\eps^2+O(\eps^3)$ with $\eps=1/r$, where $z_0$ is the Markovian EP eigenvalue, $N$ its nilpotent part, $T$ the scaled first time moment of the memory kernel, $\eps T=\int_0^\infty tK(t)\,dt$, and $\Delta_2$ is given in closed form. Square-root unfolding therefore occurs if and only if $\tr(NT)\neq0$. For a specified single correlation time, this number is fixed by the Markovian generator and the reservoir-induced loss matrix $S$, rather than by the generator alone. Unequal memory times can distinguish reservoirs with the same Markovian generator and the same $S$. Near $\tr(NT)=0$ the splitting follows a universal crossover, and an anti-$\mathcal{PT}$ symmetry turns its zero into an exact EP of the finite-bandwidth model. For sensing with a coherent probe and vacuum or equal-occupation thermal inputs, the real-frequency response and the quantum Fisher information rate for a Hamiltonian parameter change only at $O(r^{-1})$, uniformly in frequency under a fixed positive damping bound, and the latter does not diverge as the EP is approached. We also state the requirements for a superconducting implementation.
+ \end{abstract}
+ 
+ \maketitle
+@@ -29,13 +29,9 @@
+ 
+ Exceptional points (EPs), where eigenvalues and eigenvectors of a non-Hermitian generator coalesce, are routinely engineered in photonic, mechanical, and superconducting systems~\cite{ElGanainy2018,Ozdemir2019,MiriAlu2019,Heiss2012}. In passive devices a standard route is dissipative coupling through a shared lossy channel, which produces complex off-diagonal elements in the effective generator and anti-$\mathcal{PT}$-type EPs without gain~\cite{MetelmannClerk2015,Zhang2025}. These effective generators rest on a Markov approximation: the channel is assumed to respond instantaneously.
+ 
+-Real reservoirs have a finite bandwidth. A Lorentzian reservoir can be represented exactly by a damped auxiliary mode, or pseudomode~\cite{Garraway1997,Tamascelli2018}, and adiabatically eliminating this mode recovers the Markovian generator as the bandwidth $r\to\infty$. Because an EP is a nonanalytic point of the spectrum, it is not obvious which finite-bandwidth corrections preserve it, which destroy it, and at what rate. Recent work has shown that memory can create EPs with no Markovian counterpart~\cite{Shen2026,Longhi2026,Ali2026,Chen2026,Holst2026,Lin2025,Wilkey2023}, and non-Markovian quantum EPs have been observed in a superconducting circuit~\cite{ZhangPRL2025}. For an EP that already exists in the Markovian limit, a pseudomode bath was found to displace an optomechanical EP~\cite{GhoshBhattacharya2026}, and a finite auxiliary linewidth was found to unfold a particular lattice EP as $r^{-1/2}$~\cite{Mastiukova2026}. What has been missing is a criterion that tells, for a given reservoir, whether square-root unfolding occurs and which property of the reservoir controls it.
+-
+-In this paper we provide that criterion and work out its consequences. Our main result, Theorem~\ref{thm:unfold}, states that the unfolding is controlled by a single number, $\tr(NT)$: the projection of the reservoir's memory-time matrix $T$ onto the nilpotent part $N$ of the Markovian EP. Its leading term is an instance of Lidskii's perturbation theory for Jordan blocks~\cite{Lidskii1966,Moro1997,Kato}, and our derivation uses the invariant-manifold formulation of adiabatic elimination~\cite{Egusquiza2013,Sanz2015}. The new elements are the identification of the perturbing operator of a finite-bandwidth reservoir to all orders and the physical statements that follow from it:
+-(i) for a single correlation time, the unfolding is fixed by Markovian data, so the label ``common reservoir'' is not diagnostic (Sec.~\ref{sec:criterion});
+-(ii) a universal function describes the crossover between $r^{-1/2}$ and $r^{-1}$ splitting, and an anti-$\mathcal{PT}$ symmetry produces exact EPs of the finite-bandwidth model (Sec.~\ref{sec:crossover});
+-(iii) two real controls restore an exact EP at every large $r$ (Sec.~\ref{sec:restore});
+-(iv) the spectral response and the quantum Fisher information for a Hamiltonian parameter change only at $O(r^{-1})$, uniformly in frequency (Sec.~\ref{sec:sensing}).
++Real reservoirs have a finite bandwidth. For linear amplitude dynamics, an exponential memory kernel associated with a Lorentzian reservoir admits an exact damped-auxiliary-mode representation, or pseudomode embedding~\cite{Garraway1997,Tamascelli2018}. Eliminating this mode recovers the Markovian generator as the bandwidth $r\to\infty$. Pseudomode and hierarchical-equation descriptions reveal additional and higher-order EPs~\cite{Shen2026,Lin2025}; delay equations and reaction-coordinate models provide other settings for memory-dependent degeneracies~\cite{Longhi2026,Wilkey2023,Holst2026}. Non-Markovian quantum-state diffusion also distinguishes coefficient degeneracies from their readout-dependent state signatures~\cite{Chen2026}. These spectral objects need not coincide with the amplitude poles considered here. Non-Markovian Liouvillian EPs are observed in a superconducting circuit~\cite{ZhangPRL2025}. For an EP already present in a Markovian model, an optomechanical pseudomode bath shifts its location~\cite{GhoshBhattacharya2026}, while a finite auxiliary linewidth splits a particular lattice-edge EP as $r^{-1/2}$ and changes its finite-time propagator only at $O(r^{-1})$~\cite{Mastiukova2026}. We ask which matrix property of a finite-bandwidth reservoir determines the splitting coefficient and when its leading square-root term vanishes.
++
++We apply invariant-subspace adiabatic elimination~\cite{Egusquiza2013,Sanz2015} and Lidskii's perturbation theory for Jordan blocks~\cite{Lidskii1966,Moro1997,Kato} to the passive finite-bandwidth model. The invariant-subspace construction and fractional-power spectral perturbation are established tools. Our analysis identifies the reservoir perturbation $TA_0$, gives its second-order correction and a recursion for higher orders, and expresses the EP splitting through $\tr(NT)$ and the closed coefficient $\Delta_2$. The resulting statements distinguish reservoirs with the same Markovian data, describe the local crossover and symmetry-protected finite-bandwidth EPs, and give a uniform real-frequency response bound. For a coherent probe and the specified noise model, we also bound the bandwidth correction to the QFI for a Hamiltonian parameter. Relative to the optomechanical displacement and lattice-edge examples above, the focus is a matrix criterion for the stated class of Lorentzian embeddings and its consequences for pole splitting, calibration, and statistical sensitivity. Two real controls restore the EP locally when their control Jacobian is nonsingular (Sec.~\ref{sec:restore}).
+ Section~\ref{sec:platforms} discusses parameter requirements for an implementation, and Sec.~\ref{sec:conclusion} summarizes the scope. Proofs and numerical methods are collected in the Appendixes.
+ 
+ %======================================================================
+@@ -83,7 +79,7 @@
+   B=\begin{pmatrix}d/2-i(2+\eta)&1\\1&-d/2-i(2-\eta)\end{pmatrix}.
+   \label{eq:E1}
+ \end{equation}
+-At detuning $d=-1$ and loss imbalance $\eta=1$, $A_0$ is the standard common-channel model of two cavities with coherent coupling $J=1$, local losses $3$ and $1$, and dissipative coupling $\gamma=1/2$. It has a second-order EP with eigenvalue $z_0=-5i/2$. At the Markov level, a mode rotation that diagonalizes the total loss matrix maps this model onto two independently damped modes, so ``common'' and ``independent'' dissipation differ only by a choice of basis. At finite bandwidth two further pieces of information become physical: which part of the loss is produced by the reservoir ($S$ rather than $D$), and the memory times. The next section shows how they enter.
++At detuning $d=-1$ and loss imbalance $\eta=1$, $A_0$ is the standard common-channel model of two cavities with coherent coupling $J=1$, local losses $3$ and $1$, and dissipative coupling $\gamma=1/2$. It has a second-order EP with eigenvalue $z_0=-5i/2$. At the Markov level, a mode rotation that diagonalizes the total loss matrix maps this model onto two independently damped modes, so these Markovian descriptions are related by a change of basis. The same transformation must also act on the Hamiltonian, inputs, and readout ports; it does not identify distinct devices with fixed physical ports. At finite bandwidth two further pieces of information become physical: which part of the loss is produced by the reservoir ($S$ rather than $D$), and the memory times. The next section shows how they enter.
+ 
+ %======================================================================
+ \section{Unfolding criterion}\label{sec:criterion}
+@@ -106,7 +102,7 @@
+ \begin{equation}
+   \Delta(\eps)\equiv(z_+-z_-)^2=4q\big(\Aeff(\eps)\big)
+ \end{equation}
+-is analytic in $\eps$. Suppose $A_0$ has a second-order EP, $A_0=z_0+N$ with $N\neq0$ and $N^2=0$.
++is analytic in $\eps$. Suppose $A_0$ has a second-order EP, $A_0=z_0+N$ with $N\neq0$ and $N^2=0$. In the passive two-mode model, $\operatorname{Im}z_0=-\tr(D+S)/2<0$: equality would imply $D+S=0$, making $A_0$ Hermitian and excluding a defective eigenvalue. Thus $z_0\neq0$, and $\kappa_1=0$ is equivalent to $\tr(NT)=0$.
+ 
+ \begin{theorem}\label{thm:unfold}
+ Let $\kappa_1=z_0\tr(NT)$. Then $\Delta(\eps)=4\kappa_1\eps+\Delta_2\eps^2+O(\eps^3)$ with
+@@ -152,7 +148,7 @@
+ \textit{Step 5: the poles.} Finally $z_\pm=\tfrac12\tr\Aeff\pm\tfrac12\sqrt{\Delta}$ with $\Delta$ analytic, which gives statements (i) and (ii).
+ \end{proof}
+ 
+-Three remarks are in order. First, $\tr(NT)$ is invariant under any unitary transformation of the system modes, and only the traceless part of $T$ contributes. Second, the criterion depends on the reservoir only through the first moment of $K(t)$. This requires $\int t|K(t)|\,dt<\infty$, which holds for any finite sum of Lorentzians. Reservoirs with power-law memory, $K(t)\propto t^{-\alpha}$ with $\alpha\le2$ (for example near photonic band edges or for ohmic baths), have a divergent first moment and a self-energy that is not analytic at the band center; they are outside the scope of Theorem~\ref{thm:unfold} and require a separate analysis. Third, part (i) is the two-dimensional Lidskii result for the perturbation $\eps TA_0$ of a Jordan block; the reduction~\eqref{eq:riccati} identifies this perturbation for a finite-bandwidth reservoir and gives all higher orders.
++Three remarks are in order. First, $\tr(NT)$ is invariant under any unitary transformation of the system modes, and only the traceless part of $T$ contributes. Second, the leading reservoir correction uses its first memory moment, which requires $\int_0^\infty t\|K(t)\|\,dt<\infty$. The full analytic expansion and the second-order formula here use the stronger finite-Lorentzian embedding assumption, not merely existence of that first moment. A nonoscillatory tail $K(t)\propto t^{-\alpha}$ with $\alpha\le2$ violates this first-moment condition. Oscillatory tails and spectral thresholds require a separate analysis at the relevant frequency and are outside the theorem. Third, part (i) is the two-dimensional Lidskii result for the perturbation $\eps TA_0$ of a Jordan block; the reduction~\eqref{eq:riccati} identifies this perturbation for a finite-bandwidth reservoir and gives all higher orders.
+ 
+ With a fixed auxiliary detuning, Eq.~\eqref{eq:detuning} replaces $A_1=TA_0$ by $A_1=TA_0-W$, and the first-order coefficient becomes
+ \begin{equation}
+@@ -188,7 +184,7 @@
+ 
+ \textit{E2: independent baths with unequal memory.} Take $B=\sigma_x-i\,\mathrm{diag}(3,1)$, $V=\mathrm{diag}(\sqrt{\rho_1},\sqrt{\rho_2})/2$, and $\rho=(1,\alpha)$. Then $S=\mathbb 1/2$ for every $\alpha$, $A_0$ has an EP at $z_0=-5i/2$ with $N=\sigma_x-i\sigma_z$, and $T=\mathrm{diag}(1,\alpha^{-1})$. Theorem~\ref{thm:unfold} predicts $4\kappa_1=-10(1-\alpha^{-1})$: the unfolding is driven entirely by the memory anisotropy [Fig.~\ref{fig:unfold}(b)]. At $\alpha=1$ the self-energy is scalar and the EP survives exactly.
+ 
+-\textit{E3: zero contraction.} Two auxiliary modes with $\rho_\pm=1,2$ couple to the combinations $v_\pm=(1,\pm i)/\sqrt2$ with amplitudes $\sqrt{\rho_\pm}/2$, i.e.\ $V=\big(\tfrac{\sqrt{\rho_+}}{2}v_+,\tfrac{\sqrt{\rho_-}}{2}v_-\big)$. Then $S=\mathbb 1/2$ as in E2, but $T=\tfrac34\mathbb 1+\tfrac14\sigma_y$ is not scalar. Because $\tr(N\sigma_y)=0$, $\kappa_1=0$, and Eq.~\eqref{eq:zerocontraction} gives $r|z_+-z_-|\to5/4$. A nonscalar memory is thus not sufficient for square-root unfolding; what matters is its projection on $N$.
++\textit{E3: zero contraction.} Two auxiliary modes with $\rho_\pm=1,2$ couple to the combinations $v_\pm=(1,\pm i)/\sqrt2$ with amplitudes $\sqrt{\rho_\pm}/2$, i.e.\ $V=\big(\tfrac{\sqrt{\rho_+}}{2}v_+,\tfrac{\sqrt{\rho_-}}{2}v_-\big)$. Then $S=\mathbb 1/2$ as in E2, but $T=\tfrac34\mathbb 1+\tfrac14\sigma_y$ is not scalar. Because $\tr(N\sigma_y)=0$, $\kappa_1=0$, and Eq.~\eqref{eq:zerocontraction} gives $r|z_+-z_-|\to5/4$. A nonscalar memory is thus not sufficient for square-root unfolding; what matters is its projection on $N$. Pole positions also need not identify the full memory matrix. Interchanging $v_+$ and $v_-$ while retaining the amplitudes $\sqrt{\rho_\pm}/2$ leaves $S$ unchanged and replaces $T=3\mathbb 1/4+\sigma_y/4$ by $3\mathbb 1/4-\sigma_y/4$. Writing the corresponding self-energies as $\Sigma_\pm(z)=a(z)\mathbb 1\pm b(z)\sigma_y$, the relation $N\sigma_y+\sigma_yN=0$ gives $\det[z-B-\Sigma_\pm(z)]=(z+2i-a(z))^2-b(z)^2$ for both reservoirs. Their complete characteristic polynomials are therefore identical although their memory matrices differ. Additional response information or control settings are needed for memory reconstruction.
+ 
+ \begin{figure}[t]
+ \includegraphics[width=\columnwidth]{figures/fig2_unfolding.pdf}
+@@ -199,7 +195,7 @@
+ %======================================================================
+ \section{Crossover and exact EPs at finite bandwidth}\label{sec:crossover}
+ 
+-In practice $\kappa_1$ varies continuously with the reservoir parameters. The two regimes of Theorem~\ref{thm:unfold} are then joined by a single scaling function.
++In practice $\kappa_1$ varies continuously with the reservoir parameters. When $\Delta_2\neq0$, the two regimes of Theorem~\ref{thm:unfold} are joined by a leading local scaling function.
+ 
+ \begin{proposition}\label{prop:cross}
+ Let $(B,V,P)$ depend analytically on parameters $p$ in a compact set $\mathcal K$ on which $A_0(p)$ has a second-order EP. Then $r^2\Delta=4\kappa_1(p)r+\Delta_2(p)+O(r^{-1})$ uniformly in $p\in\mathcal K$. Where $\Delta_2(p)\neq0$, with $x=4\kappa_1r/\Delta_2$,
+@@ -213,12 +209,12 @@
+ The implicit-function argument for Eq.~\eqref{eq:riccati} goes through with parameters. Hence $\Delta(\eps,p)$ is jointly analytic on $\{|\eps|<\eps_0\}\times\mathcal K$, and by compactness $\eps_0>0$ can be chosen independent of $p$. Taylor's theorem with the Cauchy estimate then bounds the remainder after the $\eps^2$ term by $M\eps^3$, with $M$ independent of $p$. The coefficients of $\eps$ and $\eps^2$ are those of Theorem~\ref{thm:unfold}; multiplying by $r^2$ gives the stated expansion, and taking the square root gives Eq.~\eqref{eq:cross}.
+ \end{proof}
+ 
+-The square-root regime is $|x|\gg1$ and the linear regime is $|x|\ll1$. To test Eq.~\eqref{eq:cross}, we rotate the auxiliary couplings of E2 and E3 into each other: two auxiliary modes with $\rho=(1,2)$ couple to the orthonormal pair $u_1=(\cos\theta,i\sin\theta)$ and $u_2=(i\sin\theta,\cos\theta)$ with amplitudes $\sqrt{\rho_\ell}/2$, i.e.\ $V=\big(\tfrac{\sqrt{\rho_1}}{2}u_1,\tfrac{\sqrt{\rho_2}}{2}u_2\big)$. Then $S=\mathbb 1/2$ and the Markovian EP are independent of $\theta$, while $T$ interpolates between E2 ($\theta=0$) and E3 ($\theta=\pi/4$). Near $\theta=\pi/4$ the data for all $r$ collapse onto $|1+x|^{1/2}$ [Fig.~\ref{fig:cross}(a)].
++The square-root regime is $|x|\gg1$ and the linear regime is $|x|\ll1$. Uniform statements for the normalized curve require $|\Delta_2|$ to be bounded away from zero; if both leading coefficients vanish, higher orders determine a different local scaling. To test Eq.~\eqref{eq:cross}, we rotate the auxiliary couplings of E2 and E3 into each other: two auxiliary modes with $\rho=(1,2)$ couple to the orthonormal pair $u_1=(\cos\theta,i\sin\theta)$ and $u_2=(i\sin\theta,\cos\theta)$ with amplitudes $\sqrt{\rho_\ell}/2$, i.e.\ $V=\big(\tfrac{\sqrt{\rho_1}}{2}u_1,\tfrac{\sqrt{\rho_2}}{2}u_2\big)$. Then $S=\mathbb 1/2$ and the Markovian EP are independent of $\theta$, while $T$ interpolates between E2 ($\theta=0$) and E3 ($\theta=\pi/4$). Near $\theta=\pi/4$ the data for all $r$ collapse onto $|1+x|^{1/2}$ [Fig.~\ref{fig:cross}(a)].
+ 
+ The crossover function vanishes at $x=-1$. Since $\Delta=0$ is in general a complex condition, a one-parameter path does not reach it, but a symmetry can make $\Delta$ real.
+ 
+ \begin{proposition}\label{prop:sym}
+-Suppose there are diagonal sign matrices $\Gamma_s$ and $\Gamma_a$ such that $\Gamma_s\bar B\Gamma_s=-B$ and $\Gamma_s\bar V\Gamma_a=-V$, where the bar denotes complex conjugation. Then $G=\mathrm{diag}(\Gamma_s,\Gamma_a)$ satisfies $GA_rG^{-1}=-\bar A_r$ for every $r$, so the spectrum is symmetric under $z\mapsto-\bar z$. If $A_0$ has an isolated EP2, then $\Delta$ is real for all sufficiently large $r$.
++Suppose there are diagonal sign matrices $\Gamma_s$ and $\Gamma_a$ such that $\Gamma_s\bar B\Gamma_s=-B$ and $\Gamma_s\bar V\Gamma_a=-V$, where the bar denotes complex conjugation. Then $G=\mathrm{diag}(\Gamma_s,\Gamma_a)$ satisfies $GA_rG^{-1}=-\bar A_r$ for every $r$, so the spectrum is symmetric under $z\mapsto-\bar z$. For $n=2$, if $A_0$ has an EP2, then $\Delta$ is real for all sufficiently large $r$.
+ \end{proposition}
+ 
+ \begin{proof}
+@@ -319,7 +315,7 @@
+ 
+ The key step of the proof (Appendix~\ref{app:proofs}) is that the probe and the parameter both act on the system block, whose resolvent is exactly $\chi_r$, and that unitarity of $S$ turns $\|\partial_\delta S\,e_p\|^2$ into $-2\,\mathrm{Im}(w\dg\chi_rw)$.
+ 
+-Two consequences follow. First, the QFI does not diverge as the EP is approached, even though the eigenvalue responsivity $|\partial_\delta(z_+-z_-)|$ diverges as $\delta^{-1/2}$ [Fig.~\ref{fig:noise}(b)]. There is no singular EP enhancement, in agreement with earlier analyses of passive EP sensors~\cite{Langbein2018,LauClerk2018,LoughlinSudhir2024}; whether a finite advantage exists relative to some non-EP operating point would require a specified baseline and is not addressed here. Second, finite bandwidth changes the QFI only at $O(r^{-1})$, uniformly in the probe frequency [Fig.~\ref{fig:noise}(a)]. The square-root pole splitting therefore does not produce a corresponding $O(r^{-1/2})$ correction to the QFI for estimating $\delta$. This statement concerns the estimation of $\delta$; it does not imply that the bandwidth itself, or its $O(r^{-1})$ effects, cannot be detected with enough probe photons. For a steady-state measurement of duration $\tau$, the Cram\'er--Rao bound $\Delta\delta\ge(\tau F_Q)^{-1/2}$ inherits the $O(r^{-1})$ relative correction where $F_{Q,\infty}>0$.
++Two consequences follow. First, the QFI does not diverge as the EP is approached, even though the eigenvalue responsivity $|\partial_\delta(z_+-z_-)|$ diverges as $\delta^{-1/2}$ [Fig.~\ref{fig:noise}(b)]. There is no singular EP enhancement in this probe model, consistent with the distinction between eigenvalue responsivity and statistical precision~\cite{Langbein2018,LauClerk2018}; whether a finite advantage exists relative to some non-EP operating point would require a specified baseline and is not addressed here. Related noise cancellations in self-excited EP sensors are analyzed in Ref.~\cite{LoughlinSudhir2024}. Second, finite bandwidth changes the QFI only at $O(r^{-1})$, uniformly in the probe frequency [Fig.~\ref{fig:noise}(a)]. The square-root pole splitting therefore does not produce a corresponding $O(r^{-1/2})$ correction to the QFI for estimating $\delta$. This statement concerns the estimation of $\delta$; it does not imply that the bandwidth itself, or its $O(r^{-1})$ effects, cannot be detected with enough probe photons. For a steady-state measurement of duration $\tau$, the Cram\'er--Rao bound $\Delta\delta\ge(\tau F_Q)^{-1/2}$ inherits the $O(r^{-1})$ relative correction where $F_{Q,\infty}>0$.
+ 
+ \textit{Unequal channel temperatures.}---A refrigerator-damped auxiliary resonator generally has an effective temperature different from that of the probe lines. Let the system channels carry thermal occupation $n_s$ and the auxiliary channels $n_a$, and let $\nu_{s,a}=2n_{s,a}+1$. The output covariance $S\,\mathrm{diag}(\nu_c)\,S\dg$ then depends on $\delta$, and the QFI of the Gaussian output splits into a displacement part, proportional to $|\alpha|^2$, and a covariance part, independent of $|\alpha|^2$, which is negligible per probe photon at strong probing. The displacement part is (Appendix~\ref{app:proofs})
+ \begin{equation}
+@@ -364,7 +360,7 @@
+ %======================================================================
+ \section{Conclusion}\label{sec:conclusion}
+ 
+-A finite-bandwidth reservoir carries three layers of information about an EP. The zeroth memory moment $S$ fixes the Markovian generator and the EP location. The first moment $T$ decides, through the single number $\tr(NT)$, whether the EP unfolds as $r^{-1/2}$. Higher moments always enter $\Delta_2$ but control the leading behavior only when $\tr(NT)=0$. Because $\tr(NT)$ is basis independent and, for a single correlation time, fixed by $A_0$ and $S$, statements such as ``common reservoirs destroy the EP while independent ones preserve it'' do not hold in general; the decisive property is the anisotropy of the memory relative to the EP eigenvector structure. For applications, the square-root responsivity of an EP survives a finite bandwidth after an $O(r^{-1})$ recalibration of the operating point, the QFI rate for a Hamiltonian parameter, with a coherent probe, vacuum or equal-occupation thermal inputs, and a fixed positive damping bound, does not diverge at the EP and depends on the bandwidth only at $O(r^{-1})$, and the memory anisotropy is itself measurable through the pole splitting at the nominal EP or the location of the restored EP.
++A finite-bandwidth reservoir carries three layers of information about an EP. The zeroth memory moment $S$ fixes the Markovian generator and the EP location. The first moment $T$ decides, through the single number $\tr(NT)$, whether the EP unfolds as $r^{-1/2}$. Higher moments always enter $\Delta_2$ but control the leading behavior only when $\tr(NT)=0$. Because $\tr(NT)$ is basis independent and, for a single correlation time, fixed by $A_0$ and $S$, statements such as ``common reservoirs destroy the EP while independent ones preserve it'' do not hold in general; the decisive property is the anisotropy of the memory relative to the EP eigenvector structure. For applications, the square-root responsivity of an EP survives a finite bandwidth after an $O(r^{-1})$ recalibration of the operating point, the QFI rate for a Hamiltonian parameter, with a coherent probe, vacuum or equal-occupation thermal inputs, and a fixed positive damping bound, does not diverge at the EP and depends on the bandwidth only at $O(r^{-1})$, and the contraction $\tr(NT)$ can be inferred from the leading pole splitting or restored-EP displacement when the remaining parameters are calibrated and the relevant poles are observable. This does not reconstruct the full memory matrix, as the isospectral E3 example shows.
+ 
+ Our analysis covers second-order EPs and reservoirs that are sums of Lorentzians, in the large-bandwidth regime $r\gg\|B\|,\|V\|^2$. The leading criterion holds for any number of system modes, and the pole and response statements are temperature independent for linear bosonic reservoirs. The results also cover detuned auxiliary modes [Eq.~\eqref{eq:kappadetuned}], vanishing local loss as long as $D+S\succ0$, and unequal temperatures of the system and auxiliary channels [Eq.~\eqref{eq:fdisp}]. We have not treated higher-order EPs, reservoirs with power-law memory and a divergent first moment, counter-rotating effects beyond the illustrative fixed-damping model of Appendix~\ref{app:cr}, non-white dephasing and Kerr nonlinearities, active or nonreciprocal sensors, or nonclassical probes, and the implementation parameters of Sec.~\ref{sec:platforms} remain to be tested experimentally. Adiabatic elimination near EPs in coupled waveguides was studied in Ref.~\cite{Sharaf2018}.
+ 
+--- before/refs.bib
++++ after/refs.bib
+@@ -21,7 +21,8 @@
+ @article{MetelmannClerk2015,
+   author = {Metelmann, A. and Clerk, A. A.},
+   title = {Nonreciprocal photon transmission and amplification via reservoir engineering},
+-  journal = {Phys. Rev. X}, volume = {5}, pages = {021025}, year = {2015}}
++  journal = {Phys. Rev. X}, volume = {5}, pages = {021025}, year = {2015},
++  doi = {10.1103/PhysRevX.5.021025}}
+ 
+ @article{Zhang2025,
+   author = {Zhang, Hao-Wen and Wang, Dong-Yang and Bai, Cheng-Hua and Lu, Tian-Xiang and Su, Shi-Lei},
+@@ -31,12 +32,14 @@
+ @article{Garraway1997,
+   author = {Garraway, B. M.},
+   title = {Nonperturbative decay of an atomic system in a cavity},
+-  journal = {Phys. Rev. A}, volume = {55}, pages = {2290}, year = {1997}}
++  journal = {Phys. Rev. A}, volume = {55}, pages = {2290}, year = {1997},
++  doi = {10.1103/PhysRevA.55.2290}}
+ 
+ @article{Tamascelli2018,
+   author = {Tamascelli, D. and Smirne, A. and Huelga, S. F. and Plenio, M. B.},
+   title = {Nonperturbative treatment of non-{M}arkovian dynamics of open quantum systems},
+-  journal = {Phys. Rev. Lett.}, volume = {120}, pages = {030402}, year = {2018}}
++  journal = {Phys. Rev. Lett.}, volume = {120}, pages = {030402}, year = {2018},
++  doi = {10.1103/PhysRevLett.120.030402}}
+ 
+ @misc{Mastiukova2026,
+   author = {Mastiukova, Alena},
+@@ -46,22 +49,26 @@
+ @article{GhoshBhattacharya2026,
+   author = {Ghosh, Aritra and Bhattacharya, M.},
+   title = {Non-{M}arkovian renormalization of optomechanical exceptional points},
+-  journal = {Phys. Rev. A}, volume = {114}, pages = {013516}, year = {2026}}
++  journal = {Phys. Rev. A}, volume = {114}, pages = {013516}, year = {2026},
++  doi = {10.1103/pn7p-yb5r}}
+ 
+ @article{Sharaf2018,
+-  author = {Sharaf, Rahman and Dehghani, Mojgan and Darbari, Sara and Ramezani, Hamidreza},
+-  title = {The effect of non-{H}ermiticity on adiabatic elimination},
+-  journal = {Phys. Rev. A}, volume = {97}, pages = {013854}, year = {2018}}
++  author = {Sharaf, Rahman and Dehghani, Mojgan and Ramezani, Hamidreza},
++  title = {Effect of non-{H}ermiticity on adiabatic elimination in coupled waveguides},
++  journal = {Phys. Rev. A}, volume = {97}, pages = {013854}, year = {2018},
++  doi = {10.1103/PhysRevA.97.013854}}
+ 
+ @article{Shen2026,
+   author = {Shen, H. Z. and Zhang, X. C. and Ning, L. Y. and Lu, Zhi-Guang and Zhou, Yan-Hui and Shang, Cheng},
+   title = {Higher-order exceptional points induced by non-{M}arkovian environments},
+-  journal = {Laser Photonics Rev.}, pages = {e71535}, year = {2026}}
++  journal = {Laser Photonics Rev.}, pages = {e71535}, year = {2026},
++  doi = {10.1002/lpor.71535}}
+ 
+ @article{Lin2025,
+   author = {Lin, Jhen-Dong and Kuo, Po-Chen and Lambert, Neill and Miranowicz, Adam and Nori, Franco and Chen, Yueh-Nan},
+   title = {Non-{M}arkovian quantum exceptional points},
+-  journal = {Nat. Commun.}, volume = {16}, pages = {1289}, year = {2025}}
++  journal = {Nat. Commun.}, volume = {16}, pages = {1289}, year = {2025},
++  doi = {10.1038/s41467-025-56242-w}}
+ 
+ @misc{Holst2026,
+   author = {Holst, Daniel and Blasi, Gianmichele and Khandelwal, Shishir},
+@@ -71,7 +78,8 @@
+ @article{Longhi2026,
+   author = {Longhi, Stefano},
+   title = {Non-{M}arkovian exceptional points in waveguide quantum electrodynamics},
+-  journal = {Adv. Quantum Technol.}, volume = {9}, pages = {e70277}, year = {2026}}
++  journal = {Adv. Quantum Technol.}, volume = {9}, pages = {e70277}, year = {2026},
++  doi = {10.1002/qute.70277}}
+ 
+ @misc{Ali2026,
+   author = {Ali, Asad and Kuniyil, H. and Hussain, M. I. and Rahim, M. T. and Al-Kuwari, Saif and Quach, James Q.},
+@@ -91,28 +99,35 @@
+ @incollection{Sanz2015,
+   author = {Sanz, Mikel and Solano, Enrique and Egusquiza, {\'I}{\~n}igo L.},
+   title = {Beyond adiabatic elimination: {E}ffective {H}amiltonians and singular perturbation},
+-  booktitle = {Mathematics for Industry}, volume = {11}, publisher = {Springer Japan}, address = {Tokyo},
+-  editor = {Anderssen, R. S. and others}, year = {2015}, note = {arXiv:1503.01369}}
++  booktitle = {Applications + Practical Conceptualization + Mathematics = fruitful Innovation},
++  series = {Mathematics for Industry}, volume = {11}, pages = {127--142},
++  publisher = {Springer}, address = {Tokyo},
++  editor = {Anderssen, Robert S. and Broadbridge, Philip and Fukumoto, Yasuhide and Kajiwara, Kenji and Takagi, Tsuyoshi and Verbitskiy, Evgeny and Wakayama, Masato},
++  year = {2016}, doi = {10.1007/978-4-431-55342-7_12}, note = {arXiv:1503.01369}}
+ 
+ @article{Wilkey2023,
+   author = {Wilkey, Andrew and Suelzer, Joseph and Joglekar, Yogesh N. and Vemuri, Gautam},
+-  title = {Non-{M}arkovian anti-parity-time symmetric systems: {T}heory and experiment},
+-  journal = {Commun. Phys.}, volume = {6}, pages = {308}, year = {2023}}
++  title = {Theoretical and experimental characterization of non-{M}arkovian anti-parity-time systems},
++  journal = {Commun. Phys.}, volume = {6}, pages = {308}, year = {2023},
++  doi = {10.1038/s42005-023-01426-3}}
+ 
+ @article{ZhangPRL2025,
+   author = {Zhang, Hao-Long and Han, Pei-Rong and Wu, Fan and Ning, Wen and Yang, Zhen-Biao and Zheng, Shi-Biao},
+   title = {Experimental observation of non-{M}arkovian quantum exceptional points},
+-  journal = {Phys. Rev. Lett.}, volume = {135}, pages = {230203}, year = {2025}}
++  journal = {Phys. Rev. Lett.}, volume = {135}, pages = {230203}, year = {2025},
++  doi = {10.1103/jk6y-55xp}}
+ 
+ @article{Lidskii1966,
+   author = {Lidskii, V. B.},
+   title = {Perturbation theory of non-conjugate operators},
+-  journal = {USSR Comput. Math. Math. Phys.}, volume = {6}, pages = {73}, year = {1966}}
++  journal = {USSR Comput. Math. Math. Phys.}, volume = {6}, pages = {73}, year = {1966},
++  doi = {10.1016/0041-5553(66)90033-4}}
+ 
+ @article{Moro1997,
+   author = {Moro, Julio and Burke, James V. and Overton, Michael L.},
+   title = {On the {L}idskii--{V}ishik--{L}yusternik perturbation theory for eigenvalues of matrices with arbitrary {J}ordan structure},
+-  journal = {SIAM J. Matrix Anal. Appl.}, volume = {18}, pages = {793}, year = {1997}}
++  journal = {SIAM J. Matrix Anal. Appl.}, volume = {18}, pages = {793}, year = {1997},
++  doi = {10.1137/S0895479895294666}}
+ 
+ @book{Kato,
+   author = {Kato, Tosio},
+@@ -127,22 +142,26 @@
+ @article{LauClerk2018,
+   author = {Lau, Hoi-Kwan and Clerk, Aashish A.},
+   title = {Fundamental limits and non-reciprocal approaches in non-{H}ermitian quantum sensing},
+-  journal = {Nat. Commun.}, volume = {9}, pages = {4320}, year = {2018}}
++  journal = {Nat. Commun.}, volume = {9}, pages = {4320}, year = {2018},
++  doi = {10.1038/s41467-018-06477-7}}
+ 
+ @article{Langbein2018,
+   author = {Langbein, Wolfgang},
+   title = {No exceptional precision of exceptional-point sensors},
+-  journal = {Phys. Rev. A}, volume = {98}, pages = {023805}, year = {2018}}
++  journal = {Phys. Rev. A}, volume = {98}, pages = {023805}, year = {2018},
++  doi = {10.1103/PhysRevA.98.023805}}
+ 
+ @article{LoughlinSudhir2024,
+   author = {Loughlin, Hudson A. and Sudhir, Vivishek},
+   title = {Exceptional-point sensors offer no fundamental signal-to-noise ratio enhancement},
+-  journal = {Phys. Rev. Lett.}, volume = {132}, pages = {243601}, year = {2024}}
++  journal = {Phys. Rev. Lett.}, volume = {132}, pages = {243601}, year = {2024},
++  doi = {10.1103/PhysRevLett.132.243601}}
+ 
+ @article{Partanen2019,
+   author = {Partanen, M. and Goetz, J. and Tan, K. Y. and Kohvakka, K. and Sevriuk, V. and Lake, R. E. and Kokkoniemi, R. and Ikonen, J. and Hazra, D. and M{\"a}kinen, A. and Hyypp{\"a}, E. and Gr{\"o}nberg, L. and Vesterinen, V. and Silveri, M. and M{\"o}tt{\"o}nen, M.},
+-  title = {Optimized heat transfer at exceptional points in quantum circuits},
+-  journal = {Phys. Rev. B}, volume = {100}, pages = {134505}, year = {2019}}
++  title = {Exceptional points in tunable superconducting resonators},
++  journal = {Phys. Rev. B}, volume = {100}, pages = {134505}, year = {2019},
++  doi = {10.1103/PhysRevB.100.134505}}
+ 
+ @article{Harder2018,
+   author = {Harder, M. and Yang, Y. and Yao, B. M. and Yu, C. H. and Rao, J. W. and Gui, Y. S. and Stamps, R. L. and Hu, C.-M.},

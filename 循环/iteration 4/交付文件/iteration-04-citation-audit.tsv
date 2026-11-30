@@ -1,0 +1,32 @@
+citation_key	primary_source	verified_scope_and_action
+ElGanainy2018	https://www.nature.com/articles/nphys4323	出版记录及摘要；无须修改
+Ozdemir2019	https://www.nature.com/articles/s41563-019-0304-9	出版记录；无须修改
+MiriAlu2019	https://www.science.org/doi/10.1126/science.aar7709	本轮主站读取失败；保留，未据此认定错误，也不计为直接核实
+Heiss2012	https://doi.org/10.1088/1751-8113/45/44/444016	出版记录及摘要；无须修改
+MetelmannClerk2015	https://journals.aps.org/prx/abstract/10.1103/PhysRevX.5.021025	出版记录及摘要；补 DOI
+Zhang2025	https://arxiv.org/abs/2509.00724	预印本记录及摘要、APS113卷2期目录交叉核对；引用键不代表出版年份
+Garraway1997	https://journals.aps.org/pra/abstract/10.1103/PhysRevA.55.2290	出版记录及摘要；补 DOI
+Tamascelli2018	https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.120.030402	出版记录及摘要；伪模等价条件须区分完整量子态与振幅动力学
+Mastiukova2026	https://arxiv.org/html/2609.13496	选读补充材料XV.2：已有平方根分裂及固定时间O(1/kappa)传播界；不是本文首次发现
+GhoshBhattacharya2026	https://arxiv.org/html/2603.22130	选读IV及附录：已有模型特定自能、EP位移和完整矩阵重根；另核对APS正式记录
+Sharaf2018	https://journals.aps.org/pra/abstract/10.1103/PhysRevA.97.013854	正式题名和作者列表更正；删除不在出版记录中的Sara Darbari；补 DOI
+Shen2026	https://onlinelibrary.wiley.com/doi/10.1002/lpor.71535	正式出版记录及摘要；采用出版版作者，不以早期预印本作者顺序替换
+Lin2025	https://www.nature.com/articles/s41467-025-56242-w	正式记录及摘要：PMEOM/HEOM与更高阶EP；补 DOI
+Holst2026	https://arxiv.org/html/2610.26620	预印本记录、摘要及结构：反应坐标与信息回流；没有完成逐式复算
+Longhi2026	https://advanced.onlinelibrary.wiley.com/doi/10.1002/qute.70277	出版记录、摘要及结论：延迟波导QED；补 DOI
+Ali2026	https://arxiv.org/abs/2606.27403	预印本真实；主题是暗态电池协议，移出原引言宽泛支持性引文，bib条目保留
+Chen2026	https://arxiv.org/html/2611.13221	预印本摘要及结构：系数EP到读出依赖的态特征，改为支持这一具体论述
+Egusquiza2013	https://arxiv.org/abs/1309.0628	预印本记录；一般绝热消去展开属于已有方法
+Sanz2015	https://link.springer.com/chapter/10.1007/978-4-431-55342-7_12	出版社引用格式为2016；补正式书名、丛书、页码、编辑和章节 DOI；另读arXiv1503.01369的式7--16
+Wilkey2023	https://www.nature.com/articles/s42005-023-01426-3	更正为出版版题名Theoretical and experimental characterization of non-Markovian anti-parity-time systems；补 DOI
+ZhangPRL2025	https://journals.aps.org/prl/abstract/10.1103/jk6y-55xp	出版记录与arXiv2503.06977摘要；明确为Liouvillian EP实验；补 DOI
+Lidskii1966	https://cs.nyu.edu/~overton/papers/lidskii_refs.html	作者勘误说明确认英文版6(1966)73--85；原稿年份正确，不误改为Moro原文中的1965；补 DOI
+Moro1997	https://epubs.siam.org/doi/10.1137/S0895479895294666	正式记录及原文摘要：分数幂分裂及系数是已有理论；补 DOI
+Kato	https://link.springer.com/book/10.1007/978-3-642-66282-9	出版社书目；1995重印版可用，未声称逐章复读
+Wiersig2014	https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.112.203901	正式记录核对；未将本轮检查当作对所有传感结论的独立复算
+LauClerk2018	https://www.nature.com/articles/s41467-018-06477-7	正式记录及摘要：噪声、相干驱动与homodyne、互易/非互易限制；补 DOI
+Langbein2018	https://journals.aps.org/pra/abstract/10.1103/PhysRevA.98.023805	正式记录及摘要：本征值分裂不直接决定量子受限精度；补 DOI
+LoughlinSudhir2024	https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.132.243601	正式记录及摘要特别讨论自激EP传感器；不笼统归入被动模型；补 DOI
+Partanen2019	https://journals.aps.org/prb/abstract/10.1103/PhysRevB.100.134505	更正为出版版题名Exceptional points in tunable superconducting resonators；补 DOI；本轮未独立核完全部器件数值
+Harder2018	https://harvest.aps.org/v2/journals/articles/10.1103/PhysRevLett.121.137203/fulltext	正式全文首页和记录；耗散磁振子耦合确有其文，未将几何差异当作直接器件映射
+Beaudoin2011	https://journals.aps.org/pra/abstract/10.1103/PhysRevA.84.043832	第四轮新增：正式题名、作者、DOI与摘要核查；支持非RWA耗散建模的范围说明，不移植其器件数值
