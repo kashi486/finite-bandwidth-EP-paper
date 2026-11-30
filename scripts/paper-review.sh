@@ -22,6 +22,7 @@
 #   -t SECONDS     Timeout per step (default: 10800 = 3h)
 #   --no-clarity   Stop after the verify step
 #   --dry-run      Print the plan and commands without running anything
+#   --resume RUN   Continue an interrupted run (e.g. 1130-1126); finished phases are skipped
 #   --cleanup RUN  Close the windows and remove the worktrees of run RUN (e.g. 1130-1420).
 #                  Branches are kept, so merged or unmerged results are not lost.
 #   -h             Show this help
@@ -37,6 +38,7 @@ STEP_TIMEOUT=10800
 DO_CLARITY=1
 DRY_RUN=0
 CLEANUP=""
+RESUME=""
 
 usage() { sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
 
@@ -48,6 +50,7 @@ while [ $# -gt 0 ]; do
     --no-clarity) DO_CLARITY=0; shift ;;
     --dry-run) DRY_RUN=1; shift ;;
     --cleanup) CLEANUP="$2"; shift 2 ;;
+    --resume) RESUME="$2"; shift 2 ;;
     -h|--help) usage 0 ;;
     *) echo "Unknown option: $1" >&2; usage 1 ;;
   esac
@@ -101,7 +104,7 @@ A_CLAUDE="${PR_CLAUDE:-claude}"
 A_CODEX="${PR_CODEX:-codex}"
 A_AGY="${PR_AGY:-agy}"
 
-RUN=$(date +%m%d-%H%M)
+RUN="${RESUME:-$(date +%m%d-%H%M)}"
 OUT="${REPO}/reviews/${RUN}"
 PROMPTS="${OUT}/prompts"
 
@@ -110,6 +113,8 @@ RV_AGY="rv-agy-${RUN}"
 FIX="fix-${RUN}"
 CL_CLAUDE="clarity-claude-${RUN}"
 CL_AGY="clarity-agy-${RUN}"
+
+wt_exists() { git worktree list --porcelain | grep -q "/$1\$"; }
 
 wt_path() {
   if [ "$DRY_RUN" = 1 ]; then echo "${REPO}/../$(basename "${REPO}")__worktrees/$1"; else workmux path "$1"; fi
@@ -171,7 +176,8 @@ give() {  # give SRC_FILE WORKTREE DEST_NAME — place a file into a worktree's 
 commit_in() {  # commit_in WORKTREE MESSAGE — commit the agent's edits for it
   if [ "$DRY_RUN" = 1 ]; then echo "  (git commit in $1: $2)"; return 0; fi
   local p; p="$(wt_path "$1")"
-  git -C "$p" add -A -- . ':(exclude)_reviews' ':(exclude)lean/.lake'
+  # _reviews/ and lean/.lake are gitignored, so a plain add skips them.
+  git -C "$p" add -A
   if git -C "$p" diff --cached --quiet; then
     warn "No changes to commit in $1."
   else
@@ -314,8 +320,12 @@ log "Run ${RUN} — file: ${FILE}, base branch: ${BASE}, outputs: reviews/${RUN}
 
 # Phase 1: independent reviews
 log "== Phase 1: Claude + Antigravity review =="
-add_agent "$RV_CLAUDE" "$A_CLAUDE" "${BASE}" "${PROMPTS}/p1-review.md"
-add_agent "$RV_AGY"    "$A_AGY"    "${BASE}" "${PROMPTS}/p1-review.md"
+if [ -n "$RESUME" ] && wt_exists "$RV_CLAUDE" && wt_exists "$RV_AGY"; then
+  log "Resuming: reviewer worktrees already exist."
+else
+  add_agent "$RV_CLAUDE" "$A_CLAUDE" "${BASE}" "${PROMPTS}/p1-review.md"
+  add_agent "$RV_AGY"    "$A_AGY"    "${BASE}" "${PROMPTS}/p1-review.md"
+fi
 wait_for "$RV_CLAUDE" "_reviews/p1.done" "Claude review"
 wait_for "$RV_AGY"    "_reviews/p1.done" "Antigravity review"
 require_file "$RV_CLAUDE" "_reviews/review.md" "Claude"
@@ -326,7 +336,11 @@ collect "$RV_AGY"    "_reviews/review.md" "1-review-agy.md"
 # Phase 2: Codex fixes
 log "== Phase 2: Codex revises =="
 SEED=$(seed "${FIX}" "${OUT}/1-review-claude.md:review-claude.md" "${OUT}/1-review-agy.md:review-agy.md")
-add_agent "${FIX}" "$A_CODEX" "${BASE}" "${PROMPTS}/p2-fix.md" "$SEED"
+if [ -n "$RESUME" ] && wt_exists "${FIX}"; then
+  log "Resuming: Codex worktree already exists."
+else
+  add_agent "${FIX}" "$A_CODEX" "${BASE}" "${PROMPTS}/p2-fix.md" "$SEED"
+fi
 wait_for "${FIX}" "_reviews/p2.done" "Codex revision"
 require_file "${FIX}" "_reviews/plan.md" "Codex"
 commit_in "${FIX}" "Revise ${FILE} per Claude + Antigravity review (${RUN})"
