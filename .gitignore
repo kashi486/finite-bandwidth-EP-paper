@@ -1,5 +1,5 @@
 # Lean build cache (~7.5G); symlinked into worktrees by workmux
-lean/.lake/
+lean/.lake
 
 # Python
 __pycache__/
