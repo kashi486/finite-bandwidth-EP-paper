@@ -65,7 +65,7 @@ run() {
 }
 
 REPO=$(git rev-parse --show-toplevel 2>/dev/null) || die "Run this inside the git repository."
-cd "$REPO"
+cd "${REPO}"
 
 if [ -n "$CLEANUP" ]; then
   for wt in rv-claude rv-agy fix clarity-claude clarity-agy; do
@@ -82,7 +82,7 @@ if [ -n "$CLEANUP" ]; then
   git branch --list "*-$CLEANUP" | sed 's/^[* +]*/  git branch -D /'
   exit 0
 fi
-[ -f "$FILE" ] || die "File not found: $REPO/$FILE"
+[ -f "${FILE}" ] || die "File not found: ${REPO}/${FILE}"
 if [ "$DRY_RUN" = 0 ]; then
   [ -n "${TMUX:-}" ] || die "Run this inside tmux (start one with: tmux new -s paper)."
   for c in workmux claude codex agy jq; do
@@ -91,9 +91,9 @@ if [ "$DRY_RUN" = 0 ]; then
 fi
 
 BASE=$(git branch --show-current)
-[ -n "$BASE" ] || die "Not on a branch (detached HEAD)."
-if [ -n "$(git status --porcelain -- "$FILE")" ]; then
-  warn "$FILE has uncommitted changes; agents will see the last committed version on '$BASE'."
+[ -n "${BASE}" ] || die "Not on a branch (detached HEAD)."
+if [ -n "$(git status --porcelain -- "${FILE}")" ]; then
+  warn "${FILE} has uncommitted changes; agents will see the last committed version on '${BASE}'."
 fi
 
 # Agent commands (override to use named workmux agents, e.g. PR_CODEX=codex-auto)
@@ -102,17 +102,17 @@ A_CODEX="${PR_CODEX:-codex}"
 A_AGY="${PR_AGY:-agy}"
 
 RUN=$(date +%m%d-%H%M)
-OUT="$REPO/reviews/$RUN"
-PROMPTS="$OUT/prompts"
+OUT="${REPO}/reviews/${RUN}"
+PROMPTS="${OUT}/prompts"
 
-RV_CLAUDE="rv-claude-$RUN"
-RV_AGY="rv-agy-$RUN"
-FIX="fix-$RUN"
-CL_CLAUDE="clarity-claude-$RUN"
-CL_AGY="clarity-agy-$RUN"
+RV_CLAUDE="rv-claude-${RUN}"
+RV_AGY="rv-agy-${RUN}"
+FIX="fix-${RUN}"
+CL_CLAUDE="clarity-claude-${RUN}"
+CL_AGY="clarity-agy-${RUN}"
 
 wt_path() {
-  if [ "$DRY_RUN" = 1 ]; then echo "$REPO/../$(basename "$REPO")__worktrees/$1"; else workmux path "$1"; fi
+  if [ "$DRY_RUN" = 1 ]; then echo "${REPO}/../$(basename "${REPO}")__worktrees/$1"; else workmux path "$1"; fi
 }
 
 agent_status() {  # prints working|waiting|done|- for a worktree (best effort)
@@ -156,9 +156,9 @@ require_file() {
 }
 
 collect() {  # collect WORKTREE RELPATH DEST_NAME
-  [ "$DRY_RUN" = 1 ] && { echo "  (copy $1:$2 -> reviews/$RUN/$3)"; return 0; }
+  [ "$DRY_RUN" = 1 ] && { echo "  (copy $1:$2 -> reviews/${RUN}/$3)"; return 0; }
   local src; src="$(wt_path "$1")/$2"
-  [ -f "$src" ] && cp "$src" "$OUT/$3" || true
+  [ -f "$src" ] && cp "$src" "${OUT}/$3" || true
 }
 
 give() {  # give SRC_FILE WORKTREE DEST_NAME — place a file into a worktree's _reviews/
@@ -193,7 +193,7 @@ add_agent() {  # add_agent WORKTREE AGENT BASE PROMPT_FILE [SEED_DIR]
 }
 
 seed() {  # seed NAME SRC:DEST [SRC:DEST ...] — build a seed dir, print its path
-  local dir="$OUT/seed/$1" pair; shift
+  local dir="${OUT}/seed/$1" pair; shift
   mkdir -p "$dir"
   for pair in "$@"; do
     if [ -f "${pair%%:*}" ] || [ "$DRY_RUN" = 1 ]; then cp "${pair%%:*}" "$dir/${pair#*:}" 2>/dev/null || true
@@ -222,20 +222,20 @@ verdict_of() {  # prints APPROVE / CHANGES / UNKNOWN from a verify file
   else echo UNKNOWN; fi
 }
 
-mkdir -p "$PROMPTS"
+mkdir -p "${PROMPTS}"
 
 # ---------- prompts ----------
-COMMON="你在一个独立的 git worktree 里工作。要审阅/修改的文件是 $FILE（当前目录下）。
+COMMON="你在一个独立的 git worktree 里工作。要审阅/修改的文件是 ${FILE}（当前目录下）。
 规则：
 - 只在当前 worktree 内读写文件；输出文件一律写到当前目录的 _reviews/ 下。
 - 不要运行 git commit / git push，提交由外部脚本完成。
 - 用中文写意见；改论文时保持论文原有语言。
 - 完成后最后一步必须创建标记文件（见下），否则流程会一直等待。"
 
-cat > "$PROMPTS/p1-review.md" <<EOF
+cat > "${PROMPTS}/p1-review.md" <<EOF
 $COMMON
 
-任务：以严格的期刊审稿人身份审阅 $FILE，只写意见，不修改任何论文文件。
+任务：以严格的期刊审稿人身份审阅 ${FILE}，只写意见，不修改任何论文文件。
 重点检查：
 1. 推导与公式是否正确、记号是否前后一致；
 2. 论证逻辑是否完整，结论是否被结果支撑；
@@ -246,19 +246,19 @@ $COMMON
 完成后创建空文件 _reviews/p1.done
 EOF
 
-cat > "$PROMPTS/p2-fix.md" <<EOF
+cat > "${PROMPTS}/p2-fix.md" <<EOF
 $COMMON
 
-任务：根据两位审稿人的意见修改 $FILE。
+任务：根据两位审稿人的意见修改 ${FILE}。
 - 意见在 _reviews/review-claude.md 和 _reviews/review-agy.md。
 - 先写 _reviews/plan.md：逐条列出每条意见，标明"采纳 / 部分采纳 / 不采纳"并给出理由。
-- 然后直接修改 $FILE 落实采纳的意见。不要改变论文的科学结论；如需改公式，务必核对推导。
+- 然后直接修改 ${FILE} 落实采纳的意见。不要改变论文的科学结论；如需改公式，务必核对推导。
 - 如本机可用 LaTeX，编译检查无报错。
 完成后创建空文件 _reviews/p2.done
 EOF
 
 make_verify_prompt() {  # make_verify_prompt ROUND
-  cat > "$PROMPTS/p3-verify-$1.md" <<EOF
+  cat > "${PROMPTS}/p3-verify-$1.md" <<EOF
 $COMMON
 
 任务（第 $1 轮复核）：Codex 已根据审稿意见修改了论文，请复核它的修改。不要修改任何论文文件。
@@ -275,20 +275,20 @@ EOF
 }
 
 make_refix_prompt() {  # make_refix_prompt ROUND
-  cat > "$PROMPTS/p2-refix-$1.md" <<EOF
+  cat > "${PROMPTS}/p2-refix-$1.md" <<EOF
 $COMMON
 
 任务：两位审稿人复核了你的修改，意见在 _reviews/verify-$1-claude.md 和 _reviews/verify-$1-agy.md。
-- 逐条处理 CHANGES 中的要求，修改 $FILE。
+- 逐条处理 CHANGES 中的要求，修改 ${FILE}。
 - 在 _reviews/plan.md 末尾追加"第 $1 轮复核回应"一节，说明每条怎么处理的。
 完成后创建空文件 _reviews/p2-refix-$1.done
 EOF
 }
 
-cat > "$PROMPTS/p4-clarity-claude.md" <<EOF
+cat > "${PROMPTS}/p4-clarity-claude.md" <<EOF
 $COMMON
 
-任务：论文内容已经过审稿和修改。现在只做"写得更清楚"的改写，修改 $FILE：
+任务：论文内容已经过审稿和修改。现在只做"写得更清楚"的改写，修改 ${FILE}：
 - 理顺段落逻辑和过渡，让每节开头说明这一节要做什么；
 - 精简冗长句子，统一术语和记号的叫法；
 - 让关键结果和直觉解释更突出，读者能快速抓住主线。
@@ -297,25 +297,25 @@ $COMMON
 完成后创建空文件 _reviews/p4.done
 EOF
 
-cat > "$PROMPTS/p4-clarity-agy.md" <<EOF
+cat > "${PROMPTS}/p4-clarity-agy.md" <<EOF
 $COMMON
 
 任务：Claude 刚做过一轮"写得更清楚"的改写，diff 在 _reviews/clarity-claude.diff，说明在 _reviews/clarity-claude-notes.md。
 1. 先审阅这轮改写：有没有改坏意思、改变科学内容、或反而更难读的地方，有的就改回或改好；
-2. 再从读者角度做一轮润色，修改 $FILE，让论文整体更清楚易读。
+2. 再从读者角度做一轮润色，修改 ${FILE}，让论文整体更清楚易读。
 严禁改变：科学结论、公式内容、数值结果、引用。
 把你的审阅意见和改动写到 _reviews/clarity-agy.md。
 完成后创建空文件 _reviews/p5.done
 EOF
 
 # ---------- pipeline ----------
-log "Run $RUN — file: $FILE, base branch: $BASE, outputs: reviews/$RUN/"
+log "Run ${RUN} — file: ${FILE}, base branch: ${BASE}, outputs: reviews/${RUN}/"
 [ "$DRY_RUN" = 1 ] && log "DRY RUN — nothing will be started."
 
 # Phase 1: independent reviews
 log "== Phase 1: Claude + Antigravity review =="
-add_agent "$RV_CLAUDE" "$A_CLAUDE" "$BASE" "$PROMPTS/p1-review.md"
-add_agent "$RV_AGY"    "$A_AGY"    "$BASE" "$PROMPTS/p1-review.md"
+add_agent "$RV_CLAUDE" "$A_CLAUDE" "${BASE}" "${PROMPTS}/p1-review.md"
+add_agent "$RV_AGY"    "$A_AGY"    "${BASE}" "${PROMPTS}/p1-review.md"
 wait_for "$RV_CLAUDE" "_reviews/p1.done" "Claude review"
 wait_for "$RV_AGY"    "_reviews/p1.done" "Antigravity review"
 require_file "$RV_CLAUDE" "_reviews/review.md" "Claude"
@@ -325,11 +325,11 @@ collect "$RV_AGY"    "_reviews/review.md" "1-review-agy.md"
 
 # Phase 2: Codex fixes
 log "== Phase 2: Codex revises =="
-SEED=$(seed "$FIX" "$OUT/1-review-claude.md:review-claude.md" "$OUT/1-review-agy.md:review-agy.md")
-add_agent "$FIX" "$A_CODEX" "$BASE" "$PROMPTS/p2-fix.md" "$SEED"
-wait_for "$FIX" "_reviews/p2.done" "Codex revision"
-require_file "$FIX" "_reviews/plan.md" "Codex"
-commit_in "$FIX" "Revise $FILE per Claude + Antigravity review ($RUN)"
+SEED=$(seed "${FIX}" "${OUT}/1-review-claude.md:review-claude.md" "${OUT}/1-review-agy.md:review-agy.md")
+add_agent "${FIX}" "$A_CODEX" "${BASE}" "${PROMPTS}/p2-fix.md" "$SEED"
+wait_for "${FIX}" "_reviews/p2.done" "Codex revision"
+require_file "${FIX}" "_reviews/plan.md" "Codex"
+commit_in "${FIX}" "Revise ${FILE} per Claude + Antigravity review (${RUN})"
 
 # Phase 3: verify loop
 APPROVED=0
@@ -337,76 +337,76 @@ round=1
 while [ "$round" -le "$MAX_ROUNDS" ]; do
   log "== Phase 3: verify round $round =="
   if [ "$DRY_RUN" = 0 ]; then
-    git diff "$BASE..$FIX" -- . ':(exclude)_reviews' > "$OUT/fix-$round.diff"
-    cp "$(wt_path "$FIX")/_reviews/plan.md" "$OUT/2-plan.md" 2>/dev/null || true
+    git diff "${BASE}..${FIX}" -- . ':(exclude)_reviews' > "${OUT}/fix-$round.diff"
+    cp "$(wt_path "${FIX}")/_reviews/plan.md" "${OUT}/2-plan.md" 2>/dev/null || true
   fi
   make_verify_prompt "$round"
   for wt in "$RV_CLAUDE" "$RV_AGY"; do
-    give "$OUT/fix-$round.diff" "$wt" "fix.diff"
-    give "$OUT/2-plan.md"       "$wt" "plan.md"
-    send_agent "$wt" "$PROMPTS/p3-verify-$round.md"
+    give "${OUT}/fix-$round.diff" "$wt" "fix.diff"
+    give "${OUT}/2-plan.md"       "$wt" "plan.md"
+    send_agent "$wt" "${PROMPTS}/p3-verify-$round.md"
   done
   wait_for "$RV_CLAUDE" "_reviews/p3-$round.done" "Claude verify $round"
   wait_for "$RV_AGY"    "_reviews/p3-$round.done" "Antigravity verify $round"
   collect "$RV_CLAUDE" "_reviews/verify-$round.md" "3-verify-$round-claude.md"
   collect "$RV_AGY"    "_reviews/verify-$round.md" "3-verify-$round-agy.md"
 
-  v1=$(verdict_of "$OUT/3-verify-$round-claude.md")
-  v2=$(verdict_of "$OUT/3-verify-$round-agy.md")
+  v1=$(verdict_of "${OUT}/3-verify-$round-claude.md")
+  v2=$(verdict_of "${OUT}/3-verify-$round-agy.md")
   log "Verdicts — Claude: $v1, Antigravity: $v2"
   if [ "$v1" = APPROVE ] && [ "$v2" = APPROVE ]; then APPROVED=1; break; fi
   if [ "$round" -ge "$MAX_ROUNDS" ]; then
-    warn "Reached $MAX_ROUNDS verify rounds without both approvals; continuing anyway. See reviews/$RUN/3-verify-*."
+    warn "Reached $MAX_ROUNDS verify rounds without both approvals; continuing anyway. See reviews/${RUN}/3-verify-*."
     break
   fi
 
   log "Codex addresses round $round feedback"
   make_refix_prompt "$round"
-  give "$OUT/3-verify-$round-claude.md" "$FIX" "verify-$round-claude.md"
-  give "$OUT/3-verify-$round-agy.md"    "$FIX" "verify-$round-agy.md"
-  send_agent "$FIX" "$PROMPTS/p2-refix-$round.md"
-  wait_for "$FIX" "_reviews/p2-refix-$round.done" "Codex refix $round"
-  commit_in "$FIX" "Address verify round $round feedback ($RUN)"
+  give "${OUT}/3-verify-$round-claude.md" "${FIX}" "verify-$round-claude.md"
+  give "${OUT}/3-verify-$round-agy.md"    "${FIX}" "verify-$round-agy.md"
+  send_agent "${FIX}" "${PROMPTS}/p2-refix-$round.md"
+  wait_for "${FIX}" "_reviews/p2-refix-$round.done" "Codex refix $round"
+  commit_in "${FIX}" "Address verify round $round feedback (${RUN})"
   round=$((round + 1))
 done
-collect "$FIX" "_reviews/plan.md" "2-plan.md"
+collect "${FIX}" "_reviews/plan.md" "2-plan.md"
 
-FINAL="$FIX"
+FINAL="${FIX}"
 if [ "$DO_CLARITY" = 1 ]; then
   # Phase 4a: Claude clarity rewrite (branch from Codex's result)
   log "== Phase 4: clarity rewrite (Claude, then Antigravity) =="
-  add_agent "$CL_CLAUDE" "$A_CLAUDE" "$FIX" "$PROMPTS/p4-clarity-claude.md"
+  add_agent "$CL_CLAUDE" "$A_CLAUDE" "${FIX}" "${PROMPTS}/p4-clarity-claude.md"
   wait_for "$CL_CLAUDE" "_reviews/p4.done" "Claude clarity rewrite"
   collect "$CL_CLAUDE" "_reviews/clarity-claude.md" "4-clarity-claude.md"
-  commit_in "$CL_CLAUDE" "Clarity rewrite by Claude ($RUN)"
+  commit_in "$CL_CLAUDE" "Clarity rewrite by Claude (${RUN})"
 
   # Phase 4b: Antigravity reviews Claude's rewrite and polishes (branch from Claude's result)
   if [ "$DRY_RUN" = 0 ]; then
-    git diff "$FIX..$CL_CLAUDE" -- . ':(exclude)_reviews' > "$OUT/4-clarity-claude.diff"
+    git diff "${FIX}..$CL_CLAUDE" -- . ':(exclude)_reviews' > "${OUT}/4-clarity-claude.diff"
   fi
-  SEED=$(seed "$CL_AGY" "$OUT/4-clarity-claude.diff:clarity-claude.diff" "$OUT/4-clarity-claude.md:clarity-claude-notes.md")
-  add_agent "$CL_AGY" "$A_AGY" "$CL_CLAUDE" "$PROMPTS/p4-clarity-agy.md" "$SEED"
+  SEED=$(seed "$CL_AGY" "${OUT}/4-clarity-claude.diff:clarity-claude.diff" "${OUT}/4-clarity-claude.md:clarity-claude-notes.md")
+  add_agent "$CL_AGY" "$A_AGY" "$CL_CLAUDE" "${PROMPTS}/p4-clarity-agy.md" "$SEED"
   wait_for "$CL_AGY" "_reviews/p5.done" "Antigravity polish"
   collect "$CL_AGY" "_reviews/clarity-agy.md" "5-clarity-agy.md"
-  commit_in "$CL_AGY" "Clarity polish by Antigravity ($RUN)"
+  commit_in "$CL_AGY" "Clarity polish by Antigravity (${RUN})"
   FINAL="$CL_AGY"
 fi
 
 # ---------- summary ----------
-[ "$DRY_RUN" = 0 ] && git diff --stat "$BASE..$FINAL" -- . ':(exclude)_reviews' > "$OUT/final.diffstat" || true
+[ "$DRY_RUN" = 0 ] && git diff --stat "${BASE}..$FINAL" -- . ':(exclude)_reviews' > "${OUT}/final.diffstat" || true
 cat <<EOF
 
 $(log "All done.")
-  Verify result : $([ "$APPROVED" = 1 ] && echo "both reviewers approved" || echo "not fully approved — read reviews/$RUN/3-verify-*")
+  Verify result : $([ "$APPROVED" = 1 ] && echo "both reviewers approved" || echo "not fully approved — read reviews/${RUN}/3-verify-*")
   Final branch  : $FINAL   (contains Codex's fixes$( [ "$DO_CLARITY" = 1 ] && echo " + both clarity passes"))
-  All notes     : reviews/$RUN/
+  All notes     : reviews/${RUN}/
 
 Look at the changes:
-  git diff $BASE..$FINAL -- $FILE
+  git diff ${BASE}..$FINAL -- ${FILE}
 
-Merge them into $BASE when you're happy:
+Merge them into ${BASE} when you're happy:
   git merge $FINAL
 
 Close the windows and remove the worktrees afterwards (branches are kept):
-  scripts/paper-review.sh --cleanup $RUN
+  scripts/paper-review.sh --cleanup ${RUN}
 EOF
