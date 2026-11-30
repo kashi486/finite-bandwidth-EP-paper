@@ -1,0 +1,28 @@
+test_colored_phase_white_limit (test_physical_effects.PhysicalEffectsTests.test_colored_phase_white_limit) ... ok
+test_dephasing_mean_and_noise_are_distinct (test_physical_effects.PhysicalEffectsTests.test_dephasing_mean_and_noise_are_distinct) ... ok
+test_kerr_annihilates_single_excitation_sector (test_physical_effects.PhysicalEffectsTests.test_kerr_annihilates_single_excitation_sector) ... ok
+test_schur_remainder_bound (test_physical_effects.PhysicalEffectsTests.test_schur_remainder_bound) ... ok
+test_thermal_effect_survives_weak_probe_limit (test_physical_effects.PhysicalEffectsTests.test_thermal_effect_survives_weak_probe_limit) ... ok
+test_counter_rotating_correction (test_round2.RoundTwoTests.test_counter_rotating_correction) ... ok
+test_exact_EP_limit_is_finite (test_round2.RoundTwoTests.test_exact_EP_limit_is_finite) ... ok
+test_model_derivatives (test_round2.RoundTwoTests.test_model_derivatives) ... ok
+test_noiseless_fit_from_perturbed_initialization (test_round2.RoundTwoTests.test_noiseless_fit_from_perturbed_initialization) ... ok
+test_robustness_helper_at_exact_EP (test_round2.RoundTwoTests.test_robustness_helper_at_exact_EP) ... ok
+test_E1_calibration_jacobian_from_independent_differences (test_round5.Round5Checks.test_E1_calibration_jacobian_from_independent_differences) ... ok
+test_dark_mode_is_outside_finite_M_hypothesis (test_round5.Round5Checks.test_dark_mode_is_outside_finite_M_hypothesis) ... ok
+test_discriminant_error_bound_against_direct_determinants (test_round5.Round5Checks.test_discriminant_error_bound_against_direct_determinants) ... ok
+test_finite_bandwidth_splitting_is_locally_confounded (test_round5.Round5Checks.test_finite_bandwidth_splitting_is_locally_confounded) ... ok
+test_singular_loss_EP_resolvent_and_QFI (test_round5.Round5Checks.test_singular_loss_EP_resolvent_and_QFI) ... ok
+test_collision_output_converges_to_transfer_formula_without_hidden_channels (test_round6.OutputStateChecks.test_collision_output_converges_to_transfer_formula_without_hidden_channels) ... ok
+test_colored_noise_solver_reduces_to_no_phase_density_matrix (test_round6.OutputStateChecks.test_colored_noise_solver_reduces_to_no_phase_density_matrix) ... ok
+test_drift_block_covariance_against_numerical_integration (test_round6.OutputStateChecks.test_drift_block_covariance_against_numerical_integration) ... ok
+test_explicit_field_state_matches_transfer_QFI_without_hidden_phase_bath (test_round6.OutputStateChecks.test_explicit_field_state_matches_transfer_QFI_without_hidden_phase_bath) ... ok
+test_exponential_against_hermitian_spectral_formula (test_round6.OutputStateChecks.test_exponential_against_hermitian_spectral_formula) ... ok
+test_field_only_QFI_of_decaying_single_photon (test_round6.OutputStateChecks.test_field_only_QFI_of_decaying_single_photon) ... ok
+test_interleaved_spectra_resolve_local_bandwidth_direction (test_round6.OutputStateChecks.test_interleaved_spectra_resolve_local_bandwidth_direction) ... ok
+test_partial_trace_and_detector_loss_on_single_photon (test_round6.OutputStateChecks.test_partial_trace_and_detector_loss_on_single_photon) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.234s
+
+OK

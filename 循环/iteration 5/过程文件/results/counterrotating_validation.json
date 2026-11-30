@@ -1,0 +1,86 @@
+{
+  "model": "Illustrative coordinate-coupled auxiliary model; not a device-independent correction.\nH = sum Omega_j b_j\u2020 b_j + J(a1\u2020a2+h.c.) + sum g_j(a_j+a_j\u2020)(c+c\u2020).\nLocal Markov damping is held fixed as an explicit model assumption.\n",
+  "omega0_over_J": 5000,
+  "rows": [
+    {
+      "r": 30.0,
+      "rwa_controls": [
+        -1.2117549175845443,
+        1.001334319626126
+      ],
+      "bdg_controls": [
+        -1.211752647586492,
+        1.000622070136484
+      ],
+      "bdg_minus_rwa_controls": [
+        2.2699980524176766e-06,
+        -0.0007122494896418807
+      ],
+      "static_prediction_controls": [
+        -1.2117542267103978,
+        1.0006220727364812
+      ],
+      "bdg_static_error": 1.5791260462804847e-06,
+      "residuals": [
+        8.443039235262384e-10,
+        8.26256443544921e-10,
+        8.125976129310376e-10
+      ]
+    },
+    {
+      "r": 100.0,
+      "rwa_controls": [
+        -1.05328784597344,
+        1.0000629506098415
+      ],
+      "bdg_controls": [
+        -1.0532648743613442,
+        0.9975908949773177
+      ],
+      "bdg_minus_rwa_controls": [
+        2.297161209585674e-05,
+        -0.0024720556325238396
+      ],
+      "static_prediction_controls": [
+        -1.0532878161808155,
+        0.9975908450943648
+      ],
+      "bdg_static_error": 2.2941873702058455e-05,
+      "residuals": [
+        1.8803874349234452e-14,
+        2.794811818405199e-11,
+        2.944889228418362e-11
+      ]
+    },
+    {
+      "r": 300.0,
+      "rwa_controls": [
+        -1.0170138724945714,
+        1.0000059847873235
+      ],
+      "bdg_controls": [
+        -1.0167949681798516,
+        0.9925334827797304
+      ],
+      "bdg_minus_rwa_controls": [
+        0.00021890431471982552,
+        -0.007472502007593085
+      ],
+      "static_prediction_controls": [
+        -1.0170138668535678,
+        0.9925318878066574
+      ],
+      "bdg_static_error": 0.0002189044844076938,
+      "residuals": [
+        7.04210240515375e-11,
+        2.5242031760297197e-09,
+        2.496064871638932e-09
+      ]
+    }
+  ],
+  "static_discriminant_errors_w0_2500_5000_10000": [
+    0.0004222574841385251,
+    0.00010577303286691015,
+    2.646919589208004e-05
+  ]
+}

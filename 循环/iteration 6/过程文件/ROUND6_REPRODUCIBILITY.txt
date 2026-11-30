@@ -1,0 +1,34 @@
+Iteration 6 reproducibility (2026-11-29)
+
+Scope: parameterized validation, as requested in the absence of measured drift data. The English manuscript is authoritative. The Chinese manuscript has not been synchronized with rounds 4--6.
+
+New calculations require Python 3 and NumPy only:
+  python3 code/test_round6.py
+  python3 code/validate_output_qfi.py
+  python3 code/drift_validation.py
+  python3 code/validate_colored_output.py
+All regression tests:
+  python3 -m unittest discover -s code -p 'test_*.py' -v
+
+validate_output_qfi.py checkpoints results/output_qfi.json. It computes field-only root fidelities with a two-sided master equation and, separately, explicit mixed amplitude-output states after tracing the phase environment and terminal system. It also traces unmeasured ports and applies detector loss. The largest retained field density matrix has dimension 2925; allow a few GB of available RAM. Large output matrices are not written to disk. The eight new unit tests are lightweight independent benchmarks. The source uses a NumPy Pade-13 matrix exponential with scaling/squaring; the scheme follows Higham, The Scaling and Squaring Method for the Matrix Exponential Revisited, SIAM Review 51, 747 (2009), DOI 10.1137/090768539. Its public author manuscript is https://eprints.maths.manchester.ac.uk/1351/1/Binder1.pdf.
+
+Quantum protocol: parameter-independent normalized coherent-state Fock projection, amplitude 0.3 in mode 1, other system/auxiliary modes and input fields in vacuum, no subsequent drive. The parameter is differential detuning. All-environment calculations include the formal white-dephasing output; they are upper bounds for radiative/port output when that bath is unobserved. The explicit time-bin calculation traces it out. QFIs are finite-time values, not steady-state rates. Non-RWA calculations condition on the specified fixed bare local vacuum jumps. They do not derive a dressed device bath or a ground-state preparation. Time-bin, excitation-cutoff, derivative-step and support-threshold checks are numerical convergence studies, not global certified error bounds.
+
+drift_validation.py writes results/drift_validation.json. It models interleaved normalized complex reflections at -2,0,2 in J units, heterodyne vacuum shot noise, unknown constant control offsets and explicitly assumed OU drift. Integration time equals incident photons per point divided by flux. Extra cases fit constant gain, phase and reservoir loss scale and assume additional gain/phase fluctuations. The covariance is frozen in a local Gaussian likelihood. This is classical GLS information, not QFI or measured device performance. Nonlinear output statistics and the new finite-time quantum protocol are not silently merged into this linear spectral calibration model.
+
+Original checks:
+  python3 code/verify_all.py
+  python3 code/proof_checks.py
+  python3 code/extensions.py
+  python3 code/noise_sensing.py
+  python3 code/robustness.py
+These plot-generating commands additionally need Matplotlib. The numerical portions of all 208 checks were rerun, omitting plotting blocks in the current runtime where Matplotlib is unavailable. Earlier figure PDFs are retained. The old isospectral check was also rerun. The 1600-fit ring-down experiment, full round-four steady-state cutoff scan and Lean kernel were not rerun. Their prior results are retained with their original scope.
+
+Build in a clean isolated directory with REVTeX4-2 and BibTeX:
+  pdflatex paper.tex
+  bibtex paper
+  pdflatex paper.tex
+  pdflatex paper.tex
+The delivered PDF is this separately validated build, copied to the main project. The original-directory compilation warning noted in round 5 has not been independently resolved. Earlier Lean sources and pinned build configuration are included under lean-source/; cached Mathlib binaries are excluded. No new formal proof claim is made for the output-state bound or drift analysis.
+
+validate_colored_output.py additionally writes results/colored_output_qfi.json. It samples independent stationary Gaussian OU frequency fluctuations with exact block-average covariances, propagates pure joint system--amplitude-field trajectories with Kerr and optional non-RWA terms, then averages the reduced single-port density operators before evaluating QFI. Common random trajectories are used for the parameter derivative, with antithetic pairs. Sample-count and time-bin studies are observed convergence checks, not confidence-certified exact continuum values. This colored-noise calculation is separate from the slow classical readout drift model.

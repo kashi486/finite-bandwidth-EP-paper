@@ -1,0 +1,339 @@
+--- before/paper.tex
++++ after/paper.tex
+@@ -43,7 +43,7 @@
+   A_r=\begin{pmatrix}B & \sqrt r\,V\\ \sqrt r\,V\dg & -\tfrac{i}{2}rP\end{pmatrix},
+   \label{eq:model}
+ \end{equation}
+-where $B=h-iD$ contains the system Hamiltonian $h=h\dg$ and the local amplitude decay rates $D\succeq0$, $V\in\mathbb{C}^{n\times m}$ sets the couplings, and $P=\mathrm{diag}(\rho_\ell)>0$. In units of a system coupling $J$, the auxiliary linewidths (energy decay rates) are $\kappa_{a,\ell}=r\rho_\ell$ and the couplings are $g=\sqrt r\,V$. We take the bandwidth limit $r\to\infty$ at fixed $(B,V,P)$, which keeps the Markovian rates $g^2/\kappa_a$ fixed, and write $\eps=1/r$. Equation~\eqref{eq:model} governs the mean amplitudes and the linear response of a linear bosonic system with additive noise at any reservoir temperature, because such noise enters only the second moments. White pure dephasing adds to $D$ at the level of the mean amplitudes, so the pole and response statements also apply with this effective $D$; Kerr nonlinearities are neglected, which requires weak driving.
++where $B=h-iD$ contains the system Hamiltonian $h=h\dg$ and the local amplitude decay rates $D\succeq0$, $V\in\mathbb{C}^{n\times m}$ sets the couplings, and $P=\mathrm{diag}(\rho_\ell)>0$. In units of a system coupling $J$, the auxiliary linewidths (energy decay rates) are $\kappa_{a,\ell}=r\rho_\ell$ and the couplings are $g=\sqrt r\,V$. We take the bandwidth limit $r\to\infty$ at fixed $(B,V,P)$, which keeps the Markovian rates $g^2/\kappa_a$ fixed, and write $\eps=1/r$. Equation~\eqref{eq:model} governs the mean amplitudes and the linear response of a linear bosonic system with additive noise at any reservoir temperature, because such noise enters only the second moments. For independent white pure dephasing on the system modes, the first-moment equations close with $D$ replaced by $D+\Phi$, where $\Phi=\mathrm{diag}(\gamma_{\phi,j})$ is defined by the jumps $\sqrt{2\gamma_{\phi,j}}\,a_j\dg a_j$. The amplitude-pole criterion then applies to the recalibrated generator, while the coherent-output QFI formula does not follow from this replacement. Kerr terms are absent from Eq.~\eqref{eq:model}. Their effect vanishes in vacuum linear response but can persist at finite thermal occupation even as the probe tends to zero; weak driving alone is not a general validity condition. Appendix~\ref{app:nonlinear} specifies the extended master equation and quantifies these distinctions.
+ 
+ \begin{figure}[t]
+ \includegraphics[width=\columnwidth]{figures/fig1_schematic.pdf}
+@@ -293,7 +293,7 @@
+ For E1 with $e$ along the detuning, $s_\infty=-2-4i\neq0$, and the square-root law holds with a responsivity that differs from the Markovian one by $O(r^{-1})$ [Fig.~\ref{fig:cross}(b)]. If instead the sensor is operated at the nominal Markovian EP, then $\Delta=4\kappa_1\eps+s_\infty\delta+\cdots$. The square-root law then holds only for $|\delta|\gg4|\kappa_1|/(|s_\infty|r)$, which is $5/r$ for E1; for smaller $\delta$ the splitting saturates at $|4\kappa_1/r|^{1/2}$. The cost of a finite bandwidth for pole-based readout is therefore an $O(r^{-1})$ recalibration of the operating point.
+ 
+ \subsection{Noise-limited sensitivity}
+-Responsivity is not sensitivity, which is limited by noise. We now include the measurement channels explicitly. Each system mode $j$ decays into its own channels with total amplitude rate $D_{jj}$ ($D$ diagonal), of which a probe port on mode $p$ carries the rate $\kappa_p\le D_{pp}$, and each auxiliary mode decays into its broadband channel. With the channel coupling matrix $L$ the model reads $\dot x=-iA_rx+L\xi_{\rm in}$, $\xi_{\rm out}=\xi_{\rm in}-L^Tx$, where $A_r=H-\tfrac{i}{2}LL^T$ with $H$ Hermitian, and the scattering matrix $S(\omega)=\mathbb 1-iL^T(\omega-A_r)^{-1}L$ is unitary for real $\omega$. A coherent probe with photon flux $|\alpha|^2$ at frequency $\omega$ enters port $p$, and all other inputs are in vacuum. Here $D$ must consist of linear amplitude damping only: pure dephasing produces the same mean-amplitude decay but a different, non-Gaussian quantum noise, and is excluded from Proposition~\ref{prop:noise}. The parameter $\delta$ enters only the system Hamiltonian, $\partial_\delta B=E$ with $E=E\dg$, while all channel couplings and reservoir parameters stay fixed. This excludes loss parameters, whose variation would also change $L$.
++Responsivity is not sensitivity, which is limited by noise. We now include the measurement channels explicitly. Each system mode $j$ decays into its own channels with total amplitude rate $D_{jj}$ ($D$ diagonal), of which a probe port on mode $p$ carries the rate $\kappa_p\le D_{pp}$, and each auxiliary mode decays into its broadband channel. With the channel coupling matrix $L$ the model reads $\dot x=-iA_rx+L\xi_{\rm in}$, $\xi_{\rm out}=\xi_{\rm in}-L^Tx$, where $A_r=H-\tfrac{i}{2}LL^T$ with $H$ Hermitian, and the scattering matrix $S(\omega)=\mathbb 1-iL^T(\omega-A_r)^{-1}L$ is unitary for real $\omega$. A coherent probe with photon flux $|\alpha|^2$ at frequency $\omega$ enters port $p$, and all other inputs are in vacuum. Here $D$ must consist of linear amplitude damping only. Pure dephasing can reproduce an added first-moment decay without preserving coherent output states, and is excluded from Proposition~\ref{prop:noise}. The Kerr and phase-noise checks in Appendix~\ref{app:nonlinear} concern mean response and do not establish a QFI bound for those extensions. The parameter $\delta$ enters only the system Hamiltonian, $\partial_\delta B=E$ with $E=E\dg$, while all channel couplings and reservoir parameters stay fixed. This excludes loss parameters, whose variation would also change $L$.
+ 
+ \begin{proposition}\label{prop:noise}
+ The quantum Fisher information (QFI) rate for $\delta$ carried by all output channels, $F_Q$, and that carried by the probed port alone, $F_p$ (attained by homodyne detection), are
+@@ -317,7 +317,7 @@
+ 
+ Two consequences follow. First, the QFI does not diverge as the EP is approached, even though the eigenvalue responsivity $|\partial_\delta(z_+-z_-)|$ diverges as $\delta^{-1/2}$ [Fig.~\ref{fig:noise}(b)]. There is no singular EP enhancement in this probe model, consistent with the distinction between eigenvalue responsivity and statistical precision~\cite{Langbein2018,LauClerk2018}; whether a finite advantage exists relative to some non-EP operating point would require a specified baseline and is not addressed here. Related noise cancellations in self-excited EP sensors are analyzed in Ref.~\cite{LoughlinSudhir2024}. Second, finite bandwidth changes the QFI only at $O(r^{-1})$, uniformly in the probe frequency [Fig.~\ref{fig:noise}(a)]. The square-root pole splitting therefore does not produce a corresponding $O(r^{-1/2})$ correction to the QFI for estimating $\delta$. This statement concerns the estimation of $\delta$; it does not imply that the bandwidth itself, or its $O(r^{-1})$ effects, cannot be detected with enough probe photons. For a steady-state measurement of duration $\tau$, the Cram\'er--Rao bound $\Delta\delta\ge(\tau F_Q)^{-1/2}$ inherits the $O(r^{-1})$ relative correction where $F_{Q,\infty}>0$.
+ 
+-\textit{Unequal channel temperatures.}---A refrigerator-damped auxiliary resonator generally has an effective temperature different from that of the probe lines. Let the system channels carry thermal occupation $n_s$ and the auxiliary channels $n_a$, and let $\nu_{s,a}=2n_{s,a}+1$. The output covariance $S\,\mathrm{diag}(\nu_c)\,S\dg$ then depends on $\delta$, and the QFI of the Gaussian output splits into a displacement part, proportional to $|\alpha|^2$, and a covariance part, independent of $|\alpha|^2$, which is negligible per probe photon at strong probing. The displacement part is (Appendix~\ref{app:proofs})
++\textit{Unequal channel temperatures.}---A refrigerator-damped auxiliary resonator generally has an effective temperature different from that of the probe lines. Let the system channels carry thermal occupation $n_s$ and the auxiliary channels $n_a$, and let $\nu_{s,a}=2n_{s,a}+1$. The output covariance $S\,\mathrm{diag}(\nu_c)\,S\dg$ then depends on $\delta$, and the QFI of the Gaussian output splits into a displacement part, proportional to $|\alpha|^2$, and a covariance part, independent of $|\alpha|^2$, which becomes small per probe photon as the flux increases within the linear model. This flux limit cannot be applied to a Kerr device without checking its occupation-dependent response; averaging at fixed low occupation avoids that additional extrapolation. The displacement part is (Appendix~\ref{app:proofs})
+ \begin{equation}
+   F_{\rm disp}=4|\alpha|^2\,w\dg\chi_r\Pi\chi_r\dg w,\qquad \Pi=\frac{2D}{\nu_s}+\frac{2\big(-\mathrm{Im}\,\Sigma_r(\omega)\big)}{\nu_a},
+   \label{eq:fdisp}
+@@ -353,7 +353,7 @@
+ \end{ruledtabular}
+ \end{table}
+ 
+-\textit{Superconducting circuits.} Reference~\cite{Partanen2019} demonstrated a microwave resonator whose damping is tunable over about two orders of magnitude by a quantum-circuit refrigerator, capacitively coupled with $g/2\pi=7.2$~MHz to a second resonator of linewidth $2\pi\times(190$--$260)$~kHz. Our proposal requires three resonators instead: two system resonators and one damped auxiliary resonator. With $\kappa_a/2\pi=100$~MHz and $J/2\pi=1$~MHz, E1 gives $r=100$ and requires $g_{1,2}/2\pi=5$~MHz, as well as engineered local energy decay rates of $6$ and $2$~MHz on the system resonators. The predicted splitting at the nominal EP is $2\pi\times0.50$~MHz, about $0.2$ of the common pole decay rate. It may be inferred from calibrated complex spectra or from transient data; the pole separation alone does not imply two resolved spectral peaks. As an estimate of the demands, consider the port-1 impulse response of the full model at the nominal EP of E1. Near an EP its slow part is exactly $e^{-i\bar zt}\big[a\cos(\sqrt\Delta t/2)+b\sin(\sqrt\Delta t/2)/(\sqrt\Delta/2)\big]$, with $\bar z=(z_++z_-)/2$ and complex $\Delta$; both functions are even in $\sqrt\Delta$ and hence analytic in $\Delta$, ($\Delta=-0.111-0.218i$ at $r=100$). We restrict both the fit and the Fisher-information integral to $40/r\le Jt\le4.8$, after the fast auxiliary transient. On this window the two-pole form agrees with the full signal to relative root-mean-square error below $5\times10^{-9}$ for $r=30,100$. For circular complex white noise with covariance $\langle\xi(t)\xi^*(t')\rangle=N\delta(t-t')$, define the integrated signal-to-noise ratio as $\int|s(t)|^2dt/N$ over the retained window. The local Cram\'er--Rao bound for $[\operatorname{Var}(\operatorname{Re}\Delta)+\operatorname{Var}(\operatorname{Im}\Delta)]^{1/2}/|\Delta|=10\%$ requires about $54$~dB at $r=100$ and $36$~dB at $r=30$ if $\bar z$, $a$, and $b$ are known, and $80$~dB and $75$~dB if their real and imaginary parts are fitted jointly. These are conditional lower bounds for the specified tail measurement, not demonstrated estimator performance or total incident-probe resource requirements. For this impulse-response shape, the retained tail contains only $0.17\%$ of the regular ring-down energy at $r=30$ and $5.65\%$ at $r=100$ over $0\le Jt\le4.8$; the prompt scattering term is excluded. The quoted tail SNR therefore does not compare total measurement resources across bandwidths. Local nonlinear least-squares simulations with 200 independent noise realizations per configuration give a relative RMS error of $9.5\%$ at $r=30$ and $10.5\%$ at $r=100$ for the joint fits at their predicted $10\%$ thresholds. These simulations use nearby calibrated initial guesses and do not establish global identifiability or robustness to drift and colored noise (Appendix~\ref{app:ringdown}). These single-port estimates indicate that pole extraction requires extensive averaging and careful calibration; other ports or initial states may be more favorable. The EP displacement is $2\pi\times53$~kHz in detuning. Testing the $r^{-1/2}$ law along the path of this paper requires varying $\kappa_a$ by orders of magnitude at fixed $g^2/\kappa_a$, which demands tunable couplers without parasitic frequency shifts and is challenging. A test that avoids this path compares, at each fixed configuration, the measured $\Delta$ with the parameter-free prediction of Theorem~\ref{thm:unfold}, or with the exact $F_r$, computed from independently calibrated $B$, $V$, and $\kappa_a$. Tuning $\kappa_a$ at fixed $g$ then changes $S$ and the Markovian EP, which must be retuned at each step. The measured linewidth of a refrigerator-damped resonator may include dephasing~\cite{Partanen2019}, so its energy decay rate must be calibrated separately. The individual ingredients of this proposal have been demonstrated separately, and non-Markovian EPs have been observed in a related circuit~\cite{ZhangPRL2025}, but we are not aware of a device that combines them in the required configuration; whether this operating point can be reached remains to be established experimentally.
++\textit{Superconducting circuits.} Reference~\cite{Partanen2019} demonstrated a microwave resonator whose damping is tunable over about two orders of magnitude by a quantum-circuit refrigerator, capacitively coupled with $g/2\pi=7.2$~MHz to a second resonator of linewidth $2\pi\times(190$--$260)$~kHz. Our proposal requires three resonators instead: two system resonators and one damped auxiliary resonator. With $\kappa_a/2\pi=100$~MHz and $J/2\pi=1$~MHz, E1 gives $r=100$ and requires $g_{1,2}/2\pi=5$~MHz, as well as engineered local energy decay rates of $6$ and $2$~MHz on the system resonators. The predicted splitting at the nominal EP is $2\pi\times0.50$~MHz, about $0.2$ of the common pole decay rate. It may be inferred from calibrated complex spectra or from transient data; the pole separation alone does not imply two resolved spectral peaks. As an estimate of the demands, consider the port-1 impulse response of the full model at the nominal EP of E1. Near an EP its slow part is exactly $e^{-i\bar zt}\big[a\cos(\sqrt\Delta t/2)+b\sin(\sqrt\Delta t/2)/(\sqrt\Delta/2)\big]$, with $\bar z=(z_++z_-)/2$ and complex $\Delta$; both functions are even in $\sqrt\Delta$ and hence analytic in $\Delta$ ($\Delta=-0.111-0.218i$ at $r=100$). We restrict both the fit and the Fisher-information integral to $40/r\le Jt\le4.8$, after the fast auxiliary transient. On this window the two-pole form agrees with the full signal to relative root-mean-square error below $5\times10^{-9}$ for $r=30,100$. For circular complex white noise with covariance $\langle\xi(t)\xi^*(t')\rangle=N\delta(t-t')$, define the integrated signal-to-noise ratio as $\int|s(t)|^2dt/N$ over the retained window. The local Cram\'er--Rao bound for $[\operatorname{Var}(\operatorname{Re}\Delta)+\operatorname{Var}(\operatorname{Im}\Delta)]^{1/2}/|\Delta|=10\%$ requires about $54$~dB at $r=100$ and $36$~dB at $r=30$ if $\bar z$, $a$, and $b$ are known, and $80$~dB and $75$~dB if their real and imaginary parts are fitted jointly. These are conditional lower bounds for the specified tail measurement, not demonstrated estimator performance or total incident-probe resource requirements. For this impulse-response shape, the retained tail contains only $0.17\%$ of the regular ring-down energy at $r=30$ and $5.65\%$ at $r=100$ over $0\le Jt\le4.8$; the prompt scattering term is excluded. The quoted tail SNR therefore does not compare total measurement resources across bandwidths. Local nonlinear least-squares simulations with 200 independent noise realizations per configuration give a relative RMS error of $9.5\%$ at $r=30$ and $10.5\%$ at $r=100$ for the joint fits at their predicted $10\%$ thresholds. These simulations use nearby calibrated initial guesses and do not establish global identifiability or robustness to drift and colored noise (Appendix~\ref{app:ringdown}). These single-port estimates indicate that pole extraction requires extensive averaging and careful calibration; other ports or initial states may be more favorable. The EP displacement is $2\pi\times53$~kHz in detuning. Testing the $r^{-1/2}$ law along the path of this paper requires varying $\kappa_a$ by orders of magnitude at fixed $g^2/\kappa_a$, which demands tunable couplers without parasitic frequency shifts and is challenging. A test that avoids this path compares, at each fixed configuration, the measured $\Delta$ with the parameter-free prediction of Theorem~\ref{thm:unfold}, or with the exact $F_r$, computed from independently calibrated $B$, $V$, and $\kappa_a$. Tuning $\kappa_a$ at fixed $g$ then changes $S$ and the Markovian EP, which must be retuned at each step. The measured linewidth of a refrigerator-damped resonator may include dephasing~\cite{Partanen2019}, so its energy decay rate must be calibrated separately. For the proposed test, one must also characterize the system-mode phase-noise rates, Kerr coefficients, and background occupation. Spectra should be compared across probe powers and extrapolated to the vacuum linear-response regime where accessible. A small power shift relative to the linewidth alone is insufficient to certify the much smaller memory-induced discriminant; its power dependence must be below the target splitting error. Accumulating signal by repeated low-occupation measurements is compatible with this check, whereas increasing instantaneous probe power can change the model being tested. The individual ingredients of this proposal have been demonstrated separately, and non-Markovian EPs have been observed in a related circuit~\cite{ZhangPRL2025}, but we are not aware of a device that combines them in the required configuration; whether this operating point can be reached remains to be established experimentally.
+ 
+ \textit{Cavity magnonics.} In dissipatively coupled cavity magnonics~\cite{Harder2018} the cavity has loaded damping $\beta_L=8.49\times10^{-3}$ at $\omega_c/2\pi=13.205$~GHz, that is, an energy linewidth $2\beta_L\omega_c/2\pi\approx224$~MHz in our convention. The reported couplings describe magnon--photon coupling in a different geometry, so a concrete three-mode design would be needed for a quantitative mapping. As a scale estimate only, a coherent coupling $g/2\pi=17$~MHz to such a cavity would give $J/2\pi\approx5.2$~MHz and $r\approx43$, where the asymptotic formula underestimates the exact splitting by $11\%$ and the exact reduction~\eqref{eq:riccati} should be used.
+ 
+@@ -362,7 +362,7 @@
+ 
+ A finite-bandwidth reservoir carries three layers of information about an EP. The zeroth memory moment $S$ fixes the Markovian generator and the EP location. The first moment $T$ decides, through the single number $\tr(NT)$, whether the EP unfolds as $r^{-1/2}$. Higher moments always enter $\Delta_2$ but control the leading behavior only when $\tr(NT)=0$. Because $\tr(NT)$ is basis independent and, for a single correlation time, fixed by $A_0$ and $S$, statements such as ``common reservoirs destroy the EP while independent ones preserve it'' do not hold in general; the decisive property is the anisotropy of the memory relative to the EP eigenvector structure. For applications, the square-root responsivity of an EP survives a finite bandwidth after an $O(r^{-1})$ recalibration of the operating point, the QFI rate for a Hamiltonian parameter, with a coherent probe, vacuum or equal-occupation thermal inputs, and a fixed positive damping bound, does not diverge at the EP and depends on the bandwidth only at $O(r^{-1})$, and the contraction $\tr(NT)$ can be inferred from the leading pole splitting or restored-EP displacement when the remaining parameters are calibrated and the relevant poles are observable. This does not reconstruct the full memory matrix, as the isospectral E3 example shows.
+ 
+-Our analysis covers second-order EPs and reservoirs that are sums of Lorentzians, in the large-bandwidth regime $r\gg\|B\|,\|V\|^2$. The leading criterion holds for any number of system modes, and the pole and response statements are temperature independent for linear bosonic reservoirs. The results also cover detuned auxiliary modes [Eq.~\eqref{eq:kappadetuned}], vanishing local loss as long as $D+S\succ0$, and unequal temperatures of the system and auxiliary channels [Eq.~\eqref{eq:fdisp}]. We have not treated higher-order EPs, reservoirs with power-law memory and a divergent first moment, counter-rotating effects beyond the illustrative fixed-damping model of Appendix~\ref{app:cr}, non-white dephasing and Kerr nonlinearities, active or nonreciprocal sensors, or nonclassical probes, and the implementation parameters of Sec.~\ref{sec:platforms} remain to be tested experimentally. Adiabatic elimination near EPs in coupled waveguides was studied in Ref.~\cite{Sharaf2018}.
++Our analysis covers second-order EPs and reservoirs that are sums of Lorentzians, in the large-bandwidth regime $r\gg\|B\|,\|V\|^2$. The leading criterion holds for any number of system modes, and the pole and response statements are temperature independent for linear bosonic reservoirs. The results also cover detuned auxiliary modes [Eq.~\eqref{eq:kappadetuned}], vanishing local loss as long as $D+S\succ0$, and unequal temperatures of the system and auxiliary channels [Eq.~\eqref{eq:fdisp}]. Appendixes~\ref{app:cr} and \ref{app:nonlinear} bound the residual counter-rotating response in a fixed-damping model, establish the white-dephasing first-moment replacement, and test Kerr mean response with explicit occupation and cutoff checks. These results do not extend the QFI theorem to Kerr or dephasing noise. We have not treated higher-order EPs, reservoirs with a divergent first memory moment, device-specific dressed dissipation beyond the RWA, general colored phase noise in a coupled system, nonlinear quantum sensing, active or nonreciprocal sensors, or nonclassical probes, and the implementation parameters of Sec.~\ref{sec:platforms} remain to be tested experimentally. Adiabatic elimination near EPs in coupled waveguides was studied in Ref.~\cite{Sharaf2018}.
+ 
+ \begin{acknowledgments}
+ [Acknowledgments and funding.] 
+@@ -424,6 +424,67 @@
+  +O\!\left(\frac{\|C\|^2(\|A_r\|+|z-\omega_0|)}{\omega_0^2}\right).
+ \end{equation}
+ In E1, with $g_1=g_2=g$, the system correction is $-g^2(\mathbb 1+\sigma_x)/(2\omega_0)$, while the auxiliary frequency shifts by $-g^2/\omega_0$. The system correction contains a common frequency shift and a change in coherent coupling, rather than a first-order differential detuning. For $r=100$ and $\omega_0/J=5000$, solving the EP condition of $\mathcal A$ changes the restored RWA controls by $(\delta d,\delta\eta)=(2.30\times10^{-5},-2.47\times10^{-3})$. These numbers are specific to this coupling and damping model. The discriminant error of the static approximation decreases by a factor close to four when $\omega_0$ doubles at fixed $r$, as expected for the displayed remainder. This doubled model is used only to test mean-amplitude calibration, not to extend the passive-scattering QFI result to counter-rotating dynamics.
++
++There is also a quantitative remainder bound within this specified model. Let $z=\omega_0+\omega$, $|\omega|\le Z$, $a=Z+\|A_r\|_2<2\omega_0$, and $A_{\rm stat}=A_r-C^2/(2\omega_0)$. The exact positive-frequency generator differs from the static one by
++\begin{equation}
++\begin{aligned}
++ E(z)&=-C(z+\bar A)^{-1}C+\frac{C^2}{2\omega_0},\\
++ \|E(z)\|_2&\le\eta_{\rm cr}\equiv
++ \frac{\|C\|_2^2a}{2\omega_0(2\omega_0-a)}.
++\end{aligned}
++ \label{eq:crbound}
++\end{equation}
++This follows from the Neumann bound for $(2\omega_0\mathbb 1+\omega\mathbb 1+\bar A_r)^{-1}$. If the amplitude-loss matrix of $A_{\rm stat}$ is bounded below by $d_*\mathbb 1$ and $\eta_{\rm cr}<d_*$, the responses $\chi_{\rm cr}=[z-A+C(z+\bar A)^{-1}C]^{-1}$ and $\chi_{\rm stat}=[\omega-A_{\rm stat}]^{-1}$ obey the band-uniform bound $\|\chi_{\rm cr}-\chi_{\rm stat}\|_2\le\eta_{\rm cr}/[d_*(d_*-\eta_{\rm cr})]$. These response matrices act on the three-mode annihilation sector, and their system blocks inherit the same bound. This comparison includes calibration of the whole static frequency and coupling matrix, not just an EP-control adjustment. For E1, $r=100$, $\omega_0/J=5000$, $Z/J=10$ and $d_*/J=1$, $\eta_{\rm cr}/J=3.07\times10^{-5}$; a 201-point band scan gives a largest response difference $4.37\times10^{-6}/J$, below the analytic bound $3.07\times10^{-5}/J$. The scan checks the bound numerically; it does not establish the supremum independently. Repeating the calculation at $r=30,300$ also satisfies the bound and yields stable doubled matrices.
++
++These statements condition on fixed local Markov damping. Outside the RWA, deriving the jump operators and noise spectra in a dressed rather than bare basis is a separate physical step~\cite{Beaudoin2011}. The bound does not control errors in that dissipator or certify a non-RWA quantum-output noise model.
++
++\subsection{Kerr response and phase noise}\label{app:nonlinear}
++
++To separate amplitude damping from phase noise, consider the explicit RWA master equation
++\begin{equation}
++\begin{aligned}
++ \dot\rho={}&-i[H_{\rm quad}+H_K+H_f,\rho]\\
++ &+\sum_j2D_{jj}\mathcal D[\hat a_j]\rho
++ +\sum_\ell r\rho_\ell\mathcal D[\hat c_\ell]\rho\\
++ &+\sum_j2\gamma_{\phi,j}\mathcal D[\hat n_j]\rho,
++\end{aligned}
++ \label{eq:extendedmaster}
++\end{equation}
++where $\mathcal D[L]\rho=L\rho L\dg-\{L\dg L,\rho\}/2$, $\hat n_j=\hat a_j\dg\hat a_j$, $H_K=\sum_jK_j\hat n_j(\hat n_j-1)/2$, and $H_f=i(f\hat a_p\dg-f^*\hat a_p)$. The quadratic Hamiltonian $H_{\rm quad}$ contains $h$ and the system--auxiliary couplings of Eq.~\eqref{eq:model}. With the port convention of Sec.~\ref{sec:sensing}, the drive amplitude is $f=\sqrt{2\kappa_p}\,\alpha_{\rm in}$, where $|\alpha_{\rm in}|^2$ is the incident photon flux. Equation~\eqref{eq:extendedmaster} assumes vacuum amplitude-loss channels; thermal channels are added explicitly in the single-mode check below. For $\alpha_j=\langle\hat a_j\rangle$ its exact first-moment equation is
++\begin{equation}
++\begin{aligned}
++ i\dot{\boldsymbol\alpha}
++ &=[h-i(D+\Phi)]\boldsymbol\alpha+\sqrt r\,V\langle\hat c\rangle\\
++ &\quad+\boldsymbol k+if e_p,\\
++ k_j&=K_j\langle\hat a_j\dg\hat a_j\hat a_j\rangle.
++\end{aligned}
++ \label{eq:kerrmean}
++\end{equation}
++With $K_j=0$, white phase noise therefore changes the amplitude generator through $D+\Phi$ exactly, not through an additional energy-loss channel. For example, the Markov EP of E1 moves from $\eta=1$ to $\eta=1-(\gamma_{\phi,1}-\gamma_{\phi,2})/2$, with $d=-1$ unchanged; finite-bandwidth restoration must then use the new generator. This does not identify its amplitude EP with a Liouvillian EP.
++
++When $K_j\neq0$, Eq.~\eqref{eq:kerrmean} generally does not close. For vacuum reservoirs and an infinitesimal coherent probe, the linear susceptibility samples vacuum--one-excitation coherences, on which $H_K$ vanishes exactly. The linear-response amplitude poles thus retain the quadratic result, including calibrated white dephasing. At finite occupation, a separate mean-field factorization $k_j\simeq K_j|\alpha_j|^2\alpha_j$ gives a tangent equation containing both $2K_j|\alpha_j|^2\delta\alpha_j$ and $K_j\alpha_j^2\delta\alpha_j^*$. Its doubled tangent matrix is not the passive generator used in Theorem~\ref{thm:unfold}, and this factorization is not a general quantum justification. For generic matrix directions with system scales of order $J$, an uncalibrated shift of order $|K_j|n_j$ can mask an $O(J^2/r)$ squared splitting even if it is small compared with the linewidth. The scale $|K_j|n_j/J\ll r^{-1}$, or $\ll r^{-2}$ when a nonzero second-order discriminant leads, is an error-budget guide rather than a sufficient theorem for nonlinear sensing.
++
++We check finite-occupation effects by solving Eq.~\eqref{eq:extendedmaster} in a truncated total-excitation Fock space, without mean-field factorization. At the nominal E1 controls with $r=30$, $K_1=K_2=J$ and no phase noise, the relative error of the steady amplitude vector against the quadratic prediction is $2.07\times10^{-5}$, $2.30\times10^{-4}$ and $2.07\times10^{-3}$ for $f/J=0.03,0.1,0.3$, consistent with a correction quadratic in the drive. With $(\gamma_{\phi,1},\gamma_{\phi,2})/J=(0.1,0.2)$, comparison with the appropriately dephased quadratic model gives $1.86\times10^{-5}$, $2.07\times10^{-4}$ and $1.86\times10^{-3}$. These checks use the nominal controls, not a claim of a restored nonlinear EP. Raising the total-excitation cutoff from three to four at the strongest drive changes the amplitude vector by less than $6\times10^{-7}$ relative; positivity, trace and stationary residuals are checked. The strongest-drive checks with $K_1=K_2=-J$ give errors of about $2.07\times10^{-3}$ without phase noise and $1.82\times10^{-3}$ with the specified phase noise; their cutoff changes are below $4\times10^{-7}$. Agreement at this one probe frequency is not a validation of nonlinear pole locations or QFI.
++
++Weak probing does not remove a populated thermal Kerr background. In a specified flat-rate thermal Lindblad model, a single resonant mode with $K/J=1$, amplitude damping $\kappa/J=1$, thermal occupation $n_{\rm th}=0.2$ and jumps $\sqrt{2\kappa(n_{\rm th}+1)}\,\hat a$, $\sqrt{2\kappa n_{\rm th}}\,\hat a\dg$ has $\alpha/f\simeq(0.819762-0.248234i)/J$ at $f/J=10^{-3}$ and $5\times10^{-4}$, whereas its quadratic value is $1/J$. The difference remains about $31\%$ in complex-response norm. Increasing its Fock cutoff from 14 to 18 changes this susceptibility by less than $4\times10^{-12}/J$. Background occupation and Kerr shifts must therefore be calibrated even in a weak-probe experiment.
++
++Phase noise also changes the state statistics independently of the first moments. For a single resonant linear mode with amplitude damping $\kappa$, phase rate $\gamma_\phi$, vacuum loss input and drive $f$, Eq.~\eqref{eq:extendedmaster} gives
++\begin{equation}
++ \alpha=\frac{f}{\kappa+\gamma_\phi},\qquad
++ \langle n\rangle=\frac{|f|^2}{\kappa(\kappa+\gamma_\phi)},\qquad
++ \frac{\langle n\rangle-|\alpha|^2}{|\alpha|^2}
++ =\frac{\gamma_\phi}{\kappa}.
++ \label{eq:phaseincoherent}
++\end{equation}
++At $f/J=0.2$, $\kappa/J=1$, $\gamma_\phi/J=0.3$, the master equation yields $\alpha=0.153846$, $\langle n\rangle=0.0307692$ and an incoherent population $0.00710059$. Replacing phase noise by amplitude loss would reproduce $\alpha$ but incorrectly predict a coherent state. Equation~\eqref{eq:phaseincoherent} quantifies a state-moment difference, not a QFI correction; computing sensing precision with phase noise requires the actual output correlations or state.
++
++Finally, a constant $\Phi$ is a white-noise assumption. For a free mode with stationary, zero-mean classical Gaussian frequency noise of covariance $(\gamma_\phi/\tau_\phi)e^{-|t|/\tau_\phi}$, averaging the random phase gives
++\begin{equation}
++ \langle a(t)\rangle=a(0)
++ e^{-\kappa t-\gamma_\phi[t-\tau_\phi(1-e^{-t/\tau_\phi})]},
++ \label{eq:coloredphase}
++\end{equation}
++which approaches $a(0)e^{-(\kappa+\gamma_\phi)t}$ as $\tau_\phi\to0$. Its relative difference from that white model is bounded by $e^{\gamma_\phi\tau_\phi}-1$. This scalar commuting-noise example identifies the role of the correlation time; it is not a bound for independently fluctuating frequencies in the coupled device. Such colored noise can require a different memory model and is outside the amplitude and QFI theorems proved here.
+ 
+ \subsection{Local statistical validation of pole extraction}\label{app:ringdown}
+ 
+@@ -522,7 +583,7 @@
+ 
+ Slow poles are zeros of $F_r(z)=\det[z-B-\Sigma_r(z)]$, which involves only $O(1)$ quantities. They are found by Newton iteration started from Theorem~\ref{thm:unfold}. A root is accepted only if the step falls below $\max(10^{-13}|z|,10\epsilon_F/|F_r'|)$ within the iteration limit, where $\epsilon_F\approx10^{-15}$ is the round-off error of $F_r$, and if $|F_r|\le10^{-10}$. The second root is obtained by deflation and then polished on the undeflated $F_r$ with the same test. Root pairs whose implied splitting is below $10^{-7}$ are reported as unresolved at working precision; this does not certify an exact double root (E2 with $\alpha=1+10^{-10}$ at $r=10^6$ has a genuine splitting of $3\times10^{-8}$), and exact degeneracy is asserted only where it is proved (E2 with $\alpha=1$). All roots were cross-checked against eigenvalues of the full matrix~\eqref{eq:model} for $r\le10^4$; the deviation is below $10^{-11}$ for E1 and E2 ($\alpha=2$) and $4\times10^{-9}$ for E3, consistent with the conditioning of nearly defective eigenvalues. Restored EPs solve $F_r=F_r'=0$ and are confirmed by a single vanishing singular value of $A_r-z^*$.
+ 
+-The identities in the proof of Theorem~\ref{thm:unfold}, the coefficients $A_1$, $A_2$, and $\Delta_2$ for E1--E3, the exact degeneracy of E2 with $\alpha=1$ through $O(\eps^6)$, and the coefficients in Eq.~\eqref{eq:dstar} were verified in exact rational arithmetic. The constant $C=10.548934556\ldots$ for E1 was evaluated from its closed form with rigorous rational bounds. The response supremum was computed on $|\omega|\le30$ and made global with the tail bound of Appendix~\ref{app:proofs}. Equation~\eqref{eq:fisher} and the unitarity of $S$ were checked against the full $(2+m)$-mode scattering matrix to a relative precision of $10^{-8}$. For a passive three-mode example, Eq.~\eqref{eq:nmode} agrees with the full model to $3\times10^{-5}$ at $r=10^6$. The code (Python with NumPy and Matplotlib) registers 208 checks with explicit tolerances and stops with an error if any fails. Five additional regression tests check the exact-EP limits, analytic derivatives, noiseless fitting, and the counter-rotating expansion; the local Monte Carlo and calibration calculations are described in Appendixes~\ref{app:ringdown} and \ref{app:cr}. The extensions in Sec.~\ref{sec:model} and Sec.~\ref{sec:sensing} were checked against the full model: Eq.~\eqref{eq:kappadetuned} for a common detuning and for unequal detunings (relative error below $2\times10^{-3}$ at $r=10^5$), the bound without local loss for $r\ge r_0$, and Eq.~\eqref{eq:fdisp} against the full scattering matrix with unequal occupations (relative precision $5\times10^{-9}$). In addition, 59 statements were formalized in Lean~4 with Mathlib and checked by the Lean kernel, without unproved steps and with only the standard axioms. They comprise Lemma~\ref{lem:q}; the expansion of $q(\Aeff)$ in Theorem~\ref{thm:unfold}, including Eqs.~\eqref{eq:delta2} and \eqref{eq:zerocontraction}; the Riccati fixed-point form and the coefficients in Eq.~\eqref{eq:aeff} for arbitrary $n$ and $m$; the block triangularization of Sec.~\ref{sec:criterion} and the resulting factorization of $\det(z-A_r)$; Corollary~\ref{cor:uniform} and its counterexample; the spectral symmetry and the reality of $\Delta$ in Proposition~\ref{prop:sym}; the exact values for E1 and E3; the first- and second-order restoration coefficients in Eq.~\eqref{eq:dstar}, through $O(\eps^2)$ of the second-order effective generator; the four estimates in the proof of Eq.~\eqref{eq:respbound}; the matrix identities in the proof of Proposition~\ref{prop:noise}, including those for unequal temperatures; and the first-order coefficient with detuned auxiliary modes. Not formalized are the existence and analyticity of $X(\eps)$, the continuity argument that isolates the slow pair, the uniform estimates of Proposition~\ref{prop:cross}, Proposition~\ref{prop:sense}, the final assembly of the bounds~\eqref{eq:respbound} and \eqref{eq:fisherbound}, and the quantum-information facts used in Proposition~\ref{prop:noise}.
++The identities in the proof of Theorem~\ref{thm:unfold}, the coefficients $A_1$, $A_2$, and $\Delta_2$ for E1--E3, the exact degeneracy of E2 with $\alpha=1$ through $O(\eps^6)$, and the coefficients in Eq.~\eqref{eq:dstar} were verified in exact rational arithmetic. The constant $C=10.548934556\ldots$ for E1 was evaluated from its closed form with rigorous rational bounds. The response supremum was computed on $|\omega|\le30$ and made global with the tail bound of Appendix~\ref{app:proofs}. Equation~\eqref{eq:fisher} and the unitarity of $S$ were checked against the full $(2+m)$-mode scattering matrix to a relative precision of $10^{-8}$. For a passive three-mode example, Eq.~\eqref{eq:nmode} agrees with the full model to $3\times10^{-5}$ at $r=10^6$. The code (Python with NumPy and Matplotlib) registers 208 checks with explicit tolerances and stops with an error if any fails. Five additional regression tests check the exact-EP limits, analytic derivatives, noiseless fitting, and the counter-rotating expansion; five further tests check the physical-correction models in Appendixes~\ref{app:cr} and \ref{app:nonlinear}; the local Monte Carlo and calibration calculations are described in Appendixes~\ref{app:ringdown} and \ref{app:cr}. The extensions in Sec.~\ref{sec:model} and Sec.~\ref{sec:sensing} were checked against the full model: Eq.~\eqref{eq:kappadetuned} for a common detuning and for unequal detunings (relative error below $2\times10^{-3}$ at $r=10^5$), the bound without local loss for $r\ge r_0$, and Eq.~\eqref{eq:fdisp} against the full scattering matrix with unequal occupations (relative precision $5\times10^{-9}$). In addition, 59 statements were formalized in Lean~4 with Mathlib and checked by the Lean kernel, without unproved steps and with only the standard axioms. They comprise Lemma~\ref{lem:q}; the expansion of $q(\Aeff)$ in Theorem~\ref{thm:unfold}, including Eqs.~\eqref{eq:delta2} and \eqref{eq:zerocontraction}; the Riccati fixed-point form and the coefficients in Eq.~\eqref{eq:aeff} for arbitrary $n$ and $m$; the block triangularization of Sec.~\ref{sec:criterion} and the resulting factorization of $\det(z-A_r)$; Corollary~\ref{cor:uniform} and its counterexample; the spectral symmetry and the reality of $\Delta$ in Proposition~\ref{prop:sym}; the exact values for E1 and E3; the first- and second-order restoration coefficients in Eq.~\eqref{eq:dstar}, through $O(\eps^2)$ of the second-order effective generator; the four estimates in the proof of Eq.~\eqref{eq:respbound}; the matrix identities in the proof of Proposition~\ref{prop:noise}, including those for unequal temperatures; and the first-order coefficient with detuned auxiliary modes. Not formalized are the existence and analyticity of $X(\eps)$, the continuity argument that isolates the slow pair, the uniform estimates of Proposition~\ref{prop:cross}, Proposition~\ref{prop:sense}, the final assembly of the bounds~\eqref{eq:respbound} and \eqref{eq:fisherbound}, and the quantum-information facts used in Proposition~\ref{prop:noise}.
+ 
+ \bibliography{refs}
+ 
+--- before/refs.bib
++++ after/refs.bib
+@@ -167,3 +167,9 @@
+   author = {Harder, M. and Yang, Y. and Yao, B. M. and Yu, C. H. and Rao, J. W. and Gui, Y. S. and Stamps, R. L. and Hu, C.-M.},
+   title = {Level attraction due to dissipative magnon-photon coupling},
+   journal = {Phys. Rev. Lett.}, volume = {121}, pages = {137203}, year = {2018}}
++
++@article{Beaudoin2011,
++  author = {Beaudoin, F{\'e}lix and Gambetta, Jay M. and Blais, A.},
++  title = {Dissipation and ultrastrong coupling in circuit {QED}},
++  journal = {Phys. Rev. A}, volume = {84}, pages = {043832}, year = {2011},
++  doi = {10.1103/PhysRevA.84.043832}}
+--- /dev/null
++++ after/code/physical_effects.py
+@@ -0,0 +1,168 @@
++"""Specified-model validity checks for counter-rotation, Kerr response and dephasing.
++All frequencies/rates are in J units. Quantum checks use a total-excitation cutoff,
++not a factorized mean-field closure; stationarity, positivity and cutoff convergence
++are checked explicitly. The non-RWA bath is a fixed local-damping model only.
++"""
++import itertools
++import json
++from pathlib import Path
++import numpy as np
++from fbep import common_aux
++from counterrotating_validation import matrix as cr_matrix
++
++
++def annihilators(modes,cutoff):
++    states=sorted((x for x in itertools.product(range(cutoff+1),repeat=modes) if sum(x)<=cutoff),key=lambda x:(sum(x),x))
++    index={x:i for i,x in enumerate(states)};ops=[]
++    for j in range(modes):
++        a=np.zeros((len(states),len(states)),complex)
++        for col,x in enumerate(states):
++            if x[j]:
++                y=list(x);y[j]-=1;a[index[tuple(y)],col]=np.sqrt(x[j])
++        ops.append(a)
++    return ops
++
++
++def stationary(H,jumps):
++    d=len(H);I=np.eye(d)
++    L=-1j*(np.kron(I,H)-np.kron(H.T,I))
++    for c in jumps:
++        cdc=c.conj().T@c
++        L+=np.kron(c.conj(),c)-.5*np.kron(I,cdc)-.5*np.kron(cdc.T,I)
++    M=L.copy();M[0]=I.ravel(order='F');rhs=np.zeros(d*d,complex);rhs[0]=1
++    rho=np.linalg.solve(M,rhs).reshape((d,d),order='F')
++    herm_error=float(np.linalg.norm(rho-rho.conj().T));rho=(rho+rho.conj().T)/2
++    trace_error=float(abs(np.trace(rho)-1));residual=float(np.linalg.norm(L@rho.ravel(order='F')))
++    minimum=float(np.linalg.eigvalsh(rho)[0])
++    assert max(herm_error,trace_error,residual)<1e-8 and minimum>-1e-9
++    return rho,{'dimension':d,'trace_error':trace_error,'stationary_residual':residual,'min_eigenvalue':minimum}
++
++
++def single_mode(K,f,kappa,phi,thermal,cutoff):
++    a=annihilators(1,cutoff)[0];n=a.conj().T@a
++    H=K/2*n@(n-np.eye(len(n)))+1j*f*(a.conj().T-a)
++    jumps=[np.sqrt(2*kappa*(thermal+1))*a]
++    if thermal:jumps.append(np.sqrt(2*kappa*thermal)*a.conj().T)
++    if phi:jumps.append(np.sqrt(2*phi)*n)
++    rho,checks=stationary(H,jumps)
++    return {'alpha':np.trace(a@rho),'n':float(np.trace(n@rho).real),'checks':checks}
++
++
++def three_mode(r,f,K,phi,cutoff):
++    model=common_aux();A=model.full(r);h=(A+A.conj().T)/2
++    aa=annihilators(3,cutoff);nn=[a.conj().T@a for a in aa];d=len(aa[0])
++    H=sum(h[i,j]*(aa[i].conj().T@aa[j]) for i in range(3) for j in range(3))
++    for j in range(2):H+=K[j]/2*nn[j]@(nn[j]-np.eye(d))
++    H+=1j*f*(aa[0].conj().T-aa[0])
++    jumps=[np.sqrt(2*rate)*a for rate,a in zip([3.,1.,r/2],aa)]
++    jumps.extend(np.sqrt(2*phi[j])*nn[j] for j in range(2) if phi[j])
++    rho,checks=stationary(H,jumps)
++    alpha=np.array([np.trace(a@rho) for a in aa]);occ=np.array([np.trace(n@rho).real for n in nn])
++    effective=A-1j*np.diag([*phi,0.]);linear=-1j*np.linalg.solve(effective,np.array([f,0.,0.]))
++    return {'alpha':alpha,'occupation':occ,'relative_mean_error':float(np.linalg.norm(alpha-linear)/np.linalg.norm(linear)),
++        'checks':checks}
++
++
++def counterrotating_check(r,w0,Z=10.):
++    A=common_aux().full(r);C=np.zeros((3,3));C[:2,2]=np.sqrt(r)/2;C[2,:2]=np.sqrt(r)/2
++    a=Z+np.linalg.norm(A,2);assert a<2*w0
++    bound=np.linalg.norm(C,2)**2*a/(2*w0*(2*w0-a))
++    BdG=cr_matrix(r,w0);As=A-C@C/(2*w0);errs=[];response=[];inverse_bounds=[]
++    for w in np.linspace(-Z,Z,201):
++        z=w0+w;negative=np.linalg.inv((2*w0+w)*np.eye(3)+A.conj())
++        remainder=-C@negative@C+C@C/(2*w0)
++        errs.append(np.linalg.norm(remainder,2))
++        G=np.linalg.inv(z*np.eye(6)-BdG)[:3,:3]
++        Gs=np.linalg.inv(w*np.eye(3)-As)
++        response.append(np.linalg.norm(G-Gs,2))
++        inverse_bounds.append(np.linalg.norm(G,2)*np.linalg.norm(remainder,2)*np.linalg.norm(Gs,2))
++    assert max(errs)<=bound*(1+1e-10)
++    assert max(response)<=max(inverse_bounds)*(1+1e-6)+1e-11
++    dmin=min(3.,1.,r/2);assert bound<dmin
++    uniform_response_bound=bound/(dmin*(dmin-bound))
++    assert max(response)<=uniform_response_bound*(1+1e-10)
++    return {'r':r,'omega0_over_J':w0,'band_halfwidth_J':Z,'remainder_bound':float(bound),
++        'max_remainder_norm':float(max(errs)),'max_response_error':float(max(response)),'uniform_band_response_bound':float(uniform_response_bound),
++        'max_pole_imaginary_part':float(np.max(np.linalg.eigvals(BdG).imag))}
++
++
++def colored_phase_envelope(t,kappa,gamma,tau):
++    # Covariance of frequency noise: (gamma/tau) exp(-|t|/tau).
++    return np.exp(-kappa*t-gamma*(t-tau*(-np.expm1(-t/tau))))
++
++
++def serial(x):
++    if isinstance(x,np.ndarray):return serial(x.tolist())
++    if isinstance(x,complex):return [float(x.real),float(x.imag)]
++    if isinstance(x,dict):return {k:serial(v) for k,v in x.items()}
++    if isinstance(x,(list,tuple)):return [serial(v) for v in x]
++    return x
++
++
++def validate():
++    out={}
++    out['counterrotation']=[counterrotating_check(r,5000) for r in [30.,100.,300.]]
++    phase=single_mode(0,.2,1,.3,0,12)
++    phase['incoherent_population']=phase['n']-abs(phase['alpha'])**2
++    phase['incoherent_over_coherent']=phase['incoherent_population']/abs(phase['alpha'])**2
++    np.testing.assert_allclose(phase['incoherent_over_coherent'],.3,atol=1e-8)
++    out['dephasing_single_mode']=phase
++    rows=[]
++    for phi in [[0.,0.],[.1,.2]]:
++        for f in [.03,.1,.3]:
++            q=three_mode(30.,f,[1.,1.],phi,3)
++            rows.append({'drive_f_over_J':f,'K_over_J':[1.,1.],'phase_rates_over_J':phi,**q})
++            print('Kerr/phase',f,phi,q['relative_mean_error'],flush=True)
++    # The closed first-moment prediction with K=0 must remain accurate with phase noise.
++    q=three_mode(30.,.1,[0.,0.],[.1,.2],3)
++    assert q['relative_mean_error']<1e-7
++    out['dephasing_three_mode_linear_check']=q
++    # Check the strongest driven vacuum case at a higher cutoff.
++    comparisons=[]
++    for phi in [[0.,0.],[.1,.2]]:
++        q3=next(x for x in rows if x['drive_f_over_J']==.3 and x['phase_rates_over_J']==phi)
++        q4=three_mode(30.,.3,[1.,1.],phi,4)
++        deviation=float(np.linalg.norm(q3['alpha']-q4['alpha'])/np.linalg.norm(q4['alpha']))
++        assert deviation<2e-6
++        comparisons.append({'phase_rates':phi,'relative_cutoff_3_to_4_difference':deviation,'cutoff4_checks':q4['checks']})
++    negative=[]
++    for phi in [[0.,0.],[.1,.2]]:
++        q3=three_mode(30.,.3,[-1.,-1.],phi,3)
++        q4=three_mode(30.,.3,[-1.,-1.],phi,4)
++        dev=float(np.linalg.norm(q3['alpha']-q4['alpha'])/np.linalg.norm(q4['alpha']))
++        assert dev<1e-6
++        negative.append({'phase_rates':phi,'relative_mean_error':q4['relative_mean_error'],
++                         'relative_cutoff_difference':dev,'cutoff4_checks':q4['checks']})
++    out['negative_Kerr_checks']=negative
++    out['driven_three_mode']=rows;out['cutoff_convergence']=comparisons
++    for phi in [[0.,0.],[.1,.2]]:
++        a=[x for x in rows if x['phase_rates_over_J']==phi]
++        ratio=a[0]['relative_mean_error']/a[1]['relative_mean_error']
++        assert abs(ratio/(.03/.1)**2-1)<.03
++    thermal=[]
++    for f in [.001,.0005]:
++        q=single_mode(1,f,1,0,.2,14)
++        thermal.append({'f':f,'alpha_over_f':q['alpha']/f,'n':q['n'],'checks':q['checks']})
++    assert abs(thermal[0]['alpha_over_f']-thermal[1]['alpha_over_f'])<1e-5
++    assert abs(thermal[0]['alpha_over_f']-1)>.05
++    higher=single_mode(1.,.0005,1.,0.,.2,18)
++    deviation=abs(higher['alpha']/.0005-thermal[-1]['alpha_over_f'])
++    assert deviation<1e-8
++    out['thermal_cutoff14_to_18_susceptibility_difference']=float(deviation)
++    out['thermal_Kerr_weak_probe']=thermal
++    times=np.linspace(0,4.,1001)
++    colored=[]
++    for tau in [.01,.1,1.]:
++        exact=colored_phase_envelope(times,1.,.2,tau)
++        white=np.exp(-1.2*times)
++        relative=float(np.max(abs(exact/white-1)))
++        assert relative<=np.expm1(.2*tau)*(1+1e-12)
++        colored.append({'gamma':.2,'tau':tau,'max_relative_white_model_error':relative,
++                        'free_mode_error_bound':float(np.expm1(.2*tau))})
++    out['colored_phase_free_mode']=colored
++    return serial(out)
++
++if __name__=='__main__':
++    out=validate()
++    (Path(__file__).resolve().parent.parent/'results/physical_effects.json').write_text(json.dumps(out,indent=2))
++    print('Physical-effects model checks passed.')
+--- /dev/null
++++ after/code/test_physical_effects.py
+@@ -0,0 +1,29 @@
++"""Regression checks for the specified physical corrections (NumPy only)."""
++import unittest
++import numpy as np
++import physical_effects as pe
++
++class PhysicalEffectsTests(unittest.TestCase):
++    def test_dephasing_mean_and_noise_are_distinct(self):
++        out=pe.single_mode(K=0.,f=.2,kappa=1.,phi=.3,thermal=0.,cutoff=12)
++        np.testing.assert_allclose(out['alpha'],.2/1.3,atol=1e-9)
++        self.assertAlmostEqual(out['n'],.2**2/1.3,places=9)
++        self.assertGreater(out['n']-abs(out['alpha'])**2,.007)
++    def test_kerr_annihilates_single_excitation_sector(self):
++        a=pe.annihilators(3,1);n=[x.conj().T@x for x in a]
++        H=sum(x@(x-np.eye(len(x)))/2 for x in n)
++        np.testing.assert_allclose(H,0,atol=1e-14)
++    def test_thermal_effect_survives_weak_probe_limit(self):
++        a=pe.single_mode(K=1.,f=.001,kappa=1.,phi=0.,thermal=.2,cutoff=14)
++        b=pe.single_mode(K=1.,f=.0005,kappa=1.,phi=0.,thermal=.2,cutoff=14)
++        self.assertLess(abs(a['alpha']/.001-b['alpha']/.0005),1e-5)
++        self.assertGreater(abs(a['alpha']/.001-1),.05)
++    def test_schur_remainder_bound(self):
++        row=pe.counterrotating_check(100,5000)
++        self.assertLessEqual(row['max_remainder_norm'],row['remainder_bound']*(1+1e-10))
++        self.assertLess(row['max_pole_imaginary_part'],0.)
++    def test_colored_phase_white_limit(self):
++        t=np.array([.01,.1,1.]);gamma=.2;tau=1e-6
++        np.testing.assert_allclose(pe.colored_phase_envelope(t,1.,gamma,tau),np.exp(-1.2*t),rtol=3e-7)
++
++if __name__=='__main__':unittest.main()

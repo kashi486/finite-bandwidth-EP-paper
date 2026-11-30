@@ -1,0 +1,22 @@
+Iteration 2 reproducibility (2026-11-29)
+
+Dependencies: Python 3, NumPy, Matplotlib for figure regeneration; a TeX installation with REVTeX for the manuscript. The three new validation files require NumPy only and do not require SciPy.
+From the source-package directory:
+  python3 code/test_round2.py
+  python3 code/ringdown_validation.py
+  python3 code/counterrotating_validation.py
+  python3 code/robustness.py
+  python3 code/proof_checks.py
+  python3 code/verify_all.py
+  python3 code/extensions.py
+  python3 code/noise_sensing.py
+  pdflatex paper.tex
+  bibtex paper
+  pdflatex paper.tex
+  pdflatex paper.tex
+
+The ringdown Monte Carlo uses seed 20261129 and runs 200 trials for each of 8 settings (1600 fits). It is a local initialization and circular-white-noise check, not a global-identifiability or total-photon-budget test. Retained-tail SNR is defined in the manuscript.
+The counter-rotating calculation assumes a specified coordinate-coupled auxiliary Hamiltonian and fixed local Markov damping. It checks mean-amplitude calibration only, not QFI in a non-RWA open-system model.
+
+Verification in this iteration: 208 existing numerical/algebraic checks and 5 new unittest cases passed. The local runtime lacked Matplotlib, so existing plotting blocks were omitted when running their numerical checks. Existing figure PDFs were retained, not regenerated. The new NumPy-only validation programs ran in full. Lean kernel verification and literature searches were not rerun in this iteration.
+The supplied manuscript remains a draft: author/affiliation/funding details need actual author information.

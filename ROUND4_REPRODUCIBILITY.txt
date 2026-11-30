@@ -1,0 +1,29 @@
+Iteration 4 reproducibility (2026-11-29)
+
+New numerical checks require Python 3 and NumPy only:
+  python3 code/test_physical_effects.py
+  python3 code/physical_effects.py
+
+Results are written to results/physical_effects.json. All rates are in J units. Counter-rotation uses the explicit coordinate-coupled auxiliary model of Appendix A, with fixed local damping. Kerr/phase calculations solve a finite Fock-space Lindblad equation. They do not use mean-field factorization. Occupation cutoffs are maximum total excitations (3 and 4 for three modes; 14 and 18 for the thermal single mode). Positivity, trace and stationary residuals are checked. The colored-phase example is a free scalar mode with commuting classical Gaussian frequency noise, not the full coupled device.
+
+Existing regression commands:
+  python3 code/test_round2.py
+  python3 code/identifiability_check.py
+  python3 code/proof_checks.py
+  python3 code/verify_all.py
+  python3 code/extensions.py
+  python3 code/noise_sensing.py
+  python3 code/robustness.py
+Existing plot-generating scripts additionally require Matplotlib. Plot generation was omitted in the local runtime; original figures were retained. Existing numerical checks were executed separately.
+
+To reproduce the unchanged local statistical experiment from iteration 2:
+  python3 code/ringdown_validation.py
+This experiment was not rerun in iteration 4.
+
+Manuscript build requires TeX, REVTeX4-2 and BibTeX:
+  pdflatex paper.tex
+  bibtex paper
+  pdflatex paper.tex
+  pdflatex paper.tex
+
+The calculations establish results within the specified models. They do not establish an experimentally calibrated Kerr coefficient, bath spectrum, total incident-photon budget, or full non-RWA/nonlinear/dephasing output-state QFI. No new Lean kernel proof is claimed.

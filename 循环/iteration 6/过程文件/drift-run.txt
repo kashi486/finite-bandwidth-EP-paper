@@ -1,0 +1,78 @@
+{
+  "example": {
+    "r": 100.0,
+    "N_tone_integrations": 60,
+    "tones_J": [
+      -2.0,
+      0.0,
+      2.0
+    ],
+    "photons_per_integration": 1000000.0,
+    "total_incident_photons": 60000000.0,
+    "flux_per_J": 0.01,
+    "detector_efficiency": 0.5,
+    "integration_time_J": 100000000.0,
+    "total_time_J": 6000000000.0,
+    "total_time_seconds_if_J_over_2pi_1MHz": 954.9296585513721,
+    "assumed_sigma_d": 0.005,
+    "assumed_sigma_eta": 0.0025,
+    "assumed_OU_tau_J": 10000000.0,
+    "read_quadrature_std": 0.001,
+    "averaged_drift_variance_factor": 0.18000090799859525,
+    "whitened_design_rank": 3,
+    "fit_constant_gain_and_phase": false,
+    "assumed_sigma_gain": 0.0,
+    "assumed_sigma_phase_rad": 0.0,
+    "fit_constant_reservoir_loss_scale": false,
+    "assumed_sigma_reservoir_scale": 0.0,
+    "whitened_design_condition": 3.670353786175587,
+    "epsilon_std": 0.0003287218728637725,
+    "epsilon_relative_std": 0.03287218728637725,
+    "effective_epsilon_information": 9254283.393965177
+  },
+  "Monte_Carlo_ratio": 1.0196467580556257,
+  "nonlinear": [
+    {
+      "true_shift": [
+        0.0,
+        0.005,
+        0.0
+      ],
+      "noiseless_local_GLS_shift": [
+        9.911075614296163e-07,
+        0.005000443828274061,
+        -2.35856609620143e-06
+      ],
+      "epsilon_bias_over_nominal_epsilon": 9.911075614296163e-05,
+      "relative_linearization_remainder": 0.0007334507771660548
+    },
+    {
+      "true_shift": [
+        0.0,
+        0.0,
+        0.0025
+      ],
+      "noiseless_local_GLS_shift": [
+        4.2965610721150795e-07,
+        -9.704504259147595e-07,
+        0.0024985488592351966
+      ],
+      "epsilon_bias_over_nominal_epsilon": 4.2965610721150795e-05,
+      "relative_linearization_remainder": 0.0009487854508966574
+    },
+    {
+      "true_shift": [
+        0.001,
+        0.005,
+        0.0025
+      ],
+      "noiseless_local_GLS_shift": [
+        0.0010021148204869376,
+        0.0050030768684595685,
+        0.002501134821356841
+      ],
+      "epsilon_bias_over_nominal_epsilon": 0.0002114820486937615,
+      "relative_linearization_remainder": 0.00159246187192278
+    }
+  ]
+}

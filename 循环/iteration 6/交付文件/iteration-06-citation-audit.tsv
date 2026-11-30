@@ -1,0 +1,4 @@
+引用键	核查来源	核查内容与用途
+Gammelmark2014	https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.112.170401	APS正式题名、作者、期刊、年份、DOI；连续输出的双侧主方程背景，不将其联合态QFI冒充可测端口QFI。
+Yang2023	https://journals.aps.org/prx/abstract/10.1103/PhysRevX.13.031012 ; https://arxiv.org/html/2209.08777v3	正式题名、作者、期刊、DOI及作者全文；发射场QFI与系统—场联合态QFI的区别，有限时间场保真度方法。
+Yang2026	https://arxiv.org/abs/2504.12400	作者最终版本记录列出PRL136,070802(2026)及DOI10.1103/ltfw-4fwn；隐藏环境下的连续传感精度背景。APS页面工具未读取成功，以作者最终版本记录核实；未采用旧式数字DOI链接。

@@ -1,0 +1,176 @@
+{
+  "assumptions": "Linear passive RWA, real positive P; vacuum coherent probe for QFI; squared splitting only for calibration.",
+  "singular_loss_example": {
+    "certified_constants": {
+      "M": 2.414213562373095,
+      "a": 1.9999999999999996,
+      "b": 6.82842712474619,
+      "r0": 27.313708498984752,
+      "C": 65.94112549695426,
+      "K": 4.82842712474619
+    },
+    "scans": [
+      {
+        "r": 30.0,
+        "r_times_grid_max_response_error": 0.999898827076536,
+        "r_times_grid_max_QFI_error": 2.597476705144972,
+        "r_times_grid_max_port_FI_error": 1.2832525207793588,
+        "largest_full_pole_imaginary_part": -0.7903375199461614
+      },
+      {
+        "r": 100.0,
+        "r_times_grid_max_response_error": 0.9999500037496787,
+        "r_times_grid_max_QFI_error": 2.632972188961036,
+        "r_times_grid_max_port_FI_error": 1.3117653862008805,
+        "largest_full_pole_imaginary_part": -0.8751391100248888
+      },
+      {
+        "r": 300.0,
+        "r_times_grid_max_response_error": 0.9999944444907017,
+        "r_times_grid_max_QFI_error": 2.6430816536238577,
+        "r_times_grid_max_port_FI_error": 1.3199600693609925,
+        "largest_full_pole_imaginary_part": -0.9242978021482586
+      },
+      {
+        "r": 1000.0,
+        "r_times_grid_max_response_error": 0.9999995000003479,
+        "r_times_grid_max_QFI_error": 2.6466161070857197,
+        "r_times_grid_max_port_FI_error": 1.3228330700867375,
+        "largest_full_pole_imaginary_part": -0.957153752785318
+      }
+    ],
+    "supremum_certificate": "||chi_inf(w)||=(sqrt(w^2+2)+1)/(w^2+1), decreasing with |w|; M=1+sqrt(2)."
+  },
+  "E1_calibration": [
+    {
+      "r": 30.0,
+      "joint_jacobian": [
+        [
+          -2.1817531081547155,
+          -8.968209357157473,
+          -22.269203026314965
+        ],
+        [
+          -4.484104678526001,
+          4.3635062176416985,
+          -42.943814202850426
+        ]
+      ],
+      "rank": 2,
+      "equivalent_control_shift_per_epsilon": [
+        9.697515590486828,
+        0.1239509695995598
+      ],
+      "normalized_null_direction": [
+        -9.697515590486828,
+        -0.1239509695995598,
+        1.0
+      ],
+      "10pct_leading_sigma_d_if_eta_known": 0.016666666666666666,
+      "10pct_leading_sigma_eta_if_d_known": 0.008333333333333333,
+      "10pct_local_exact_sigma_d_if_eta_known": 0.021653500386017637,
+      "10pct_local_exact_sigma_eta_if_d_known": 0.010826750192273105
+    },
+    {
+      "r": 100.0,
+      "joint_jacobian": [
+        [
+          -2.043881350446974,
+          -8.185670200780425,
+          -12.382682845507585
+        ],
+        [
+          -4.092835101368596,
+          4.0877627004096135,
+          -23.898058726906644
+        ]
+      ],
+      "rank": 2,
+      "equivalent_control_shift_per_epsilon": [
+        5.882795069699892,
+        0.04385074224128249
+      ],
+      "normalized_null_direction": [
+        -5.882795069699892,
+        -0.04385074224128249,
+        1.0
+      ],
+      "10pct_leading_sigma_d_if_eta_known": 0.005,
+      "10pct_leading_sigma_eta_if_d_known": 0.0025,
+      "10pct_local_exact_sigma_d_if_eta_known": 0.005357628485216591,
+      "10pct_local_exact_sigma_eta_if_d_known": 0.002678814243184195
+    },
+    {
+      "r": 300.0,
+      "joint_jacobian": [
+        [
+          -2.013743545091831,
+          -8.055932437450036,
+          -10.714744702676471
+        ],
+        [
+          -4.02796622119561,
+          4.027487088104075,
+          -21.154409373225214
+        ]
+      ],
+      "rank": 2,
+      "equivalent_control_shift_per_epsilon": [
+        5.2656659763692275,
+        0.01378410668354793
+      ],
+      "normalized_null_direction": [
+        -5.2656659763692275,
+        -0.01378410668354793,
+        1.0
+      ],
+      "10pct_leading_sigma_d_if_eta_known": 0.0016666666666666668,
+      "10pct_leading_sigma_eta_if_d_known": 0.0008333333333333334,
+      "10pct_local_exact_sigma_d_if_eta_known": 0.0017042962829825644,
+      "10pct_local_exact_sigma_eta_if_d_known": 0.000852148141997425
+    },
+    {
+      "r": 1000.0,
+      "joint_jacobian": [
+        [
+          -2.0040362728904886,
+          -8.01622688700234,
+          -10.207032990414145
+        ],
+        [
+          -4.008113440857365,
+          4.008072542720751,
+          -20.33329139686235
+        ]
+      ],
+      "rank": 2,
+      "equivalent_control_shift_per_epsilon": [
+        5.077073792239085,
+        0.004040922379314675
+      ],
+      "normalized_null_direction": [
+        -5.077073792239085,
+        -0.004040922379314675,
+        1.0
+      ],
+      "10pct_leading_sigma_d_if_eta_known": 0.0005,
+      "10pct_leading_sigma_eta_if_d_known": 0.00025,
+      "10pct_local_exact_sigma_d_if_eta_known": 0.0005033254773046398,
+      "10pct_local_exact_sigma_eta_if_d_known": 0.00025166273855794835
+    }
+  ],
+  "finite_r_matching_example": {
+    "reference_r": 100,
+    "new_r": 110,
+    "new_controls": [
+      -0.9946851762068009,
+      1.0000407078706048
+    ],
+    "target_split_squared": [
+      -0.11130359191366256,
+      -0.21837073476052396
+    ],
+    "residual": 4.878846786041263e-15
+  },
+  "limitations": "Grids check bounds; no device drift data, total photon budget, colored-noise or nonlinear QFI, global identifiability, or new Lean verification."
+}

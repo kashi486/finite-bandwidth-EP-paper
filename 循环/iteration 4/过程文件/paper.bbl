@@ -1,0 +1,400 @@
+%apsrev4-2.bst 2019-01-14 (MD) hand-edited version of apsrev4-1.bst
+%Control: key (0)
+%Control: author (8) initials jnrlst
+%Control: editor formatted (1) identically to author
+%Control: production of article title (0) allowed
+%Control: page (0) single
+%Control: year (1) truncated
+%Control: production of eprint (0) enabled
+\begin{thebibliography}{30}%
+\makeatletter
+\providecommand \@ifxundefined [1]{%
+ \@ifx{#1\undefined}
+}%
+\providecommand \@ifnum [1]{%
+ \ifnum #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \@ifx [1]{%
+ \ifx #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \natexlab [1]{#1}%
+\providecommand \enquote  [1]{``#1''}%
+\providecommand \bibnamefont  [1]{#1}%
+\providecommand \bibfnamefont [1]{#1}%
+\providecommand \citenamefont [1]{#1}%
+\providecommand \href@noop [0]{\@secondoftwo}%
+\providecommand \href [0]{\begingroup \@sanitize@url \@href}%
+\providecommand \@href[1]{\@@startlink{#1}\@@href}%
+\providecommand \@@href[1]{\endgroup#1\@@endlink}%
+\providecommand \@sanitize@url [0]{\catcode `\\12\catcode `\$12\catcode
+  `\&12\catcode `\#12\catcode `\^12\catcode `\_12\catcode `\%12\relax}%
+\providecommand \@@startlink[1]{}%
+\providecommand \@@endlink[0]{}%
+\providecommand \url  [0]{\begingroup\@sanitize@url \@url }%
+\providecommand \@url [1]{\endgroup\@href {#1}{\urlprefix }}%
+\providecommand \urlprefix  [0]{URL }%
+\providecommand \Eprint [0]{\href }%
+\providecommand \doibase [0]{https://doi.org/}%
+\providecommand \selectlanguage [0]{\@gobble}%
+\providecommand \bibinfo  [0]{\@secondoftwo}%
+\providecommand \bibfield  [0]{\@secondoftwo}%
+\providecommand \translation [1]{[#1]}%
+\providecommand \BibitemOpen [0]{}%
+\providecommand \bibitemStop [0]{}%
+\providecommand \bibitemNoStop [0]{.\EOS\space}%
+\providecommand \EOS [0]{\spacefactor3000\relax}%
+\providecommand \BibitemShut  [1]{\csname bibitem#1\endcsname}%
+\let\auto@bib@innerbib\@empty
+%</preamble>
+\bibitem [{\citenamefont {El-Ganainy}\ \emph {et~al.}(2018)\citenamefont
+  {El-Ganainy}, \citenamefont {Makris}, \citenamefont {Khajavikhan},
+  \citenamefont {Musslimani}, \citenamefont {Rotter},\ and\ \citenamefont
+  {Christodoulides}}]{ElGanainy2018}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {El-Ganainy}}, \bibinfo {author} {\bibfnamefont {K.~G.}\ \bibnamefont
+  {Makris}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Khajavikhan}},
+  \bibinfo {author} {\bibfnamefont {Z.~H.}\ \bibnamefont {Musslimani}},
+  \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Rotter}},\ and\ \bibinfo
+  {author} {\bibfnamefont {D.~N.}\ \bibnamefont {Christodoulides}},\ }\bibfield
+   {title} {\bibinfo {title} {Non-{H}ermitian physics and {PT} symmetry},\
+  }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Nat. Phys.}\
+  }\textbf {\bibinfo {volume} {14}},\ \bibinfo {pages} {11} (\bibinfo {year}
+  {2018})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {{\"O}zdemir}\ \emph {et~al.}(2019)\citenamefont
+  {{\"O}zdemir}, \citenamefont {Rotter}, \citenamefont {Nori},\ and\
+  \citenamefont {Yang}}]{Ozdemir2019}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {{\c{S}}.~K.}\
+  \bibnamefont {{\"O}zdemir}}, \bibinfo {author} {\bibfnamefont
+  {S.}~\bibnamefont {Rotter}}, \bibinfo {author} {\bibfnamefont
+  {F.}~\bibnamefont {Nori}},\ and\ \bibinfo {author} {\bibfnamefont
+  {L.}~\bibnamefont {Yang}},\ }\bibfield  {title} {\bibinfo {title}
+  {Parity--time symmetry and exceptional points in photonics},\ }\href@noop {}
+  {\bibfield  {journal} {\bibinfo  {journal} {Nat. Mater.}\ }\textbf {\bibinfo
+  {volume} {18}},\ \bibinfo {pages} {783} (\bibinfo {year} {2019})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Miri}\ and\ \citenamefont
+  {Al{\`u}}(2019)}]{MiriAlu2019}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.-A.}\ \bibnamefont
+  {Miri}}\ and\ \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Al{\`u}}},\
+  }\bibfield  {title} {\bibinfo {title} {Exceptional points in optics and
+  photonics},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal}
+  {Science}\ }\textbf {\bibinfo {volume} {363}},\ \bibinfo {pages} {eaar7709}
+  (\bibinfo {year} {2019})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Heiss}(2012)}]{Heiss2012}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {W.~D.}\ \bibnamefont
+  {Heiss}},\ }\bibfield  {title} {\bibinfo {title} {The physics of exceptional
+  points},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {J. Phys.
+  A}\ }\textbf {\bibinfo {volume} {45}},\ \bibinfo {pages} {444016} (\bibinfo
+  {year} {2012})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Metelmann}\ and\ \citenamefont
+  {Clerk}(2015)}]{MetelmannClerk2015}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Metelmann}}\ and\ \bibinfo {author} {\bibfnamefont {A.~A.}\ \bibnamefont
+  {Clerk}},\ }\bibfield  {title} {\bibinfo {title} {Nonreciprocal photon
+  transmission and amplification via reservoir engineering},\ }\href
+  {https://doi.org/10.1103/PhysRevX.5.021025} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. X}\ }\textbf {\bibinfo {volume} {5}},\ \bibinfo {pages}
+  {021025} (\bibinfo {year} {2015})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Zhang}\ \emph {et~al.}(2026)\citenamefont {Zhang},
+  \citenamefont {Wang}, \citenamefont {Bai}, \citenamefont {Lu},\ and\
+  \citenamefont {Su}}]{Zhang2025}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.-W.}\ \bibnamefont
+  {Zhang}}, \bibinfo {author} {\bibfnamefont {D.-Y.}\ \bibnamefont {Wang}},
+  \bibinfo {author} {\bibfnamefont {C.-H.}\ \bibnamefont {Bai}}, \bibinfo
+  {author} {\bibfnamefont {T.-X.}\ \bibnamefont {Lu}},\ and\ \bibinfo {author}
+  {\bibfnamefont {S.-L.}\ \bibnamefont {Su}},\ }\bibfield  {title} {\bibinfo
+  {title} {Enhancement of quantum sensing in a dissipatively coupled two-mode
+  system},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Phys.
+  Rev. A}\ }\textbf {\bibinfo {volume} {113}},\ \bibinfo {pages} {023721}
+  (\bibinfo {year} {2026})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Garraway}(1997)}]{Garraway1997}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {B.~M.}\ \bibnamefont
+  {Garraway}},\ }\bibfield  {title} {\bibinfo {title} {Nonperturbative decay of
+  an atomic system in a cavity},\ }\href
+  {https://doi.org/10.1103/PhysRevA.55.2290} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. A}\ }\textbf {\bibinfo {volume} {55}},\ \bibinfo
+  {pages} {2290} (\bibinfo {year} {1997})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Tamascelli}\ \emph {et~al.}(2018)\citenamefont
+  {Tamascelli}, \citenamefont {Smirne}, \citenamefont {Huelga},\ and\
+  \citenamefont {Plenio}}]{Tamascelli2018}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
+  {Tamascelli}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Smirne}},
+  \bibinfo {author} {\bibfnamefont {S.~F.}\ \bibnamefont {Huelga}},\ and\
+  \bibinfo {author} {\bibfnamefont {M.~B.}\ \bibnamefont {Plenio}},\ }\bibfield
+   {title} {\bibinfo {title} {Nonperturbative treatment of non-{M}arkovian
+  dynamics of open quantum systems},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.120.030402} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {120}},\
+  \bibinfo {pages} {030402} (\bibinfo {year} {2018})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Shen}\ \emph {et~al.}(2026)\citenamefont {Shen},
+  \citenamefont {Zhang}, \citenamefont {Ning}, \citenamefont {Lu},
+  \citenamefont {Zhou},\ and\ \citenamefont {Shang}}]{Shen2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.~Z.}\ \bibnamefont
+  {Shen}}, \bibinfo {author} {\bibfnamefont {X.~C.}\ \bibnamefont {Zhang}},
+  \bibinfo {author} {\bibfnamefont {L.~Y.}\ \bibnamefont {Ning}}, \bibinfo
+  {author} {\bibfnamefont {Z.-G.}\ \bibnamefont {Lu}}, \bibinfo {author}
+  {\bibfnamefont {Y.-H.}\ \bibnamefont {Zhou}},\ and\ \bibinfo {author}
+  {\bibfnamefont {C.}~\bibnamefont {Shang}},\ }\bibfield  {title} {\bibinfo
+  {title} {Higher-order exceptional points induced by non-{M}arkovian
+  environments},\ }\href {https://doi.org/10.1002/lpor.71535} {\bibfield
+  {journal} {\bibinfo  {journal} {Laser Photonics Rev.}\ ,\ \bibinfo {pages}
+  {e71535}} (\bibinfo {year} {2026})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Lin}\ \emph {et~al.}(2025)\citenamefont {Lin},
+  \citenamefont {Kuo}, \citenamefont {Lambert}, \citenamefont {Miranowicz},
+  \citenamefont {Nori},\ and\ \citenamefont {Chen}}]{Lin2025}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.-D.}\ \bibnamefont
+  {Lin}}, \bibinfo {author} {\bibfnamefont {P.-C.}\ \bibnamefont {Kuo}},
+  \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont {Lambert}}, \bibinfo
+  {author} {\bibfnamefont {A.}~\bibnamefont {Miranowicz}}, \bibinfo {author}
+  {\bibfnamefont {F.}~\bibnamefont {Nori}},\ and\ \bibinfo {author}
+  {\bibfnamefont {Y.-N.}\ \bibnamefont {Chen}},\ }\bibfield  {title} {\bibinfo
+  {title} {Non-{M}arkovian quantum exceptional points},\ }\href
+  {https://doi.org/10.1038/s41467-025-56242-w} {\bibfield  {journal} {\bibinfo
+  {journal} {Nat. Commun.}\ }\textbf {\bibinfo {volume} {16}},\ \bibinfo
+  {pages} {1289} (\bibinfo {year} {2025})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Longhi}(2026)}]{Longhi2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Longhi}},\ }\bibfield  {title} {\bibinfo {title} {Non-{M}arkovian
+  exceptional points in waveguide quantum electrodynamics},\ }\href
+  {https://doi.org/10.1002/qute.70277} {\bibfield  {journal} {\bibinfo
+  {journal} {Adv. Quantum Technol.}\ }\textbf {\bibinfo {volume} {9}},\
+  \bibinfo {pages} {e70277} (\bibinfo {year} {2026})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Wilkey}\ \emph {et~al.}(2023)\citenamefont {Wilkey},
+  \citenamefont {Suelzer}, \citenamefont {Joglekar},\ and\ \citenamefont
+  {Vemuri}}]{Wilkey2023}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Wilkey}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Suelzer}},
+  \bibinfo {author} {\bibfnamefont {Y.~N.}\ \bibnamefont {Joglekar}},\ and\
+  \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Vemuri}},\ }\bibfield
+  {title} {\bibinfo {title} {Theoretical and experimental characterization of
+  non-{M}arkovian anti-parity-time systems},\ }\href
+  {https://doi.org/10.1038/s42005-023-01426-3} {\bibfield  {journal} {\bibinfo
+  {journal} {Commun. Phys.}\ }\textbf {\bibinfo {volume} {6}},\ \bibinfo
+  {pages} {308} (\bibinfo {year} {2023})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Holst}\ \emph {et~al.}(2026)\citenamefont {Holst},
+  \citenamefont {Blasi},\ and\ \citenamefont {Khandelwal}}]{Holst2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
+  {Holst}}, \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Blasi}},\ and\
+  \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Khandelwal}},\
+  }\href@noop {} {\bibinfo {title} {Non-{M}arkovian exceptional points and
+  information backflow: {A} {H}eisenberg reaction-coordinate approach}}
+  (\bibinfo {year} {2026}),\ \bibinfo {note} {arXiv:2610.26620}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Chen}\ \emph {et~al.}(2026)\citenamefont {Chen},
+  \citenamefont {Liu}, \citenamefont {Xiong}, \citenamefont {Ding},\ and\
+  \citenamefont {Guo}}]{Chen2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont
+  {Chen}}, \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont {Liu}}, \bibinfo
+  {author} {\bibfnamefont {K.}~\bibnamefont {Xiong}}, \bibinfo {author}
+  {\bibfnamefont {Q.}~\bibnamefont {Ding}},\ and\ \bibinfo {author}
+  {\bibfnamefont {E.}~\bibnamefont {Guo}},\ }\href@noop {} {\bibinfo {title}
+  {Exceptional points in non-{M}arkovian quantum-state diffusion: {F}rom
+  coefficient dynamics to state signatures}} (\bibinfo {year} {2026}),\
+  \bibinfo {note} {arXiv:2611.13221}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Zhang}\ \emph {et~al.}(2025)\citenamefont {Zhang},
+  \citenamefont {Han}, \citenamefont {Wu}, \citenamefont {Ning}, \citenamefont
+  {Yang},\ and\ \citenamefont {Zheng}}]{ZhangPRL2025}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.-L.}\ \bibnamefont
+  {Zhang}}, \bibinfo {author} {\bibfnamefont {P.-R.}\ \bibnamefont {Han}},
+  \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont {Wu}}, \bibinfo {author}
+  {\bibfnamefont {W.}~\bibnamefont {Ning}}, \bibinfo {author} {\bibfnamefont
+  {Z.-B.}\ \bibnamefont {Yang}},\ and\ \bibinfo {author} {\bibfnamefont
+  {S.-B.}\ \bibnamefont {Zheng}},\ }\bibfield  {title} {\bibinfo {title}
+  {Experimental observation of non-{M}arkovian quantum exceptional points},\
+  }\href {https://doi.org/10.1103/jk6y-55xp} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {135}},\ \bibinfo
+  {pages} {230203} (\bibinfo {year} {2025})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Ghosh}\ and\ \citenamefont
+  {Bhattacharya}(2026)}]{GhoshBhattacharya2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Ghosh}}\ and\ \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Bhattacharya}},\ }\bibfield  {title} {\bibinfo {title} {Non-{M}arkovian
+  renormalization of optomechanical exceptional points},\ }\href
+  {https://doi.org/10.1103/pn7p-yb5r} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. A}\ }\textbf {\bibinfo {volume} {114}},\ \bibinfo
+  {pages} {013516} (\bibinfo {year} {2026})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Mastiukova}(2026)}]{Mastiukova2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Mastiukova}},\ }\href@noop {} {\bibinfo {title} {Reservoir support sets the
+  minimum loss for non-{H}ermitian dynamics}} (\bibinfo {year} {2026}),\
+  \bibinfo {note} {arXiv:2609.13496}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Egusquiza}(2013)}]{Egusquiza2013}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {I.~L.}\ \bibnamefont
+  {Egusquiza}},\ }\href@noop {} {\bibinfo {title} {Beyond adiabatic
+  elimination: {S}ystematic expansions}} (\bibinfo {year} {2013}),\ \bibinfo
+  {note} {arXiv:1309.0628}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Sanz}\ \emph {et~al.}(2016)\citenamefont {Sanz},
+  \citenamefont {Solano},\ and\ \citenamefont {Egusquiza}}]{Sanz2015}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Sanz}}, \bibinfo {author} {\bibfnamefont {E.}~\bibnamefont {Solano}},\ and\
+  \bibinfo {author} {\bibfnamefont {{\'I}.~L.}\ \bibnamefont {Egusquiza}},\
+  }\bibfield  {title} {\bibinfo {title} {Beyond adiabatic elimination:
+  {E}ffective {H}amiltonians and singular perturbation},\ }in\ \href
+  {https://doi.org/10.1007/978-4-431-55342-7_12} {\emph {\bibinfo {booktitle}
+  {Applications + Practical Conceptualization + Mathematics = fruitful
+  Innovation}}},\ \bibinfo {series} {Mathematics for Industry}, Vol.~\bibinfo
+  {volume} {11},\ \bibinfo {editor} {edited by\ \bibinfo {editor}
+  {\bibfnamefont {R.~S.}\ \bibnamefont {Anderssen}}, \bibinfo {editor}
+  {\bibfnamefont {P.}~\bibnamefont {Broadbridge}}, \bibinfo {editor}
+  {\bibfnamefont {Y.}~\bibnamefont {Fukumoto}}, \bibinfo {editor}
+  {\bibfnamefont {K.}~\bibnamefont {Kajiwara}}, \bibinfo {editor}
+  {\bibfnamefont {T.}~\bibnamefont {Takagi}}, \bibinfo {editor} {\bibfnamefont
+  {E.}~\bibnamefont {Verbitskiy}},\ and\ \bibinfo {editor} {\bibfnamefont
+  {M.}~\bibnamefont {Wakayama}}}\ (\bibinfo  {publisher} {Springer},\ \bibinfo
+  {address} {Tokyo},\ \bibinfo {year} {2016})\ pp.\ \bibinfo {pages}
+  {127--142},\ \bibinfo {note} {arXiv:1503.01369}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Lidskii}(1966)}]{Lidskii1966}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {V.~B.}\ \bibnamefont
+  {Lidskii}},\ }\bibfield  {title} {\bibinfo {title} {Perturbation theory of
+  non-conjugate operators},\ }\href
+  {https://doi.org/10.1016/0041-5553(66)90033-4} {\bibfield  {journal}
+  {\bibinfo  {journal} {USSR Comput. Math. Math. Phys.}\ }\textbf {\bibinfo
+  {volume} {6}},\ \bibinfo {pages} {73} (\bibinfo {year} {1966})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Moro}\ \emph {et~al.}(1997)\citenamefont {Moro},
+  \citenamefont {Burke},\ and\ \citenamefont {Overton}}]{Moro1997}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Moro}}, \bibinfo {author} {\bibfnamefont {J.~V.}\ \bibnamefont {Burke}},\
+  and\ \bibinfo {author} {\bibfnamefont {M.~L.}\ \bibnamefont {Overton}},\
+  }\bibfield  {title} {\bibinfo {title} {On the
+  {L}idskii--{V}ishik--{L}yusternik perturbation theory for eigenvalues of
+  matrices with arbitrary {J}ordan structure},\ }\href
+  {https://doi.org/10.1137/S0895479895294666} {\bibfield  {journal} {\bibinfo
+  {journal} {SIAM J. Matrix Anal. Appl.}\ }\textbf {\bibinfo {volume} {18}},\
+  \bibinfo {pages} {793} (\bibinfo {year} {1997})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Kato}(1995)}]{Kato}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Kato}},\ }\href@noop {} {\emph {\bibinfo {title} {Perturbation Theory for
+  Linear Operators}}}\ (\bibinfo  {publisher} {Springer},\ \bibinfo {address}
+  {Berlin},\ \bibinfo {year} {1995})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Wiersig}(2014)}]{Wiersig2014}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Wiersig}},\ }\bibfield  {title} {\bibinfo {title} {Enhancing the sensitivity
+  of frequency and energy splitting detection by using exceptional points:
+  {A}pplication to microcavity sensors for single-particle detection},\
+  }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev. Lett.}\
+  }\textbf {\bibinfo {volume} {112}},\ \bibinfo {pages} {203901} (\bibinfo
+  {year} {2014})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Langbein}(2018)}]{Langbein2018}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {W.}~\bibnamefont
+  {Langbein}},\ }\bibfield  {title} {\bibinfo {title} {No exceptional precision
+  of exceptional-point sensors},\ }\href
+  {https://doi.org/10.1103/PhysRevA.98.023805} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. A}\ }\textbf {\bibinfo {volume} {98}},\ \bibinfo
+  {pages} {023805} (\bibinfo {year} {2018})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Lau}\ and\ \citenamefont
+  {Clerk}(2018)}]{LauClerk2018}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.-K.}\ \bibnamefont
+  {Lau}}\ and\ \bibinfo {author} {\bibfnamefont {A.~A.}\ \bibnamefont
+  {Clerk}},\ }\bibfield  {title} {\bibinfo {title} {Fundamental limits and
+  non-reciprocal approaches in non-{H}ermitian quantum sensing},\ }\href
+  {https://doi.org/10.1038/s41467-018-06477-7} {\bibfield  {journal} {\bibinfo
+  {journal} {Nat. Commun.}\ }\textbf {\bibinfo {volume} {9}},\ \bibinfo {pages}
+  {4320} (\bibinfo {year} {2018})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Loughlin}\ and\ \citenamefont
+  {Sudhir}(2024)}]{LoughlinSudhir2024}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.~A.}\ \bibnamefont
+  {Loughlin}}\ and\ \bibinfo {author} {\bibfnamefont {V.}~\bibnamefont
+  {Sudhir}},\ }\bibfield  {title} {\bibinfo {title} {Exceptional-point sensors
+  offer no fundamental signal-to-noise ratio enhancement},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.132.243601} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {132}},\
+  \bibinfo {pages} {243601} (\bibinfo {year} {2024})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Partanen}\ \emph {et~al.}(2019)\citenamefont
+  {Partanen}, \citenamefont {Goetz}, \citenamefont {Tan}, \citenamefont
+  {Kohvakka}, \citenamefont {Sevriuk}, \citenamefont {Lake}, \citenamefont
+  {Kokkoniemi}, \citenamefont {Ikonen}, \citenamefont {Hazra}, \citenamefont
+  {M{\"a}kinen}, \citenamefont {Hyypp{\"a}}, \citenamefont {Gr{\"o}nberg},
+  \citenamefont {Vesterinen}, \citenamefont {Silveri},\ and\ \citenamefont
+  {M{\"o}tt{\"o}nen}}]{Partanen2019}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Partanen}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Goetz}},
+  \bibinfo {author} {\bibfnamefont {K.~Y.}\ \bibnamefont {Tan}}, \bibinfo
+  {author} {\bibfnamefont {K.}~\bibnamefont {Kohvakka}}, \bibinfo {author}
+  {\bibfnamefont {V.}~\bibnamefont {Sevriuk}}, \bibinfo {author} {\bibfnamefont
+  {R.~E.}\ \bibnamefont {Lake}}, \bibinfo {author} {\bibfnamefont
+  {R.}~\bibnamefont {Kokkoniemi}}, \bibinfo {author} {\bibfnamefont
+  {J.}~\bibnamefont {Ikonen}}, \bibinfo {author} {\bibfnamefont
+  {D.}~\bibnamefont {Hazra}}, \bibinfo {author} {\bibfnamefont
+  {A.}~\bibnamefont {M{\"a}kinen}}, \bibinfo {author} {\bibfnamefont
+  {E.}~\bibnamefont {Hyypp{\"a}}}, \bibinfo {author} {\bibfnamefont
+  {L.}~\bibnamefont {Gr{\"o}nberg}}, \bibinfo {author} {\bibfnamefont
+  {V.}~\bibnamefont {Vesterinen}}, \bibinfo {author} {\bibfnamefont
+  {M.}~\bibnamefont {Silveri}},\ and\ \bibinfo {author} {\bibfnamefont
+  {M.}~\bibnamefont {M{\"o}tt{\"o}nen}},\ }\bibfield  {title} {\bibinfo {title}
+  {Exceptional points in tunable superconducting resonators},\ }\href
+  {https://doi.org/10.1103/PhysRevB.100.134505} {\bibfield  {journal} {\bibinfo
+   {journal} {Phys. Rev. B}\ }\textbf {\bibinfo {volume} {100}},\ \bibinfo
+  {pages} {134505} (\bibinfo {year} {2019})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Harder}\ \emph {et~al.}(2018)\citenamefont {Harder},
+  \citenamefont {Yang}, \citenamefont {Yao}, \citenamefont {Yu}, \citenamefont
+  {Rao}, \citenamefont {Gui}, \citenamefont {Stamps},\ and\ \citenamefont
+  {Hu}}]{Harder2018}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Harder}}, \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Yang}},
+  \bibinfo {author} {\bibfnamefont {B.~M.}\ \bibnamefont {Yao}}, \bibinfo
+  {author} {\bibfnamefont {C.~H.}\ \bibnamefont {Yu}}, \bibinfo {author}
+  {\bibfnamefont {J.~W.}\ \bibnamefont {Rao}}, \bibinfo {author} {\bibfnamefont
+  {Y.~S.}\ \bibnamefont {Gui}}, \bibinfo {author} {\bibfnamefont {R.~L.}\
+  \bibnamefont {Stamps}},\ and\ \bibinfo {author} {\bibfnamefont {C.-M.}\
+  \bibnamefont {Hu}},\ }\bibfield  {title} {\bibinfo {title} {Level attraction
+  due to dissipative magnon-photon coupling},\ }\href@noop {} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo
+  {volume} {121}},\ \bibinfo {pages} {137203} (\bibinfo {year}
+  {2018})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Sharaf}\ \emph {et~al.}(2018)\citenamefont {Sharaf},
+  \citenamefont {Dehghani},\ and\ \citenamefont {Ramezani}}]{Sharaf2018}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Sharaf}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Dehghani}},\
+  and\ \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont {Ramezani}},\
+  }\bibfield  {title} {\bibinfo {title} {Effect of non-{H}ermiticity on
+  adiabatic elimination in coupled waveguides},\ }\href
+  {https://doi.org/10.1103/PhysRevA.97.013854} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. A}\ }\textbf {\bibinfo {volume} {97}},\ \bibinfo
+  {pages} {013854} (\bibinfo {year} {2018})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Beaudoin}\ \emph {et~al.}(2011)\citenamefont
+  {Beaudoin}, \citenamefont {Gambetta},\ and\ \citenamefont
+  {Blais}}]{Beaudoin2011}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.}~\bibnamefont
+  {Beaudoin}}, \bibinfo {author} {\bibfnamefont {J.~M.}\ \bibnamefont
+  {Gambetta}},\ and\ \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Blais}},\ }\bibfield  {title} {\bibinfo {title} {Dissipation and ultrastrong
+  coupling in circuit {QED}},\ }\href
+  {https://doi.org/10.1103/PhysRevA.84.043832} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. A}\ }\textbf {\bibinfo {volume} {84}},\ \bibinfo
+  {pages} {043832} (\bibinfo {year} {2011})}\BibitemShut {NoStop}%
+\end{thebibliography}%

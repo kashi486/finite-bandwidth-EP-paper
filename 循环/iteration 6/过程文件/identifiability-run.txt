@@ -1,0 +1,6 @@
+{
+  "same_S": true,
+  "different_T_norm": 0.7071067811865476,
+  "max_relative_full_determinant_difference": 9.966204211043999e-16,
+  "identity": "det(zI-B-Sigma)=(z+2i-a(z))^2-b(z)^2, invariant under b -> -b"
+}

@@ -1,0 +1,9 @@
+name = "FbepProofs"
+defaultTargets = ["FbepProofs"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "FbepProofs"

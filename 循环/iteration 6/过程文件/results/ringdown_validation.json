@@ -1,0 +1,93 @@
+{
+  "seed": 20261129,
+  "rows": [
+    {
+      "r": 30.0,
+      "joint": false,
+      "snr_factor": 1.0,
+      "trials": 200,
+      "failures": 0,
+      "SNR_dB": 35.68408913123433,
+      "relative_RMSE": 0.10671081064036485,
+      "relative_bias": 0.009024086629706116,
+      "MSE_over_CRB": 1.1387197107523803
+    },
+    {
+      "r": 30.0,
+      "joint": false,
+      "snr_factor": 10.0,
+      "trials": 200,
+      "failures": 0,
+      "SNR_dB": 45.68408913123433,
+      "relative_RMSE": 0.029637347992167044,
+      "relative_bias": 0.0023844022836930477,
+      "MSE_over_CRB": 0.8783723960088078
+    },
+    {
+      "r": 30.0,
+      "joint": true,
+      "snr_factor": 1.0,
+      "trials": 200,
+      "failures": 0,
+      "SNR_dB": 75.33662483688633,
+      "relative_RMSE": 0.09467498084262828,
+      "relative_bias": 0.004787698171482263,
+      "MSE_over_CRB": 0.8963351997552031
+    },
+    {
+      "r": 30.0,
+      "joint": true,
+      "snr_factor": 10.0,
+      "trials": 200,
+      "failures": 0,
+      "SNR_dB": 85.33662483688632,
+      "relative_RMSE": 0.030069057764914364,
+      "relative_bias": 0.0021110757902582113,
+      "MSE_over_CRB": 0.9041482348697568
+    },
+    {
+      "r": 100.0,
+      "joint": false,
+      "snr_factor": 1.0,
+      "trials": 200,
+      "failures": 0,
+      "SNR_dB": 54.06570837630838,
+      "relative_RMSE": 0.09434728814804498,
+      "relative_bias": 0.010605984877305288,
+      "MSE_over_CRB": 0.8901410780890228
+    },
+    {
+      "r": 100.0,
+      "joint": false,
+      "snr_factor": 10.0,
+      "trials": 200,
+      "failures": 0,
+      "SNR_dB": 64.06570837630838,
+      "relative_RMSE": 0.031167062179857843,
+      "relative_bias": 0.0019351690929906107,
+      "MSE_over_CRB": 0.971385764923125
+    },
+    {
+      "r": 100.0,
+      "joint": true,
+      "snr_factor": 1.0,
+      "trials": 200,
+      "failures": 0,
+      "SNR_dB": 80.14935953509982,
+      "relative_RMSE": 0.10455267792427882,
+      "relative_bias": 0.0012597643425635895,
+      "MSE_over_CRB": 1.0931262461137978
+    },
+    {
+      "r": 100.0,
+      "joint": true,
+      "snr_factor": 10.0,
+      "trials": 200,
+      "failures": 0,
+      "SNR_dB": 90.14935953509982,
+      "relative_RMSE": 0.03100093687098743,
+      "relative_bias": 0.0031067510539509804,
+      "MSE_over_CRB": 0.961058086878948
+    }
+  ]
+}

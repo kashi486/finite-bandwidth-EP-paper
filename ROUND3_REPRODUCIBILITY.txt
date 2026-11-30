@@ -1,0 +1,15 @@
+Iteration 3 source package
+Install NumPy and Matplotlib for the original figure-generation scripts. The new identifiability check requires NumPy only.
+Run:
+  python3 code/identifiability_check.py
+  python3 code/test_round2.py
+  python3 code/proof_checks.py
+  python3 code/verify_all.py
+  python3 code/extensions.py
+  python3 code/noise_sensing.py
+  python3 code/robustness.py
+To repeat the second-round simulations (not rerun during round 3):
+  python3 code/ringdown_validation.py
+  python3 code/counterrotating_validation.py
+Build with pdflatex, bibtex, pdflatex, pdflatex. REVTeX and standard AMS packages are needed.
+The package contains source, existing figure PDFs and numerical JSON reports. It excludes the Lean dependency tree and does not claim a fresh Lean kernel audit. See the citation audit for primary-source URLs and per-reference verification scope.

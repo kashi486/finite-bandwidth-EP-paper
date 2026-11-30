@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\title{Switching between frequency and decay-rate splitting in four silicon nitride optical rings}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two coupled optical rings can have the same on-resonance loss in two device settings and different complex poles. We specialize the finite-bandwidth exceptional-point criterion to a chain of four passive rings. The outer rings store light for independently adjustable times before it escapes into waveguides. Exchanging these times while holding the induced losses fixed reverses the leading squared pole splitting. A four-mode calculation gives a decay-rate splitting in one setting and a frequency splitting in the other. For the example port, the largest sampled difference in complex transmission is only 0.00234. This sets a scale for testing the prediction against drift and readout noise.
+\end{abstract}
+\section{From waveguide modes to four cavity amplitudes}
+Consider the chain $c_L-a_1-a_2-c_R$ near a common optical frequency $\omega_0$. The two inner rings exchange light at rate $J>0$. Each outer ring couples to its adjacent inner ring and to an independent bus. A separate bus probes $a_1$. Use angular frequencies throughout. For waveguide modes $b_{jk}$ of frequencies $\omega_{jk}$ and coupling constants $\lambda_{jk}$, the rotating-wave interaction is
+\[
+ H_{\rm int}/\hbar=\sum_{j=L,R}\sum_k(\lambda_{jk}c_j^\dagger b_{jk}+\mathrm{h.c.}).
+\]
+A smooth coupling spectrum $2\pi\sum_k|\lambda_{jk}|^2\delta(\omega-\omega_{jk})$ across the working band and negligible reflected fields permit a constant external loss rate. Absorb its frequency shift into the calibrated resonance. This is the optical input--output approximation of \href{https://doi.org/10.1103/PhysRevA.31.3761}{Gardiner and Collett}. Intrinsic loss adds independent decay channels. We assume weak coherent probing with vacuum fluctuations in the optical ports. Material temperature fluctuations can still shift the resonances.
+
+In the frame rotating at $\omega_0$, the free amplitudes $u=(a_1,a_2,c_L,c_R)^T$ obey $i\dot u=Hu$, where
+\[
+ H=\begin{pmatrix}
+ \Delta_1-i k_1/2&J&g_L&0\\ J&\Delta_2-i k_2/2&0&g_R\\
+ g_L&0&\delta_L-i\kappa_L/2&0\\0&g_R&0&\delta_R-i\kappa_R/2
+ \end{pmatrix}.
+\]
+Here $k_i$ are the local energy linewidths of the inner rings, including intrinsic and probe-port loss; $\kappa_j$ are the loaded energy linewidths of the outer rings. The couplings $g_j$ are real in a suitable phase convention. All four detunings are independently calibratable parameters. The model retains one traveling mode per ring in a selected propagation sector. Its working band must isolate a longitudinal resonance and polarization in each ring.
+\newpage
+\section{A bandwidth exchange at fixed Markovian loss}
+Let $B$ denote the upper left block of $H$. The system response is exactly $\chi(z)=[zI-B-\Sigma(z)]^{-1}$, with diagonal entries of the self-energy
+\[
+ \Sigma_j(z)=\frac{g_j^2}{z-\delta_j+i\kappa_j/2}.
+\]
+The time-domain kernel is $g_j^2\exp[-(\kappa_j/2+i\delta_j)t]$ for $t\ge0$. The Lorentzian spectrum thus follows from the auxiliary-ring resonance. On resonance ($\delta_j=0$), define $\Gamma_j=2g_j^2/\kappa_j$ and $\tau_j=2/\kappa_j$. Then $\Sigma_j(0)=-i\Gamma_j$ and $\Sigma'_j(0)=\Gamma_j\tau_j$. Tuning a linewidth requires changing $g_j$ in proportion to $\sqrt{\kappa_j}$ to keep its induced loss fixed.
+
+Set all detunings to zero and choose $(k_1,k_2)=(6J,2J)$ and $\Gamma_L=\Gamma_R=J/2$. The Markovian system generator is $A_0=z_0I+N$ with
+\[
+ z_0=-5iJ/2,\qquad N=J\begin{pmatrix}-i&1\\1&i\end{pmatrix},\qquad N^2=0,\quad N\ne0 .
+\]
+More generally, at equal system frequencies and equal induced loss the Markovian EP requires $|k_1-k_2|=4J$. Let $M=\mathrm{diag}(\Gamma_L\tau_L,\Gamma_R\tau_R)$ be the physical first memory moment, corresponding to $\epsilon T$ in the general criterion. Inserting $\Sigma(z)=-i\Gamma I+zM+\cdots$ in the pole equation gives the first-order slow generator $A_0+MA_0$. The linear term of the squared splitting is $4\mathrm{tr}(NMA_0)=4z_0\mathrm{tr}(NM)$. With $r_j=\kappa_j/J$ this yields
+\[
+ \frac{(z_+-z_-)^2}{J^2}
+ =-10\left(\frac1{r_L}-\frac1{r_R}\right)
+ +O(r_{\min}^{-2}),\qquad r_{\min}=\min(r_L,r_R).
+\]
+This expansion takes both linewidths large at fixed ratio and fixed induced loss. With equal linewidths the full self-energy is scalar. The system pole determinant is then $[z+2iJ-\Sigma_L(z)]^2$, and the system nullspace at each simple zero of the bracket is one-dimensional. This proves a slow EP for the equal-linewidth control used below. For unequal linewidths, zero detunings and real nearest-neighbor couplings give $G H^* G=-H$, with $G=\mathrm{diag}(1,-1,-1,1)$. Thus an isolated slow pair is invariant under $z\mapsto-z^*$, and its squared splitting is real. Its sign distinguishes a difference in frequencies from a difference in amplitude decay rates.
+
+\begin{center}
+\begin{tabular}{rrrll}\toprule
+$r_L$&$r_R$& Leading $\Delta/J^2$& Four-mode $\Delta/J^2$ & Slow-pole separation\\ \midrule
+30&30&0&0 (analytic)& EP\\
+30&60&$-0.16667$&$-0.24855$&$0.49855J$ in decay rate\\
+60&30&$+0.16667$&$+0.23799$&$0.48784J$ in frequency\\
+300&600&$-0.01667$&$-0.01725$&$0.13133J$ in decay rate\\ \bottomrule
+\end{tabular}
+\end{center}
+At $r_{\min}=30$ the leading term predicts the sign but underestimates the magnitude. The full four-mode response is available throughout this range.
+\newpage
+\section{What to measure in a chip}
+As an illustrative design scale, take $J/(2\pi)=20$ MHz near 1550 nm. The required local energy linewidths are 120 and 40 MHz. The outer linewidths for the swap are 600 and 1200 MHz, with associated couplings $g_j/(2\pi)=54.8$ and 77.5 MHz. A decay-rate separation of $0.49855J$ corresponds to a difference of 19.94 MHz in the pole energy linewidths $-2\,\mathrm{Im}(z)/(2\pi)$. The exchanged setting gives a frequency separation of 9.76 MHz. These values are design targets. \href{https://doi.org/10.1364/OL.482567}{Wang et al.} report independently tunable silicon nitride rings and a single-ring loaded linewidth of about 43 MHz, in a different, three-ring geometry. Their device supports six supermodes. Mapping a fabricated chain to four modes requires checking the backward output for scattering into the opposite circulation sector.
+
+For an independently coupled through port with external energy linewidth $k_e$, take the direct transmission as unity after reference-plane calibration. Input--output theory gives
+\[
+ t_{11}(\Omega)=1-ik_e\chi_{11}(\Omega),\qquad \Omega=\omega-\omega_0.
+\]
+For $k_e=J$ the three settings with $r_{\min}=30$ give $t_{11}(0)=0.760$ exactly. On a 1001-point uniform grid over $|\Omega|\le5J$, the largest difference $|t_{11}^{(30,60)}-t_{11}^{(60,30)}|$ is 0.002344 at $|\Omega|=3.63J$. The full four-mode inverse and the reduced response agree at each sampled point. A measurement at the line center therefore provides a calibration check; the off-center complex field contains the contrast. A pair of resolved intensity peaks is unnecessary for this test.
+
+Calibrate $J,g_j$, the isolated linewidths, port rates and frequency shifts with the other rings detuned. Characterize how varying each actuator changes all of these quantities. Interleave the equal-memory and exchanged settings and record phase-referenced spectra, preferably at both inner rings. Predict all settings with independently calibrated parameters, then compare the measured fields and inferred complex poles with uncertainties propagated from the calibration. A differential inner-ring detuning $u=\Delta_1-\Delta_2$ adds $-4iJu$ to the Markovian squared gap at first order. An error $v$ in $k_1-k_2$ adds $-2Jv$ for the selected positive imbalance. Thus drift can rotate the gap or imitate a real splitting. Compare its propagated effect with the measured swap contrast. The device also needs separate control of outer loading and inter-ring coupling. Check field linearity as probe power decreases, and include backscattering or delayed reflections if independently measured at the working precision.
+
+For a Hamiltonian parameter $\theta$, a coherent probe of flux $\Phi$ and ideal vacuum noise give a single-port steady-state QFI rate $4\Phi|\partial_\theta t_{11}|^2$ at fixed channel couplings. For differential detuning take $\partial_\theta B=\mathrm{diag}(1,-1)/2$ and $\partial_\theta\chi=\chi(\partial_\theta B)\chi$. Positive local damping bounds the real-frequency resolvent, so the original $O(r_{\min}^{-1})$ rate correction applies along a fixed-ratio scan. This conditional result concerns estimation of detuning. A claim about detecting the bandwidth exchange requires port noise and calibration uncertainties for a fabricated device.
+\end{document}

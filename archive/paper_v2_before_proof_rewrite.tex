@@ -1,0 +1,338 @@
+\documentclass[pra,aps,10pt,twocolumn,superscriptaddress,floatfix]{revtex4-2}
+\usepackage{amsmath,amssymb,amsthm,graphicx,bm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dg}{^{\dagger}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Aeff}{A_{\rm eff}}
+
+\begin{document}
+
+\title{Memory anisotropy controls how finite reservoir bandwidth unfolds an exceptional point}
+
+\author{[Author names]}
+\affiliation{[Affiliation]}
+
+\begin{abstract}
+Exceptional points (EPs) of passive coupled resonators are usually designed with Markovian effective generators, although the reservoir that produces the dissipation always has a finite bandwidth $r$. We show that the two slow poles near a second-order EP split as $(z_+-z_-)^2=4\eps z_0\tr(NT)+\Delta_2\eps^2+O(\eps^3)$ with $\eps=1/r$, where $z_0$ is the Markovian EP eigenvalue, $N$ its nilpotent part, $T$ the first time moment of the memory kernel, and $\Delta_2$ is given in closed form. Square-root unfolding therefore occurs if and only if $\tr(NT)\neq0$. For reservoirs with a single correlation time this number is fixed by Markovian data, so it cannot distinguish a common reservoir from independent ones that induce the same losses; only memory anisotropy adds information. Near $\tr(NT)=0$ the splitting follows a universal crossover, and an anti-$\mathcal{PT}$ symmetry turns its zero into an exact EP of the finite-bandwidth model. For sensing, the real-frequency response and the quantum Fisher information for a Hamiltonian parameter change only at $O(r^{-1})$, uniformly in frequency, and the latter does not diverge as the EP is approached. We also state the requirements for a superconducting implementation.
+\end{abstract}
+
+\maketitle
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+
+Exceptional points (EPs), where eigenvalues and eigenvectors of a non-Hermitian generator coalesce, are routinely engineered in photonic, mechanical, and superconducting systems~\cite{ElGanainy2018,Ozdemir2019,MiriAlu2019,Heiss2012}. In passive devices a standard route is dissipative coupling through a shared lossy channel, which produces complex off-diagonal elements in the effective generator and anti-$\mathcal{PT}$-type EPs without gain~\cite{MetelmannClerk2015,Zhang2025}. These effective generators rest on a Markov approximation: the channel is assumed to respond instantaneously.
+
+Real reservoirs have a finite bandwidth. A Lorentzian reservoir can be represented exactly by a damped auxiliary mode, or pseudomode~\cite{Garraway1997,Tamascelli2018}, and adiabatically eliminating this mode recovers the Markovian generator as the bandwidth $r\to\infty$. Because an EP is a nonanalytic point of the spectrum, it is not obvious which finite-bandwidth corrections preserve it, which destroy it, and at what rate. Recent work has shown that memory can create EPs with no Markovian counterpart~\cite{Shen2026,Longhi2026,Ali2026,Chen2026,Holst2026,Lin2025,Wilkey2023}, and non-Markovian quantum EPs have been observed in a superconducting circuit~\cite{ZhangPRL2025}. For an EP that already exists in the Markovian limit, a pseudomode bath was found to displace an optomechanical EP~\cite{GhoshBhattacharya2026}, and a finite auxiliary linewidth was found to unfold a particular lattice EP as $r^{-1/2}$~\cite{Mastiukova2026}. What has been missing is a criterion that tells, for a given reservoir, whether square-root unfolding occurs and which property of the reservoir controls it.
+
+In this paper we provide that criterion and work out its consequences. Our main result, Theorem~\ref{thm:unfold}, states that the unfolding is controlled by a single number, $\tr(NT)$: the projection of the reservoir's memory-time matrix $T$ onto the nilpotent part $N$ of the Markovian EP. Its leading term is an instance of Lidskii's perturbation theory for Jordan blocks~\cite{Lidskii1966,Moro1997,Kato}, and our derivation uses the invariant-manifold formulation of adiabatic elimination~\cite{Egusquiza2013,Sanz2015}. The new elements are the identification of the perturbing operator of a finite-bandwidth reservoir to all orders and the physical statements that follow from it:
+(i) for a single correlation time, the unfolding is fixed by Markovian data, so the label ``common reservoir'' is not diagnostic (Sec.~\ref{sec:criterion});
+(ii) a universal function describes the crossover between $r^{-1/2}$ and $r^{-1}$ splitting, and an anti-$\mathcal{PT}$ symmetry produces exact EPs of the finite-bandwidth model (Sec.~\ref{sec:crossover});
+(iii) two real controls restore an exact EP at every large $r$ (Sec.~\ref{sec:restore});
+(iv) the spectral response and the quantum Fisher information for a Hamiltonian parameter change only at $O(r^{-1})$, uniformly in frequency (Sec.~\ref{sec:sensing}).
+Section~\ref{sec:platforms} discusses parameter requirements for an implementation, and Sec.~\ref{sec:conclusion} summarizes the scope. Proofs and numerical methods are collected in the Appendixes.
+
+%======================================================================
+\section{Model}\label{sec:model}
+
+We consider $n$ system modes with amplitudes $a$ (we take $n=2$ unless stated otherwise) coupled to $m$ auxiliary modes $c$, as sketched in Fig.~\ref{fig:schem}. Each auxiliary mode is a strongly damped resonator that decays into a broadband channel and thereby mediates dissipative coupling between the system modes; equivalently, it is the pseudomode of a Lorentzian reservoir. The amplitudes obey
+\begin{equation}
+  i\frac{d}{dt}\begin{pmatrix}a\\c\end{pmatrix}=A_r\begin{pmatrix}a\\c\end{pmatrix},\qquad
+  A_r=\begin{pmatrix}B & \sqrt r\,V\\ \sqrt r\,V\dg & -\tfrac{i}{2}rP\end{pmatrix},
+  \label{eq:model}
+\end{equation}
+where $B=h-iD$ contains the system Hamiltonian $h=h\dg$ and the local amplitude decay rates $D\succeq0$, $V\in\mathbb{C}^{n\times m}$ sets the couplings, and $P=\mathrm{diag}(\rho_\ell)>0$. In units of a system coupling $J$, the auxiliary linewidths (energy decay rates) are $\kappa_{a,\ell}=r\rho_\ell$ and the couplings are $g=\sqrt r\,V$. We take the bandwidth limit $r\to\infty$ at fixed $(B,V,P)$, which keeps the Markovian rates $g^2/\kappa_a$ fixed, and write $\eps=1/r$. Equation~\eqref{eq:model} governs the mean amplitudes and the linear response of a linear bosonic system at any reservoir temperature, because thermal noise enters only the second moments.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/fig1_schematic.pdf}
+\caption{(a) Two resonators $a_{1,2}$ with coherent coupling $J$ and local losses $D$ couple with strengths $g_{1,2}=\sqrt r\,V$ to a lossy auxiliary mode $c$ of linewidth $\kappa_a=r\rho$, which decays into a broadband channel; ports probe the response. (b) The auxiliary mode acts as a Lorentzian reservoir of width $\kappa_a$. The Markov limit flattens it across the system band (shaded) at fixed $g^2/\kappa_a$.}
+\label{fig:schem}
+\end{figure}
+
+Eliminating $c$ exactly gives the self-energy
+\begin{equation}
+\begin{aligned}
+  \Sigma_r(z)&=rV\big(z+\tfrac{i}{2}rP\big)^{-1}V\dg\\
+  &=-iS+\eps zT+\eps^2z^2U+O(\eps^3),
+\end{aligned}\label{eq:sigma}
+\end{equation}
+valid for $|z|<r\min_\ell\rho_\ell/2$, with
+\begin{equation}
+  S=2VP^{-1}V\dg,\quad T=4VP^{-2}V\dg,\quad U=8iVP^{-3}V\dg.
+  \label{eq:moments}
+\end{equation}
+These are the moments of the memory kernel $K(t)=rVe^{-rPt/2}V\dg$: $S=\int K\,dt$ is the Markovian loss matrix induced by the reservoir, and $\eps T=\int tK\,dt$ is its memory-time matrix. The Markovian generator is $A_0=B-iS$.
+
+\textit{Running example.}---In example E1 a single auxiliary mode couples equally to both system modes, $V=(1,1)^T/2$ and $\rho=1$, and
+\begin{equation}
+  B=\begin{pmatrix}d/2-i(2+\eta)&1\\1&-d/2-i(2-\eta)\end{pmatrix}.
+  \label{eq:E1}
+\end{equation}
+At detuning $d=-1$ and loss imbalance $\eta=1$, $A_0$ is the standard common-channel model of two cavities with coherent coupling $J=1$, local losses $3$ and $1$, and dissipative coupling $\gamma=1/2$. It has a second-order EP with eigenvalue $z_0=-5i/2$. At the Markov level, a mode rotation that diagonalizes the total loss matrix maps this model onto two independently damped modes, so ``common'' and ``independent'' dissipation differ only by a choice of basis. At finite bandwidth two further pieces of information become physical: which part of the loss is produced by the reservoir ($S$ rather than $D$), and the memory times. The next section shows how they enter.
+
+%======================================================================
+\section{Unfolding criterion}\label{sec:criterion}
+
+\subsection{Exact slow reduction}
+We look for an invariant subspace $c=\sqrt\eps\,Xa$ of $A_r$. Substituting it into Eq.~\eqref{eq:model} gives
+\begin{equation}
+  \eps X(B+VX)=V\dg-\tfrac{i}{2}PX,\qquad \Aeff=B+VX.
+  \label{eq:riccati}
+\end{equation}
+At $\eps=0$ the solution is $X_0=-2iP^{-1}V\dg$, and the linearization $X\mapsto-\tfrac{i}{2}PX$ is invertible. The analytic implicit-function theorem therefore gives a unique solution $X(\eps)$, analytic near $\eps=0$. Equation~\eqref{eq:riccati} is exactly the condition that the similarity transform with $\mathcal S=\bigl(\begin{smallmatrix}\mathbb 1&0\\ \sqrt\eps X&\mathbb 1\end{smallmatrix}\bigr)$ makes $A_r$ block upper triangular, with diagonal blocks $\Aeff$ and $-\tfrac{i}{2}rP-XV$. Hence, for large $r$, the $n$ slow poles are \emph{exactly} the eigenvalues of the analytic $n\times n$ matrix
+\begin{equation}
+  \Aeff=A_0+\eps\,TA_0+\eps^2(UA_0^2+T^2A_0)+O(\eps^3),
+  \label{eq:aeff}
+\end{equation}
+whose coefficients follow from Eq.~\eqref{eq:riccati} order by order (Appendix~\ref{app:proofs}), and the Jordan structure of $A_r$ at a slow pole equals that of $\Aeff$. The truncated-self-energy guess $(\mathbb 1-\eps T)^{-1}A_0$ reproduces only the first-order term.
+
+\subsection{Main result}
+For a $2\times2$ matrix let $q(M)=\tfrac14(\tr M)^2-\det M$. The slow poles are $z_\pm=\tfrac12\tr\Aeff\pm\sqrt{q(\Aeff)}$, and the squared splitting
+\begin{equation}
+  \Delta(\eps)\equiv(z_+-z_-)^2=4q\big(\Aeff(\eps)\big)
+\end{equation}
+is analytic in $\eps$. Suppose $A_0$ has a second-order EP, $A_0=z_0+N$ with $N\neq0$ and $N^2=0$.
+
+\begin{theorem}\label{thm:unfold}
+Let $\kappa_1=z_0\tr(NT)$. Then $\Delta(\eps)=4\kappa_1\eps+\Delta_2\eps^2+O(\eps^3)$ with
+\begin{equation}
+\begin{aligned}
+  \tfrac14\Delta_2={}&z_0^2[q(T)+\tr(NU)]\\
+  &+z_0\big[2\tr(NT^2)-\tfrac12\tr T\,\tr(NT)\big]+\tfrac14\tr(NT)^2.
+\end{aligned}\label{eq:delta2}
+\end{equation}
+(i) If $\kappa_1\neq0$, then $z_\pm=z_0\pm\sqrt{\eps\kappa_1}+O(\eps)$, so $|z_+-z_-|=\Theta(r^{-1/2})$.
+(ii) If $\kappa_1=0$, then
+\begin{equation}
+  \lim_{r\to\infty}r(z_+-z_-)=\pm z_0\sqrt{(\tr T)^2-4\det T+4\tr(NU)},
+  \label{eq:zerocontraction}
+\end{equation}
+so the splitting is $O(r^{-1})$.
+\end{theorem}
+
+\begin{proof}
+For $2\times2$ matrices, $q(M+E)=q(M)+\tr(N_ME)+q(E)$ with $N_M=M-\tfrac12\tr M$. Applying this to Eq.~\eqref{eq:aeff} with $q(A_0)=0$, the first-order term is $\tr(NTA_0)=z_0\tr(NT)=\kappa_1$, because $N^2=0$. The second-order term is $\tr(NA_2)+q(TA_0)$, with $\tr(NUA_0^2)=z_0^2\tr(NU)$ and $\tr(NT^2A_0)=z_0\tr(NT^2)$. Applying the same identity to $TA_0=z_0T+TN$ gives $q(TA_0)=z_0^2q(T)+z_0[\tr(NT^2)-\tfrac12\tr T\tr(NT)]+\tfrac14\tr(NT)^2$, which yields Eq.~\eqref{eq:delta2}. If $\kappa_1=0$, the Cayley--Hamilton theorem gives $\tr(NT^2)=\tr T\,\tr(NT)=0$, which yields Eq.~\eqref{eq:zerocontraction}.
+\end{proof}
+
+Three remarks are in order. First, $\tr(NT)$ is invariant under any unitary transformation of the system modes, and only the traceless part of $T$ contributes. Second, the criterion depends on the reservoir only through the first moment of $K(t)$. Third, part (i) is the two-dimensional Lidskii result for the perturbation $\eps TA_0$ of a Jordan block; the reduction~\eqref{eq:riccati} identifies this perturbation for a finite-bandwidth reservoir and gives all higher orders.
+
+\subsection{Single correlation time}
+
+\begin{corollary}\label{cor:uniform}
+If $P=\rho\mathbb 1$, then $T=2S/\rho$ and $\kappa_1=(2/\rho)z_0\tr(NS)$, which is fixed by $A_0$ and the reservoir-induced loss matrix $S$.
+\end{corollary}
+
+Any two reservoirs that share $A_0$, $S$, and a single correlation time therefore unfold the EP identically at leading order, whether they are called common or independent in some mode basis. Sharing $A_0$ alone is not sufficient, because the same $A_0=B-iS$ admits different splittings into local and reservoir losses. For example, $A_0=\sigma_x-i\,\mathrm{diag}(3.5,1.5)$ with $P=\mathbb 1$ arises both from $S=\mathbb 1/2$, $D=\mathrm{diag}(3,1)$, which gives $\kappa_1=0$, and from $S=\mathrm{diag}(0.75,0.25)$, $D=\mathrm{diag}(2.75,1.25)$, which gives $\kappa_1=-5/2$.
+
+If, in addition, the self-energy is scalar for all $z$ (every $VP^{-k}V\dg\propto\mathbb 1$) and $B=\lambda+N_B$ itself has an EP, the EP survives exactly at every large $r$. Indeed, every coefficient of $\Aeff$ is then a polynomial in $B$ (Appendix~\ref{app:proofs}), so $\Aeff=f_\eps(B)=f_\eps(\lambda)+f'_\eps(\lambda)N_B$ with $f'_\eps(\lambda)=1+O(\eps)\neq0$.
+
+\subsection{More system modes}
+The reduction~\eqref{eq:riccati}--\eqref{eq:aeff} holds for any $n$. Let $A_0$ have an isolated second-order EP at $z_0$ with right eigenvector $x$, Jordan partner $x_1$ [$(A_0-z_0)x_1=x$], and left eigenvector $y$ normalized as $y\dg x_1=1$. Lidskii's theorem then gives
+\begin{equation}
+  (z_+-z_-)^2=4\eps\kappa_1+O(\eps^{3/2}),\qquad \kappa_1=z_0\,y\dg Tx,
+  \label{eq:nmode}
+\end{equation}
+which reduces to $z_0\tr(NT)$ for $n=2$, where $N=xy\dg$. Corollary~\ref{cor:uniform} carries over unchanged.
+
+%======================================================================
+\section{Examples}\label{sec:examples}
+
+We illustrate Theorem~\ref{thm:unfold} with three reservoirs (Fig.~\ref{fig:unfold}). Numerical methods and accuracies are given in Appendix~\ref{app:num}.
+
+\textit{E1: common pseudomode.} Here $T=uu\dg$ with $u=(1,1)^T$, $\tr(NT)=2-i$, and $4\kappa_1=-10-20i$, so the EP unfolds as $r^{-1/2}$. Equation~\eqref{eq:delta2} gives $\Delta_2=-102-164i$; the numerical value $r(z_+-z_-)^2=-10.000102-20.000164i$ at $r=10^6$ confirms both orders. Because $\rho$ is uniform, Corollary~\ref{cor:uniform} applies.
+
+\textit{E2: independent baths with unequal memory.} Take $B=\sigma_x-i\,\mathrm{diag}(3,1)$, $V=\mathrm{diag}(\sqrt{\rho_1},\sqrt{\rho_2})/2$, and $\rho=(1,\alpha)$. Then $S=\mathbb 1/2$ for every $\alpha$, $A_0$ has an EP at $z_0=-5i/2$ with $N=\sigma_x-i\sigma_z$, and $T=\mathrm{diag}(1,\alpha^{-1})$. Theorem~\ref{thm:unfold} predicts $4\kappa_1=-10(1-\alpha^{-1})$: the unfolding is driven entirely by the memory anisotropy [Fig.~\ref{fig:unfold}(b)]. At $\alpha=1$ the self-energy is scalar and the EP survives exactly.
+
+\textit{E3: zero contraction.} Two auxiliary modes with $\rho_\pm=1,2$ couple with strengths $\rho_\pm/4$ to the combinations $v_\pm=(1,\pm i)/\sqrt2$. Then $S=\mathbb 1/2$ as in E2, but $T=\tfrac34\mathbb 1+\tfrac14\sigma_y$ is not scalar. Because $\tr(N\sigma_y)=0$, $\kappa_1=0$, and Eq.~\eqref{eq:zerocontraction} gives $r|z_+-z_-|\to5/4$. A nonscalar memory is thus not sufficient for square-root unfolding; what matters is its projection on $N$.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/fig2_unfolding.pdf}
+\caption{(a) Slow-pole splitting versus bandwidth for E1, E2 ($\alpha=2$), and E3. Lines are Theorem~\ref{thm:unfold}: $\sqrt{4|\kappa_1|/r}$ for E1 and E2 and $(5/4)/r$ for E3. (b) Unfolding coefficient of E2 versus the memory-time ratio $\alpha$. Symbols show $r(z_+-z_-)^2$ at $r=10^6$; the line is $4\kappa_1=-10(1-\alpha^{-1})$.}
+\label{fig:unfold}
+\end{figure}
+
+%======================================================================
+\section{Crossover and exact EPs at finite bandwidth}\label{sec:crossover}
+
+In practice $\kappa_1$ varies continuously with the reservoir parameters. The two regimes of Theorem~\ref{thm:unfold} are then joined by a single scaling function.
+
+\begin{proposition}\label{prop:cross}
+Let $(B,V,P)$ depend analytically on parameters $p$ in a compact set $\mathcal K$ on which $A_0(p)$ has a second-order EP. Then $r^2\Delta=4\kappa_1(p)r+\Delta_2(p)+O(r^{-1})$ uniformly in $p\in\mathcal K$. Where $\Delta_2(p)\neq0$, with $x=4\kappa_1r/\Delta_2$,
+\begin{equation}
+  r|z_+-z_-|=\big|\Delta_2(1+x)+O(r^{-1})\big|^{1/2}.
+  \label{eq:cross}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The implicit-function argument for Eq.~\eqref{eq:riccati} holds with parameters, so $\Delta(\eps,p)$ is jointly analytic on $\{|\eps|<\eps_0\}\times\mathcal K$ with $\eps_0>0$ independent of $p$ by compactness. The Cauchy estimate bounds the Taylor remainder by $M\eps^3$ with $M$ independent of $p$.
+\end{proof}
+
+The square-root regime is $|x|\gg1$ and the linear regime is $|x|\ll1$. To test Eq.~\eqref{eq:cross}, we rotate the auxiliary couplings of E2 and E3 into each other: two auxiliary modes with $\rho=(1,2)$ couple with strengths $\rho_\ell/4$ to the orthonormal pair $u_1=(\cos\theta,i\sin\theta)$ and $u_2=(i\sin\theta,\cos\theta)$. Then $S=\mathbb 1/2$ and the Markovian EP are independent of $\theta$, while $T$ interpolates between E2 ($\theta=0$) and E3 ($\theta=\pi/4$). Near $\theta=\pi/4$ the data for all $r$ collapse onto $|1+x|^{1/2}$ [Fig.~\ref{fig:cross}(a)].
+
+The crossover function vanishes at $x=-1$. Since $\Delta=0$ is in general a complex condition, a one-parameter path does not reach it, but a symmetry can make $\Delta$ real.
+
+\begin{proposition}\label{prop:sym}
+Suppose there are diagonal sign matrices $\Gamma_s$ and $\Gamma_a$ such that $\Gamma_s\bar B\Gamma_s=-B$ and $\Gamma_s\bar V\Gamma_a=-V$, where the bar denotes complex conjugation. Then $G=\mathrm{diag}(\Gamma_s,\Gamma_a)$ satisfies $GA_rG^{-1}=-\bar A_r$ for every $r$, so the spectrum is symmetric under $z\mapsto-\bar z$. If $A_0$ has an isolated EP2, then $\Delta$ is real for all sufficiently large $r$.
+\end{proposition}
+
+\begin{proof}
+The diagonal blocks transform as stated, the off-diagonal blocks follow from the second relation and its transpose, and $\Gamma_a(-\tfrac{i}{2}rP)\Gamma_a=-\overline{(-\tfrac{i}{2}rP)}$. The same relation holds for $A_0$, so $z_0$ is purely imaginary. For large $r$ the two slow poles lie in a small disk around $z_0$ that contains no other eigenvalue and is invariant under $z\mapsto-\bar z$, so the pair is mapped onto itself. Either both poles are purely imaginary ($\Delta\le0$) or $z_+=-\bar z_-$ ($\Delta\ge0$); in both cases $\Delta\in\mathbb R$.
+\end{proof}
+
+The two cases are the unbroken and broken phases of an anti-$\mathcal{PT}$-symmetric pair (for delay-type memory, see Ref.~\cite{Wilkey2023}), and an exact EP of the finite-bandwidth model is the transition between them. The $\theta$ family has this symmetry with $\Gamma_s=\sigma_z$ and $\Gamma_a=\mathrm{diag}(-1,1)$. Because $\Delta(\theta)$ is real and, by Proposition~\ref{prop:cross}, changes sign as $x$ crosses $-1$, there is a $\theta^*$ with $\Delta(\theta^*)=0$ and $x(\theta^*)=-1+O(r^{-1})$. The degeneracy is an EP rather than a diabolic point, because $\Aeff-z^*=N+O(\eps)\neq0$. Memory anisotropy of order $r^{-1}$ thus cancels the second-order splitting and produces an exact EP of the complete model. Without such a symmetry, one more real control is needed, as in Sec.~\ref{sec:restore}.
+
+\begin{figure*}[t]
+\includegraphics[width=0.85\textwidth]{figures/fig3_crossover_sensing.pdf}
+\caption{(a) Crossover near $\tr(NT)=0$ in the $\theta$ family: scaled splitting versus $x=4\kappa_1r/\Delta_2$ for $r=10^2$--$10^4$ (symbols, full-matrix eigenvalues) and the scaling function $|1+x|^{1/2}$ of Proposition~\ref{prop:cross} (line). (b) Responsivity of E1: splitting versus a detuning perturbation $\delta$, starting from the restored EP (solid lines, which coincide with the Markovian $\sqrt{|s_\infty|\delta}$, dotted) and from the nominal Markovian EP (dashed lines), where the splitting saturates at $|4\kappa_1/r|^{1/2}$.}
+\label{fig:cross}
+\end{figure*}
+
+%======================================================================
+\section{Restoring an exact EP}\label{sec:restore}
+
+At fixed controls a finite bandwidth generically removes the EP. Because the EP condition is one complex equation, two real controls $c$ can restore it. To first order the condition reads
+\begin{equation}
+  q\big(A_0(c)\big)+\eps z_0\tr(NT)=0.
+  \label{eq:restore}
+\end{equation}
+For E1 with $c=(d,\eta)$, $q=\tfrac14d^2-\eta^2+\tfrac34-i(d\eta+1)$. The real Jacobian of $q$ with respect to $(d,\eta)$ has determinant $-5/2\neq0$ at $(-1,1)$, so the implicit-function theorem gives a unique real-analytic branch,
+\begin{equation}
+  d^*=-1-5\eps-\tfrac{61}{2}\eps^2+O(\eps^3),\qquad \eta^*=1+\tfrac12\eps^2+O(\eps^3),
+  \label{eq:dstar}
+\end{equation}
+which we obtained order by order in exact arithmetic. The numerical solution agrees [Fig.~\ref{fig:resp}(a)], and the restored point is a genuine second-order EP of the complete model, not only of the reduced one. A memory-induced displacement of an EP was found for a specific optomechanical bath in Ref.~\cite{GhoshBhattacharya2026}; Eq.~\eqref{eq:restore} gives the general first-order displacement in terms of $\tr(NT)$.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/fig4_restoration_response.pdf}
+\caption{(a) Restored EP branch of E1: $r(d^*+1)\to-5$ and $r^2(\eta^*-1)\to1/2$ (lines). (b) Largest real-frequency response deviation $\sup_\omega\|\chi_r(\omega)-\chi_\infty(\omega)\|_2$, which scales as $r^{-1}$, compared with the pole splitting at fixed controls, which scales as $r^{-1/2}$.}
+\label{fig:resp}
+\end{figure}
+
+%======================================================================
+\section{Consequences for sensing}\label{sec:sensing}
+
+EP sensors exploit the square-root law $|z_+-z_-|\propto\delta^{1/2}$ for a perturbation $\delta$ of a control~\cite{Wiersig2014}. We ask how a finite bandwidth affects three quantities: the measured spectrum, the responsivity of the pole splitting, and the noise-limited sensitivity.
+
+\subsection{Spectral response}
+For real $\omega$, $\Sigma_r(\omega)=V(\eps\omega+\tfrac{i}{2}P)^{-1}V\dg$ is analytic in $\eps$, so the response $\chi_r(\omega)=[\omega-B-\Sigma_r(\omega)]^{-1}$ is analytic as well: $\chi_r=\chi_\infty+\eps\omega\chi_\infty T\chi_\infty+O(\eps^2)$. The nonanalytic $\sqrt\eps$ unfolding appears only in the continuation to the poles. The deviation is bounded uniformly in frequency: if $D\succeq d_{\min}\mathbb 1$ with $d_{\min}>0$, then for every $r>0$
+\begin{equation}
+  \sup_{\omega\in\mathbb R}\|\chi_r(\omega)-\chi_\infty(\omega)\|_2\le\frac{C}{r},\qquad
+  C=\frac{4\|V\|_2^2(R+d_{\min})}{\rho_{\min}^2d_{\min}^2},
+  \label{eq:respbound}
+\end{equation}
+where $R=\|B\|_2+2\|V\|_2^2/\rho_{\min}$ and $\rho_{\min}=\min_\ell\rho_\ell$ (Appendix~\ref{app:proofs}). For E1, $C=10.549$, while the actual deviation is $r\sup_\omega\|\chi_r-\chi_\infty\|_2\to0.560$ [Fig.~\ref{fig:resp}(b)]. At $r=10^6$, for example, the pole splitting is $4.7\times10^{-3}$ but the largest response deviation is only $5.6\times10^{-7}$. A finite bandwidth thus leaves the EP line shape intact to $O(r^{-1})$; the unfolding must be detected by extracting poles, for example from ring-down transients, rather than from spectra. This is consistent with the finite-time estimates of Ref.~\cite{Mastiukova2026}.
+
+\subsection{Responsivity of the pole splitting}
+
+\begin{proposition}\label{prop:sense}
+Let $c^*(\eps)$ be a restored EP and perturb the controls along a real direction $e$, $c=c^*(\eps)+\delta e$. Then $\Delta=s(\eps)\delta+O(\delta^2)$ with $s(\eps)=s_\infty+O(\eps)$ and $s_\infty=4e\cdot\nabla_cq(A_0)$ at $c^*(0)$. If $s_\infty\neq0$, then $|z_+-z_-|=|s_\infty\delta|^{1/2}[1+O(\eps)+O(\delta)]$.
+\end{proposition}
+
+\begin{proof}
+$\Delta(\eps;c)$ is jointly analytic with $\Delta(\eps;c^*(\eps))=0$; its first derivative along $e$ at $c^*(\eps)$ is analytic in $\eps$ and equals $s_\infty$ at $\eps=0$.
+\end{proof}
+
+For E1 with $e$ along the detuning, $s_\infty=-2-4i\neq0$, and the square-root law holds with a responsivity that differs from the Markovian one by $O(r^{-1})$ [Fig.~\ref{fig:cross}(b)]. If instead the sensor is operated at the nominal Markovian EP, then $\Delta=4\kappa_1\eps+s_\infty\delta+\cdots$. The square-root law then holds only for $|\delta|\gg4|\kappa_1|/(|s_\infty|r)$, which is $5/r$ for E1; for smaller $\delta$ the splitting saturates at $|4\kappa_1/r|^{1/2}$. The cost of a finite bandwidth for pole-based readout is therefore an $O(r^{-1})$ recalibration of the operating point.
+
+\subsection{Noise-limited sensitivity}
+Responsivity is not sensitivity, which is limited by noise. We now include the measurement channels explicitly. Each system mode $j$ decays into its own channels with total amplitude rate $D_{jj}$ ($D$ diagonal), of which a probe port on mode $p$ carries the rate $\kappa_p\le D_{pp}$, and each auxiliary mode decays into its broadband channel. With the channel coupling matrix $L$ the model reads $\dot x=-iA_rx+L\xi_{\rm in}$, $\xi_{\rm out}=\xi_{\rm in}-L^Tx$, where $A_r=H-\tfrac{i}{2}LL^T$ with $H$ Hermitian, and the scattering matrix $S(\omega)=\mathbb 1-iL^T(\omega-A_r)^{-1}L$ is unitary for real $\omega$. A coherent probe with photon flux $|\alpha|^2$ at frequency $\omega$ enters port $p$, and all other inputs are in vacuum. The parameter $\delta$ enters only the system Hamiltonian, $\partial_\delta B=E$ with $E=E\dg$, while all channel couplings and reservoir parameters stay fixed. This excludes loss parameters, whose variation would also change $L$.
+
+\begin{proposition}\label{prop:noise}
+The quantum Fisher information (QFI) rate for $\delta$ carried by all output channels, $F_Q$, and that carried by the probed port alone, $F_p$ (attained by homodyne detection), are
+\begin{equation}
+\begin{aligned}
+  F_Q&=8|\alpha|^2w\dg(-\mathrm{Im}\,\chi_r)w,\qquad w=\sqrt{2\kappa_p}\,E\chi_re_p,\\
+  F_p&=16|\alpha|^2\kappa_p^2\big|(\chi_rE\chi_r)_{pp}\big|^2.
+\end{aligned}\label{eq:fisher}
+\end{equation}
+Both depend on the system response $\chi_r(\omega)$ alone. Hence, if $D\succeq d_{\min}\mathbb 1$ with $d_{\min}>0$, then for every $r>0$ and real $\omega$
+\begin{equation}
+\begin{aligned}
+  |F_{Q,r}-F_{Q,\infty}|&\le\frac{48\kappa_p\|E\|^2C}{d_{\min}^2}\,\frac{|\alpha|^2}{r},\\
+  |F_{p,r}-F_{p,\infty}|&\le\frac{64\kappa_p^2\|E\|^2C}{d_{\min}^3}\,\frac{|\alpha|^2}{r},
+\end{aligned}\label{eq:fisherbound}
+\end{equation}
+with $C$ from Eq.~\eqref{eq:respbound}, and $F_Q\le16\kappa_p\|E\|^2|\alpha|^2/d_{\min}^3$ for all parameters, the EP included. For thermal inputs with a common, $\delta$-independent occupation $\bar n$ in every channel, both are divided by $2\bar n+1$. The Fisher information of any specific measurement does not exceed the corresponding QFI.
+\end{proposition}
+
+The key step of the proof (Appendix~\ref{app:proofs}) is that the probe and the parameter both act on the system block, whose resolvent is exactly $\chi_r$, and that unitarity of $S$ turns $\|\partial_\delta S\,e_p\|^2$ into $-2\,\mathrm{Im}(w\dg\chi_rw)$.
+
+Two consequences follow. First, the QFI does not diverge as the EP is approached, even though the eigenvalue responsivity $|\partial_\delta(z_+-z_-)|$ diverges as $\delta^{-1/2}$ [Fig.~\ref{fig:noise}(b)]. There is no singular EP enhancement, in agreement with earlier analyses of passive EP sensors~\cite{Langbein2018,LauClerk2018,LoughlinSudhir2024}; whether a finite advantage exists relative to some non-EP operating point would require a specified baseline and is not addressed here. Second, finite bandwidth changes the QFI only at $O(r^{-1})$, uniformly in the probe frequency [Fig.~\ref{fig:noise}(a)]. The square-root pole splitting therefore does not produce a corresponding $O(r^{-1/2})$ correction to the QFI for estimating $\delta$. This statement concerns the estimation of $\delta$; it does not imply that the bandwidth itself, or its $O(r^{-1})$ effects, cannot be detected with enough probe photons. For a steady-state measurement of duration $\tau$, the Cram\'er--Rao bound $\Delta\delta\ge(\tau F_Q)^{-1/2}$ inherits the $O(r^{-1})$ relative correction where $F_{Q,\infty}>0$.
+
+For E1 with the probe on mode 1 ($\kappa_p=D_{11}=3$ and $E=\mathrm{diag}(\tfrac12,-\tfrac12)$, in units of $J$), $\max_\omega F_{Q,\infty}=0.343|\alpha|^2$ at the EP, well below the bound $12|\alpha|^2$, and $r\sup_\omega|F_{Q,r}-F_{Q,\infty}|\to0.218|\alpha|^2$. The QFI changes by less than $1\%$ for $10^{-6}\le\delta\le10^{-3}$, and at the restored EP for $r=100$ it differs from the Markovian value by about $1\%$.
+
+\begin{figure*}[t]
+\includegraphics[width=0.85\textwidth]{figures/fig5_noise_sensing.pdf}
+\caption{Noise-limited sensing for E1 at the Markovian EP, with vacuum inputs and the probe on mode 1. (a) QFI rate $F_Q$ (all output channels) versus probe frequency for $r=\infty$, $100$, and $10$, and the port Fisher information $F_p$ for $r=\infty$. (b) $\max_\omega F_Q$ versus the distance $\delta$ from the EP, for the Markovian model and for the restored EP at $r=100$, compared with the eigenvalue responsivity $|\partial_\delta(z_+-z_-)|\propto\delta^{-1/2}$ (modulus of the derivative of the complex splitting).}
+\label{fig:noise}
+\end{figure*}
+
+%======================================================================
+\section{Parameter requirements for an implementation}\label{sec:platforms}
+
+In physical units, E1 corresponds to an auxiliary resonator of linewidth $\kappa_a=rJ$ coupled with $g=\tfrac12\sqrt{J\kappa_a}$ to both system resonators, which yields a Markovian dissipative coupling $\gamma=J/2$. Adiabatic elimination requires the auxiliary mode to be fast compared with the system dynamics, $\kappa_a\gg\|B\|$ and $g\ll\kappa_a$; on this path $g/\kappa_a=1/(2\sqrt r)\ll1$. Because $D$ is an amplitude decay matrix, the local energy decay rates are $2D_{ii}$, that is, $6J$ and $2J$ in E1. Other choices, $D=\mathrm{diag}(k+2J,k)$ with smaller $k\ge0$, also give a Markovian EP, with different numbers. Table~\ref{tab:platforms} compares the exact splitting at the nominal EP and the exact EP displacement with the asymptotic formulas; the latter are accurate to $5\%$ for $r\gtrsim100$ but underestimate the splitting by a factor of $1.7$ at $r=10$. The estimates below are proposals based on parameter scales reported in experiments, not descriptions of realized devices.
+
+\begin{table}[t]
+\caption{E1 in units of $J$: slow-pole splitting at the nominal Markovian EP ($d=-1$, $\eta=1$), exact and from $\sqrt{4|\kappa_1|/r}$; restored-EP detuning shift $d^*+1$, exact and from Eq.~\eqref{eq:dstar}.}
+\label{tab:platforms}
+\begin{ruledtabular}
+\begin{tabular}{ccccc}
+$r=\kappa_a/J$ & $|z_+-z_-|$ & Asymptotic & $d^*+1$ & Asymptotic\\
+\hline
+10 & 2.57 & 1.50 & $-1.06$ & $-0.805$\\
+30 & 1.04 & 0.863 & $-0.212$ & $-0.201$\\
+100 & 0.495 & 0.473 & $-0.0533$ & $-0.0531$\\
+300 & 0.277 & 0.273 & $-0.0170$ & $-0.0170$\\
+1000 & 0.150 & 0.150 & $-0.00503$ & $-0.00503$
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\textit{Superconducting circuits.} Reference~\cite{Partanen2019} demonstrated a microwave resonator whose damping is tunable over about two orders of magnitude by a quantum-circuit refrigerator, capacitively coupled with $g/2\pi=7.2$~MHz to a second resonator of linewidth $2\pi\times(190$--$260)$~kHz. Our proposal requires three resonators instead: two system resonators and one damped auxiliary resonator. With $\kappa_a/2\pi=100$~MHz and $J/2\pi=1$~MHz, E1 gives $r=100$ and requires $g_{1,2}/2\pi=5$~MHz, as well as engineered local energy decay rates of $6$ and $2$~MHz on the system resonators. The predicted splitting at the nominal EP is $2\pi\times0.50$~MHz, about $0.2$ of the common pole decay rate, and must be extracted by fitting the complex poles. The EP displacement is $2\pi\times53$~kHz in detuning. Testing the $r^{-1/2}$ law along the path of this paper requires varying $\kappa_a$ at fixed $g^2/\kappa_a$, for example with a tunable coupler; tuning $\kappa_a$ at fixed $g$ changes $S$ and hence the Markovian EP. The measured linewidth of a refrigerator-damped resonator may include dephasing~\cite{Partanen2019}, so its energy decay rate must be calibrated separately. The individual ingredients of this proposal have been demonstrated separately, and non-Markovian EPs have been observed in a related circuit~\cite{ZhangPRL2025}, but we are not aware of a device that combines them in the required configuration; whether this operating point can be reached remains to be established experimentally.
+
+\textit{Cavity magnonics.} In dissipatively coupled cavity magnonics~\cite{Harder2018} the cavity has loaded damping $\beta_L=8.49\times10^{-3}$ at $\omega_c/2\pi=13.205$~GHz, that is, an energy linewidth $2\beta_L\omega_c/2\pi\approx224$~MHz in our convention. The reported couplings describe magnon--photon coupling in a different geometry, so a concrete three-mode design would be needed for a quantitative mapping. As a scale estimate only, a coherent coupling $g/2\pi=17$~MHz to such a cavity would give $J/2\pi\approx5.2$~MHz and $r\approx43$, where the asymptotic formula underestimates the exact splitting by $11\%$ and the exact reduction~\eqref{eq:riccati} should be used.
+
+%======================================================================
+\section{Conclusion}\label{sec:conclusion}
+
+A finite-bandwidth reservoir carries three layers of information about an EP. The zeroth memory moment $S$ fixes the Markovian generator and the EP location. The first moment $T$ decides, through the single number $\tr(NT)$, whether the EP unfolds as $r^{-1/2}$. Higher moments always enter $\Delta_2$ but control the leading behavior only when $\tr(NT)=0$. Because $\tr(NT)$ is basis independent and, for a single correlation time, fixed by $A_0$ and $S$, statements such as ``common reservoirs destroy the EP while independent ones preserve it'' do not hold in general; the decisive property is the anisotropy of the memory relative to the EP eigenvector structure. For applications, the square-root responsivity of an EP survives a finite bandwidth after an $O(r^{-1})$ recalibration of the operating point, the QFI of a passive sensor for a Hamiltonian parameter does not diverge at the EP and depends on the bandwidth only at $O(r^{-1})$, and the memory anisotropy is itself measurable through the pole splitting at the nominal EP or the location of the restored EP.
+
+Our analysis covers second-order EPs and reservoirs that are sums of Lorentzians, in the large-bandwidth regime $r\gg\|B\|,\|V\|^2$. The leading criterion holds for any number of system modes, and the pole and response statements are temperature independent for linear bosonic reservoirs. We have not treated higher-order EPs, non-Lorentzian spectral densities beyond the first-moment statement, nonlinear or non-Gaussian reservoirs, active or nonreciprocal sensors, unequal channel temperatures, or nonclassical probes, and the implementation parameters of Sec.~\ref{sec:platforms} remain to be tested experimentally. Adiabatic elimination near EPs in coupled waveguides was studied in Ref.~\cite{Sharaf2018}.
+
+\begin{acknowledgments}
+[Acknowledgments and funding.] 
+\end{acknowledgments}
+
+\section*{Data availability}
+The code that generates all figures and numerical values in this article ---.
+
+%======================================================================
+\appendix
+
+\section{Proofs}\label{app:proofs}
+
+\textit{Riccati recursion.} Write $X=\sum_n\eps^nX_n$ and $Z_{j,n}=VP^{-j}X_n$. Equation~\eqref{eq:riccati} gives $Z_{j,0}=-2iVP^{-j-1}V\dg$ and $Z_{j,n}=2i\big[Z_{j+1,n-1}B+\sum_{a+b=n-1}Z_{j+1,a}Z_{0,b}\big]$, and $\Aeff=B+\sum_n\eps^nZ_{0,n}$. This yields $A_1=TA_0$ and $A_2=UA_0^2+T^2A_0$. If all $VP^{-k}V\dg$ are scalar, induction shows that every $Z_{j,n}$, and hence every coefficient of $\Aeff$, is a polynomial in $B$.
+
+\textit{Proof of Eq.~\eqref{eq:respbound}.} For a square matrix $M$ let $\mathrm{Im}\,M=(M-M\dg)/2i$, and let $\succeq$ denote the Loewner order. Fix $\omega\in\mathbb R$ and $\eps>0$, and let $M_r=B+\Sigma_r(\omega)$ and $M_\infty=A_0$, so that $\chi_r=(\omega-M_r)^{-1}$ and $\chi_\infty=(\omega-M_\infty)^{-1}$.
+(a) $\Sigma_r(\omega)+iS=-\eps\omega V(\eps\omega+\tfrac{i}{2}P)^{-1}(\tfrac{i}{2}P)^{-1}V\dg$, and $|\eps\omega+i\rho_\ell/2|\ge\rho_\ell/2$, so $\|\Sigma_r(\omega)+iS\|_2\le4\eps|\omega|\|V\|^2/\rho_{\min}^2$.
+(b) $-\mathrm{Im}\,\Sigma_r(\omega)=V\mathrm{diag}_\ell\big[\tfrac{\rho_\ell/2}{\eps^2\omega^2+\rho_\ell^2/4}\big]V\dg\succeq0$ and $-\mathrm{Im}(-iS)=S\succeq0$, so $-\mathrm{Im}\,M\succeq d_{\min}\mathbb 1$ for $M=M_r,M_\infty$. For any unit vector $x$, $|x\dg(\omega-M)x|\ge d_{\min}$; the numerical range of $\omega-M$ thus excludes a disk of radius $d_{\min}$, and $\|(\omega-M)^{-1}\|_2\le d_{\min}^{-1}$.
+(c) $\|\Sigma_r(\omega)\|_2,\|S\|_2\le2\|V\|^2/\rho_{\min}$, so $\|M\|_2\le R$ and $\|(\omega-M)^{-1}\|_2\le(|\omega|-R)^{-1}$ for $|\omega|>R$.
+(d) The resolvent identity gives $\chi_r-\chi_\infty=\chi_r(\Sigma_r+iS)\chi_\infty$. With $b(\omega)=d_{\min}^{-1}$ for $|\omega|\le R+d_{\min}$ and $b(\omega)=(|\omega|-R)^{-1}$ otherwise, (a)--(c) give $\|\chi_r-\chi_\infty\|_2\le4\eps\|V\|^2\rho_{\min}^{-2}|\omega|b(\omega)^2$. The function $|\omega|b(\omega)^2$ is nondecreasing on $[0,R+d_{\min}]$ and decreasing beyond, so its supremum is $(R+d_{\min})/d_{\min}^2$. No smallness of $\eps$ is assumed.
+
+\textit{Proof of Proposition~\ref{prop:noise}.} We use two standard results: for a multimode coherent state in which a parameter $\theta$ enters only the displacement $\boldsymbol\alpha(\theta)$, the QFI is $4\|\partial_\theta\boldsymbol\alpha\|^2$; for uncorrelated displaced thermal states with identical, parameter-independent occupation $\bar n$, it is divided by $2\bar n+1$. Let $\Gamma=LL^T$ and $G=(\omega-A_r)^{-1}$. Then $G^{-1}-G^{-\dagger}=i\Gamma$, so $G\dg\Gamma G=i(G-G\dg)$ and $S\dg S=\mathbb 1$. With vacuum in the unprobed channels, the passive linear map $S$ produces a product of coherent states with amplitudes $S(\omega)e_p\alpha$, and $\delta$ enters only these amplitudes. Because $\partial_\delta A_r=E\oplus0$, $Le_p=\sqrt{2\kappa_p}e_p\oplus0$, and the system block of $G$ is the Schur complement $\chi_r$, we have $\partial_\delta S\,e_p=-iL^TG(w\oplus0)$. Hence $\|\partial_\delta Se_p\|^2=(w\oplus0)\dg G\dg\Gamma G(w\oplus0)=-2\,\mathrm{Im}(w\dg\chi_rw)$ and $\partial_\delta S_{pp}=-2i\kappa_p(\chi_rE\chi_r)_{pp}$, which proves Eq.~\eqref{eq:fisher}. The bounds~\eqref{eq:fisherbound} follow from $\|\chi\|\le d_{\min}^{-1}$, $\|w\|\le\sqrt{2\kappa_p}\|E\|/d_{\min}$, $\|w_r-w_\infty\|\le\sqrt{2\kappa_p}\|E\|\|\chi_r-\chi_\infty\|$, and Eq.~\eqref{eq:respbound}. With common thermal occupation $\bar n$ the output covariance is $(\bar n+\tfrac12)SS\dg=(\bar n+\tfrac12)\mathbb 1$, independent of $\delta$, so the second result applies. If the occupations differ, the covariance depends on $\delta$ and this form no longer holds.
+
+\section{Numerical methods}\label{app:num}
+
+Slow poles are zeros of $F_r(z)=\det[z-B-\Sigma_r(z)]$, which involves only $O(1)$ quantities. They are found by Newton iteration started from Theorem~\ref{thm:unfold}. A root is accepted only if the step falls below $\max(10^{-13}|z|,10\epsilon_F/|F_r'|)$ within the iteration limit, where $\epsilon_F\approx10^{-15}$ is the round-off error of $F_r$, and if $|F_r|\le10^{-10}$. The second root is obtained by deflation and then polished on the undeflated $F_r$ with the same test. Root pairs whose implied splitting is below $10^{-7}$ are reported as unresolved at working precision; this does not certify an exact double root (E2 with $\alpha=1+10^{-10}$ at $r=10^6$ has a genuine splitting of $3\times10^{-8}$), and exact degeneracy is asserted only where it is proved (E2 with $\alpha=1$). All roots were cross-checked against eigenvalues of the full matrix~\eqref{eq:model} for $r\le10^4$; the deviation is below $10^{-11}$ for E1 and E2 ($\alpha=2$) and $4\times10^{-9}$ for E3, consistent with the conditioning of nearly defective eigenvalues. Restored EPs solve $F_r=F_r'=0$ and are confirmed by a single vanishing singular value of $A_r-z^*$.
+
+The identities in the proof of Theorem~\ref{thm:unfold}, the coefficients $A_1$, $A_2$, and $\Delta_2$ for E1--E3, the exact degeneracy of E2 with $\alpha=1$ through $O(\eps^6)$, and the coefficients in Eq.~\eqref{eq:dstar} were verified in exact rational arithmetic. The constant $C=10.548934556\ldots$ for E1 was evaluated from its closed form with rigorous rational bounds. The response supremum was computed on $|\omega|\le30$ and made global with the tail bound of Appendix~\ref{app:proofs}. Equation~\eqref{eq:fisher} and the unitarity of $S$ were checked against the full $(2+m)$-mode scattering matrix to a relative precision of $10^{-8}$. For a passive three-mode example, Eq.~\eqref{eq:nmode} agrees with the full model to $3\times10^{-5}$ at $r=10^6$. The code (Python with NumPy and Matplotlib) registers 189 checks with explicit tolerances and stops with an error if any fails.
+
+\bibliography{refs}
+
+\end{document}

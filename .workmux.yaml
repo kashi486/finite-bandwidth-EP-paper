@@ -1,0 +1,4 @@
+# workmux project config
+files:
+  symlink:
+    - lean/.lake   # share the built Lean/mathlib cache instead of rebuilding per worktree
