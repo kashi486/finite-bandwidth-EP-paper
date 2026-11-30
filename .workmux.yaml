@@ -2,3 +2,8 @@
 files:
   symlink:
     - lean/.lake   # share the built Lean/mathlib cache instead of rebuilding per worktree
+
+post_create:
+  - '<global>'
+  # Used by scripts/paper-review.sh: seed the new worktree's _reviews/ with input files
+  - 'if [ -n "${WM_SEED_DIR:-}" ] && [ -d "$WM_SEED_DIR" ]; then mkdir -p _reviews && cp -R "$WM_SEED_DIR"/. _reviews/; fi'

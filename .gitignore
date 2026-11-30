@@ -17,3 +17,7 @@ __pycache__/
 
 # macOS
 .DS_Store
+
+# paper-review.sh working files
+_reviews/
+reviews/
