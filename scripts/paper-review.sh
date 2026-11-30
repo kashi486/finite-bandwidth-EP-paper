@@ -350,20 +350,24 @@ APPROVED=0
 round=1
 while [ "$round" -le "$MAX_ROUNDS" ]; do
   log "== Phase 3: verify round $round =="
-  if [ "$DRY_RUN" = 0 ]; then
-    git diff "${BASE}..${FIX}" -- . ':(exclude)_reviews' > "${OUT}/fix-$round.diff"
-    cp "$(wt_path "${FIX}")/_reviews/plan.md" "${OUT}/2-plan.md" 2>/dev/null || true
+  if [ -n "$RESUME" ] && [ -f "${OUT}/3-verify-$round-claude.md" ] && [ -f "${OUT}/3-verify-$round-agy.md" ]; then
+    log "Resuming: verify round $round already done."
+  else
+    if [ "$DRY_RUN" = 0 ]; then
+      git diff "${BASE}..${FIX}" -- . ':(exclude)_reviews' > "${OUT}/fix-$round.diff"
+      cp "$(wt_path "${FIX}")/_reviews/plan.md" "${OUT}/2-plan.md" 2>/dev/null || true
+    fi
+    make_verify_prompt "$round"
+    for wt in "$RV_CLAUDE" "$RV_AGY"; do
+      give "${OUT}/fix-$round.diff" "$wt" "fix.diff"
+      give "${OUT}/2-plan.md"       "$wt" "plan.md"
+      send_agent "$wt" "${PROMPTS}/p3-verify-$round.md"
+    done
+    wait_for "$RV_CLAUDE" "_reviews/p3-$round.done" "Claude verify $round"
+    wait_for "$RV_AGY"    "_reviews/p3-$round.done" "Antigravity verify $round"
+    collect "$RV_CLAUDE" "_reviews/verify-$round.md" "3-verify-$round-claude.md"
+    collect "$RV_AGY"    "_reviews/verify-$round.md" "3-verify-$round-agy.md"
   fi
-  make_verify_prompt "$round"
-  for wt in "$RV_CLAUDE" "$RV_AGY"; do
-    give "${OUT}/fix-$round.diff" "$wt" "fix.diff"
-    give "${OUT}/2-plan.md"       "$wt" "plan.md"
-    send_agent "$wt" "${PROMPTS}/p3-verify-$round.md"
-  done
-  wait_for "$RV_CLAUDE" "_reviews/p3-$round.done" "Claude verify $round"
-  wait_for "$RV_AGY"    "_reviews/p3-$round.done" "Antigravity verify $round"
-  collect "$RV_CLAUDE" "_reviews/verify-$round.md" "3-verify-$round-claude.md"
-  collect "$RV_AGY"    "_reviews/verify-$round.md" "3-verify-$round-agy.md"
 
   v1=$(verdict_of "${OUT}/3-verify-$round-claude.md")
   v2=$(verdict_of "${OUT}/3-verify-$round-agy.md")
@@ -375,10 +379,18 @@ while [ "$round" -le "$MAX_ROUNDS" ]; do
   fi
 
   log "Codex addresses round $round feedback"
-  make_refix_prompt "$round"
-  give "${OUT}/3-verify-$round-claude.md" "${FIX}" "verify-$round-claude.md"
-  give "${OUT}/3-verify-$round-agy.md"    "${FIX}" "verify-$round-agy.md"
-  send_agent "${FIX}" "${PROMPTS}/p2-refix-$round.md"
+  if [ -n "$RESUME" ] && [ -f "$(wt_path "${FIX}")/_reviews/p2-refix-$round.done" ]; then
+    log "Resuming: Codex refix $round already done."
+  else
+    make_refix_prompt "$round"
+    give "${OUT}/3-verify-$round-claude.md" "${FIX}" "verify-$round-claude.md"
+    give "${OUT}/3-verify-$round-agy.md"    "${FIX}" "verify-$round-agy.md"
+    if [ -n "$RESUME" ] && [ "$DRY_RUN" = 0 ]; then
+      # An interrupted refix may have left partial edits; tell Codex to continue from them.
+      printf '\n（上次处理被中断，%s 里可能已有你的部分修改，请在此基础上继续完成。）\n' "${FILE}" >> "${PROMPTS}/p2-refix-$round.md"
+    fi
+    send_agent "${FIX}" "${PROMPTS}/p2-refix-$round.md"
+  fi
   wait_for "${FIX}" "_reviews/p2-refix-$round.done" "Codex refix $round"
   commit_in "${FIX}" "Address verify round $round feedback (${RUN})"
   round=$((round + 1))
@@ -389,7 +401,8 @@ FINAL="${FIX}"
 if [ "$DO_CLARITY" = 1 ]; then
   # Phase 4a: Claude clarity rewrite (branch from Codex's result)
   log "== Phase 4: clarity rewrite (Claude, then Antigravity) =="
-  add_agent "$CL_CLAUDE" "$A_CLAUDE" "${FIX}" "${PROMPTS}/p4-clarity-claude.md"
+  if [ -n "$RESUME" ] && wt_exists "$CL_CLAUDE"; then log "Resuming: Claude clarity worktree exists."
+  else add_agent "$CL_CLAUDE" "$A_CLAUDE" "${FIX}" "${PROMPTS}/p4-clarity-claude.md"; fi
   wait_for "$CL_CLAUDE" "_reviews/p4.done" "Claude clarity rewrite"
   collect "$CL_CLAUDE" "_reviews/clarity-claude.md" "4-clarity-claude.md"
   commit_in "$CL_CLAUDE" "Clarity rewrite by Claude (${RUN})"
@@ -399,7 +412,8 @@ if [ "$DO_CLARITY" = 1 ]; then
     git diff "${FIX}..$CL_CLAUDE" -- . ':(exclude)_reviews' > "${OUT}/4-clarity-claude.diff"
   fi
   SEED=$(seed "$CL_AGY" "${OUT}/4-clarity-claude.diff:clarity-claude.diff" "${OUT}/4-clarity-claude.md:clarity-claude-notes.md")
-  add_agent "$CL_AGY" "$A_AGY" "$CL_CLAUDE" "${PROMPTS}/p4-clarity-agy.md" "$SEED"
+  if [ -n "$RESUME" ] && wt_exists "$CL_AGY"; then log "Resuming: Antigravity polish worktree exists."
+  else add_agent "$CL_AGY" "$A_AGY" "$CL_CLAUDE" "${PROMPTS}/p4-clarity-agy.md" "$SEED"; fi
   wait_for "$CL_AGY" "_reviews/p5.done" "Antigravity polish"
   collect "$CL_AGY" "_reviews/clarity-agy.md" "5-clarity-agy.md"
   commit_in "$CL_AGY" "Clarity polish by Antigravity (${RUN})"
