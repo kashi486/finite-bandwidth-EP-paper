@@ -25,6 +25,9 @@
 #   --cleanup RUN  Close the windows and remove the worktrees of run RUN (e.g. 1130-1420).
 #                  Branches are kept, so merged or unmerged results are not lost.
 #   -h             Show this help
+#
+# Environment: PR_CLAUDE / PR_CODEX / PR_AGY pick the workmux agent for each role
+# (default claude / codex / agy), e.g. named agents with auto-approval settings.
 
 set -euo pipefail
 
@@ -92,6 +95,11 @@ BASE=$(git branch --show-current)
 if [ -n "$(git status --porcelain -- "$FILE")" ]; then
   warn "$FILE has uncommitted changes; agents will see the last committed version on '$BASE'."
 fi
+
+# Agent commands (override to use named workmux agents, e.g. PR_CODEX=codex-auto)
+A_CLAUDE="${PR_CLAUDE:-claude}"
+A_CODEX="${PR_CODEX:-codex}"
+A_AGY="${PR_AGY:-agy}"
 
 RUN=$(date +%m%d-%H%M)
 OUT="$REPO/reviews/$RUN"
@@ -306,8 +314,8 @@ log "Run $RUN — file: $FILE, base branch: $BASE, outputs: reviews/$RUN/"
 
 # Phase 1: independent reviews
 log "== Phase 1: Claude + Antigravity review =="
-add_agent "$RV_CLAUDE" claude "$BASE" "$PROMPTS/p1-review.md"
-add_agent "$RV_AGY"    agy    "$BASE" "$PROMPTS/p1-review.md"
+add_agent "$RV_CLAUDE" "$A_CLAUDE" "$BASE" "$PROMPTS/p1-review.md"
+add_agent "$RV_AGY"    "$A_AGY"    "$BASE" "$PROMPTS/p1-review.md"
 wait_for "$RV_CLAUDE" "_reviews/p1.done" "Claude review"
 wait_for "$RV_AGY"    "_reviews/p1.done" "Antigravity review"
 require_file "$RV_CLAUDE" "_reviews/review.md" "Claude"
@@ -318,7 +326,7 @@ collect "$RV_AGY"    "_reviews/review.md" "1-review-agy.md"
 # Phase 2: Codex fixes
 log "== Phase 2: Codex revises =="
 SEED=$(seed "$FIX" "$OUT/1-review-claude.md:review-claude.md" "$OUT/1-review-agy.md:review-agy.md")
-add_agent "$FIX" codex "$BASE" "$PROMPTS/p2-fix.md" "$SEED"
+add_agent "$FIX" "$A_CODEX" "$BASE" "$PROMPTS/p2-fix.md" "$SEED"
 wait_for "$FIX" "_reviews/p2.done" "Codex revision"
 require_file "$FIX" "_reviews/plan.md" "Codex"
 commit_in "$FIX" "Revise $FILE per Claude + Antigravity review ($RUN)"
@@ -367,7 +375,7 @@ FINAL="$FIX"
 if [ "$DO_CLARITY" = 1 ]; then
   # Phase 4a: Claude clarity rewrite (branch from Codex's result)
   log "== Phase 4: clarity rewrite (Claude, then Antigravity) =="
-  add_agent "$CL_CLAUDE" claude "$FIX" "$PROMPTS/p4-clarity-claude.md"
+  add_agent "$CL_CLAUDE" "$A_CLAUDE" "$FIX" "$PROMPTS/p4-clarity-claude.md"
   wait_for "$CL_CLAUDE" "_reviews/p4.done" "Claude clarity rewrite"
   collect "$CL_CLAUDE" "_reviews/clarity-claude.md" "4-clarity-claude.md"
   commit_in "$CL_CLAUDE" "Clarity rewrite by Claude ($RUN)"
@@ -377,7 +385,7 @@ if [ "$DO_CLARITY" = 1 ]; then
     git diff "$FIX..$CL_CLAUDE" -- . ':(exclude)_reviews' > "$OUT/4-clarity-claude.diff"
   fi
   SEED=$(seed "$CL_AGY" "$OUT/4-clarity-claude.diff:clarity-claude.diff" "$OUT/4-clarity-claude.md:clarity-claude-notes.md")
-  add_agent "$CL_AGY" agy "$CL_CLAUDE" "$PROMPTS/p4-clarity-agy.md" "$SEED"
+  add_agent "$CL_AGY" "$A_AGY" "$CL_CLAUDE" "$PROMPTS/p4-clarity-agy.md" "$SEED"
   wait_for "$CL_AGY" "_reviews/p5.done" "Antigravity polish"
   collect "$CL_AGY" "_reviews/clarity-agy.md" "5-clarity-agy.md"
   commit_in "$CL_AGY" "Clarity polish by Antigravity ($RUN)"
