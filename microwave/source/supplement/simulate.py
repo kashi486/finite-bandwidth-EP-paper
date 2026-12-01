@@ -62,6 +62,20 @@ def thresholds():
             'upper_tone_inner1_drift_MHz': lambda x: contrast(np.concatenate(
                 (s[:2], scatter(TONES[2:], parameter_offset(p, 3, x))))),
         }
+        for side in (0, 1):
+            def port_error(x, phase, receiver_only, side=side):
+                gain = np.ones(2, complex)
+                gain[side] = np.exp(1j*x) if phase else 1+x
+                observed = gain[:, None]*s
+                return contrast(observed if receiver_only else observed*gain)
+            for phase in (False, True):
+                kind = 'phase_rad' if phase else 'amplitude'
+                tests[f'receiver{side+1}_{kind}'] = lambda x, ph=phase, fn=port_error: fn(x,ph,True)
+                if side == 1:
+                    tests[f'right_one_pass_{kind}'] = lambda x, ph=phase, fn=port_error: fn(x,ph,False)
+        tests['probe2_fraction'] = lambda x: contrast(s, [1, 1+x])
+        tests['upper_tone_inner2_drift_MHz'] = lambda x: contrast(np.concatenate(
+            (s[:2], scatter(TONES[2:], parameter_offset(p, 4, x)))))
         # Reciprocal additive electronic feedthrough with either quadrature.
         for phase in [0, np.pi/2]:
             leak = np.array([[0, 1], [1, 0]])*np.exp(1j*phase)
@@ -69,12 +83,14 @@ def thresholds():
         for name, fun in tests.items():
             rows.append(dict(exchange=u, error=name, allowance=.1*TARGET,
                              limit=interval(fun, .1*TARGET)))
-        for idx in [0, 1, 3, 5, 9]:
+        for idx in [0, 1, 2, 3, 4, 5, 6, 9, 10]:
             fun = lambda x, k=idx: gap(parameter_offset(p, k, x))
             rows.append(dict(exchange=u, error=NAMES[idx]+'_MHz', allowance=.1*LEADING,
                              limit=interval(fun, .1*LEADING)))
         rows.append(dict(exchange=u, error='stray_cL_a2_MHz', allowance=.1*LEADING,
                          limit=interval(lambda x: gap(p, x), .1*LEADING)))
+        rows.append(dict(exchange=u, error='stray_cR_a1_MHz', allowance=.1*LEADING,
+                         limit=interval(lambda x: gap(p, (0.,x)), .1*LEADING)))
     csv_file('tolerances.csv', rows)
 
 
@@ -120,6 +136,18 @@ def spectra():
                        receiver_only_dwell_s=(sensitivity*sigma(1.)/target)**2,
                        independent_probe_floor_MHz=rate_floor,
                        dwell_with_probe_uncertainty_s=(sensitivity*sigma(1.))**2/(target**2-rate_floor**2))
+    reflections = 1-PROBE/halfwidths
+    gain_derivative = 2*PROBE*np.diff(reflections/(1-reflections)**2,axis=1).ravel()
+    gain_floor = np.linalg.norm(gain_derivative)*1e-4
+    variance_left = target**2 - rate_floor**2 - gain_floor**2
+    dwell = (sensitivity*sigma(1.))**2/variance_left
+    calibration.update(
+        reference_gain_derivative_MHz=gain_derivative.tolist(),
+        gain_floor_MHz=gain_floor,
+        isolated_photons_off_on=(POWER*PROBE/(PLANCK*6e9*2*np.pi*1e6*halfwidths**2)).tolist(),
+        dwell_with_gain_and_probe_s=dwell,
+        dwell_with_gain_and_probe_at_5p6_dB_lower_power_s=dwell*10**.56,
+        fractional_probe_ceiling_at_two_sigma=np.sqrt((target/2)**2-gain_floor**2)/(np.sqrt(2)*GAMMA))
     return dict(calibration=calibration, port_peaks_amplitude_and_offset_MHz=values, inner_photons_on_resonance=occupancy.tolist(),
                 center_S11=scatter([0.],p)[0,0,0].real, moment_contrast=TARGET, leading_MHz2=LEADING)
 
@@ -159,6 +187,14 @@ def decisions():
                              abs_cut=c, paired_cut=d, relative_count=int(sum(a-b>d)),
                              opposite_count=int(sum((a>c)&(b < -c))),
                              mean_A=np.mean(a), mean_B=np.mean(b)))
+    # Additional load-step controls use the same trained thresholds and new records.
+    for step in (-.001, -.003):
+        ref = next(r for r in rows if r['case']=='load_step' and r['dwell_s']==.3)
+        a, b = paired(rng, 0, 0, .3, step)
+        rows.append(dict(ref, case=f'load_step_{abs(step):g}',
+                         relative_count=int(sum(a-b>ref['paired_cut'])),
+                         opposite_count=int(sum((a>ref['abs_cut']) & (b < -ref['abs_cut']))),
+                         mean_A=np.mean(a), mean_B=np.mean(b)))
     csv_file('detection.csv', rows)
 
 

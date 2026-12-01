@@ -26,8 +26,9 @@ def design(exchange):
 def matrix(p, stray=0.):
     j, k1, k2, f1, f2, gl, gr, kl, kr, dl, dr, _, _ = p
     left, right = np.sqrt([gl*kl/2, gr*kr/2])
-    return np.array([[f1-.5j*k1, j, left, 0.], [j, f2-.5j*k2, stray, right],
-                     [left, stray, dl-.5j*kl, 0.], [0., right, 0., dr-.5j*kr]])
+    left_stray, right_stray = stray if np.ndim(stray) else (stray, 0.)
+    return np.array([[f1-.5j*k1, j, left, right_stray], [j, f2-.5j*k2, left_stray, right],
+                     [left, left_stray, dl-.5j*kl, 0.], [right_stray, right, 0., dr-.5j*kr]])
 
 
 def poles(p, stray=0.):
