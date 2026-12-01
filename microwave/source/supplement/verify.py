@@ -5,6 +5,8 @@ from pathlib import Path
 import numpy as np
 from numpy.polynomial import Polynomial
 
+from pole_estimator import fit
+from pole_sweep import GRID, matched_moment_control
 from circuit import GAMMA, J, PROBE, design, gap, matrix, moments, poles, scatter, TONES
 
 HERE = Path(__file__).resolve().parent
@@ -52,11 +54,38 @@ def main():
         trials = list(csv.DictReader(handle))
     with (HERE/'pole_fit.json').open() as handle:
         summary = json.load(handle)
-    for s in ['A','B','control1','control2']:
-        group = [r for r in trials if r['setting']==s]
+    for setting in {r['setting'] for r in trials}:
+        group = [r for r in trials if r['setting'] == setting]
         assert len(group) == 400
-        assert sum(int(r['accepted']) for r in group) == summary[s]['accepted']
-    print('Verified quartic roots, exact control factorization, three/four-tone inversion, wide-band limit and pole trial counts.')
+        assert sum(int(r['accepted']) for r in group) == summary[setting]['accepted']
+    pairs = [('exchange','A','B'), ('stationary','control1','control2'),
+             ('loss','lossA','lossB'), ('long','longA','longB'),
+             ('longStationary','longControl1','longControl2'), ('matched','matched1','matched2')]
+    pairs += [(k,k+'A',k+'B') for k in ['normal1','normal2','normal5','package','slope']]
+    for name, first, second in pairs:
+        a = {int(r['trial']): r for r in trials if r['setting'] == first}
+        b = {int(r['trial']): r for r in trials if r['setting'] == second}
+        assert a.keys() == b.keys() == set(range(400))
+        both = sum(a[i]['accepted'] == b[i]['accepted'] == '1' for i in a)
+        signs = sum(a[i]['orientation'] == '-1' and b[i]['orientation'] == '1' for i in a)
+        assert summary[name+'_pairs'] == dict(both_fits_accepted=both, reversal=signs)
+
+    # Fit exact records without injecting the pole positions. The double fast
+    # root has a genuine second-order term at the equal-width setting.
+    controls = [design(u) for u in (1,0,-1)] + [matched_moment_control()]
+    for p in controls:
+        y = np.concatenate([scatter(GRID,p), np.broadcast_to(np.eye(2),(2,2,2))])
+        pars, rms, converged = fit(GRID, y.reshape(-1,4))
+        roots = poles(p)
+        assert converged and rms < 1e-8
+        # Relative tolerance matches the fitted-parameter stopping precision.
+        np.testing.assert_allclose(pars[[1,3]], (roots[::2]-roots[1::2])**2,
+                                   rtol=1e-5, atol=1e-6)
+    p = matched_moment_control()
+    np.testing.assert_allclose(moments(scatter(TONES,p)), [.03,.03], atol=1e-12)
+    assert abs(gap(p)) < 1e-12
+    print('Verified quartic roots, both double poles, matched-moment control, noiseless fits, '
+          'three/four-tone inversions, wide-band limit and all paired trial counts.')
 
 
 if __name__ == '__main__':

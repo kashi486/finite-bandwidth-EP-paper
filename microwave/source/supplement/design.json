@@ -13,7 +13,25 @@
     "differential_loss_sd_MHz_at_1s": 0.0011951378633645554,
     "receiver_only_dwell_s": 5.713418049790378,
     "independent_probe_floor_MHz": 0.00042426406871192855,
-    "dwell_with_probe_uncertainty_s": 20.405064463537077
+    "dwell_with_probe_uncertainty_s": 20.405064463537077,
+    "reference_gain_derivative_MHz": [
+      1.4000000000000015,
+      0.18787878787878803
+    ],
+    "gain_floor_MHz": 0.00014125503314695753,
+    "isolated_photons_off_on": [
+      [
+        5.5701325281960425,
+        3.868147589025029
+      ],
+      [
+        50.13119275376438,
+        19.58249716943921
+      ]
+    ],
+    "dwell_with_gain_and_probe_s": 28.540253500022626,
+    "dwell_with_gain_and_probe_at_5p6_dB_lower_power_s": 103.62339723433793,
+    "fractional_probe_ceiling_at_two_sigma": 0.00048618135396996285
   },
   "port_peaks_amplitude_and_offset_MHz": {
     "S11": [

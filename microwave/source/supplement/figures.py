@@ -28,19 +28,21 @@ def device():
                            facecolor='#dfecf0' if inner else '#f3e6d9',edgecolor=INK,lw=.9)
         ax.add_patch(box)
         ax.text(x,0,n,ha='center',va='center',fontsize=13)
-        ax.plot([x,x],[.36,.75],color=INK,lw=.85)
+        ax.plot([x,x],[.36,.75],color=INK,lw=.85,ls='-' if inner else '--')
         ax.plot([x-.22,x+.22],[.75,.75],color=INK,lw=1.8)
         name=['Left cold load','VNA port 1','VNA port 2','Right cold load'][i]
         ax.text(x,.88,name,ha='center',fontsize=8.5)
         rate=[r'$\kappa_{e,L}$',r'$k_{e,1}$',r'$k_{e,2}$',r'$\kappa_{e,R}$'][i]
         ax.text(x+.11,.46,rate,va='center',fontsize=8)
     for (x,_),(y,_),label in zip(nodes,nodes[1:],['$g_L$','$J$','$g_R$']):
-        ax.plot([x+.54,y-.54],[0,0],color=INK,lw=1.1)
+        ax.plot([x+.54,y-.54],[0,0],color=INK,lw=1.1,ls='-' if label=='$J$' else '--')
         ax.text((x+y)/2,.12,label,ha='center',fontsize=10)
-    ax.plot([3.65,3.65],[-.36,-.7],color=INK,lw=.85)
+    ax.plot([3.65,3.65],[-.36,-.7],color=INK,lw=.85,ls='--')
     ax.plot([3.43,3.87],[-.70,-.70],color=INK,lw=1.8)
     ax.text(3.65,-.99,'Loss trim, $4J$',ha='center')
-    for x,label in [(1.2,'Auxiliary'),(6.35,'System'),(8.8,'Auxiliary')]:
+    ax.plot([3.10,3.10,3.53],[-.34,-.44,-.44],color='#59616a',lw=.7)
+    ax.plot([3.77,6.90,6.90],[-.44,-.44,-.34],color='#59616a',lw=.7)
+    for x,label in [(1.2,'Auxiliary'),(5,'Inner system'),(8.8,'Auxiliary')]:
         ax.text(x,-.58,label,ha='center',color='#59616a',fontsize=7.6)
     fig.subplots_adjust(0,.01,1,.99)
     fig.savefig(OUT/'circuit.pdf')
@@ -98,12 +100,18 @@ def decisions():
     ax=axs[1]
     p=np.genfromtxt(HERE/'pole_fit_trials.csv',delimiter=',',names=True,dtype=None,encoding='utf-8')
     for u,col,label in [(1,A,'Setting A'),(-1,B,'Setting B')]:
-        sel=p['exchange']==u
-        ax.hist(p['fit_real'][sel],bins=np.linspace(-.42,.32,74),histtype='step',lw=1.5,color=col,label=label)
-        ax.axvline(p['true_real'][sel].mean(),ls=':',lw=.8,color=col)
-    ax.axvline(0,color=INK,lw=.7)
+        sel = p['setting'] == label[-1]
+        bins = np.linspace(-.42,.32,75)
+        # The first and last bins also retain values beyond the displayed range.
+        for accepted, style in [(1,'-'), (0,'--')]:
+            values = p['fit_real'][sel & (p['accepted']==accepted)]
+            ax.hist(np.clip(values,bins[0],bins[-1]), bins=bins, histtype='step',
+                    lw=1.4 if accepted else 1., ls=style, color=col,
+                    label=label if accepted else None)
+    for cut in [-.0541666667,.0541666667]:
+        ax.axvline(cut,ls=':',color=INK,lw=.9)
     ax.set(xlabel=r'Fitted Re $\mathcal{G}/(2\pi)^2$ (MHz$^2$)',ylabel='Trials per bin',xlim=(-.42,.32))
-    ax.legend(loc='upper center',fontsize=6.8)
+    ax.legend(loc='upper left',fontsize=6.8)
     for ax,title in zip(axs,['(a) Three-tone measurements','(b) Independent pole fits']):
         ax.set_title(title,loc='left',fontsize=9.2)
     fig.savefig(OUT/'detection.pdf')
