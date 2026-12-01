@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{14}%
+\begin{thebibliography}{24}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -50,6 +50,16 @@
 \providecommand \BibitemShut  [1]{\csname bibitem#1\endcsname}%
 \let\auto@bib@innerbib\@empty
 %</preamble>
+\bibitem [{\citenamefont {Miri}\ and\ \citenamefont
+  {Al{\`u}}(2019)}]{MiriAlu2019}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.-A.}\ \bibnamefont
+  {Miri}}\ and\ \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Al{\`u}}},\
+  }\bibfield  {title} {\bibinfo {title} {Exceptional points in optics and
+  photonics},\ }\href {https://doi.org/10.1126/science.aar7709} {\bibfield
+  {journal} {\bibinfo  {journal} {Science}\ }\textbf {\bibinfo {volume}
+  {363}},\ \bibinfo {pages} {eaar7709} (\bibinfo {year} {2019})}\BibitemShut
+  {NoStop}%
 \bibitem [{\citenamefont {Ding}\ \emph {et~al.}(2016)\citenamefont {Ding},
   \citenamefont {Ma}, \citenamefont {Xiao}, \citenamefont {Zhang},\ and\
   \citenamefont {Chan}}]{Ding}%
@@ -145,27 +155,77 @@
   {https://doi.org/10.1103/pn7p-yb5r} {\bibfield  {journal} {\bibinfo
   {journal} {Phys. Rev. A}\ }\textbf {\bibinfo {volume} {114}},\ \bibinfo
   {pages} {013516} (\bibinfo {year} {2026})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Shen}\ \emph {et~al.}(2026)\citenamefont {Shen},
+  \citenamefont {Zhang}, \citenamefont {Ning}, \citenamefont {Lu},
+  \citenamefont {Zhou},\ and\ \citenamefont {Shang}}]{Shen2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.~Z.}\ \bibnamefont
+  {Shen}}, \bibinfo {author} {\bibfnamefont {X.~C.}\ \bibnamefont {Zhang}},
+  \bibinfo {author} {\bibfnamefont {L.~Y.}\ \bibnamefont {Ning}}, \bibinfo
+  {author} {\bibfnamefont {Z.-G.}\ \bibnamefont {Lu}}, \bibinfo {author}
+  {\bibfnamefont {Y.-H.}\ \bibnamefont {Zhou}},\ and\ \bibinfo {author}
+  {\bibfnamefont {C.}~\bibnamefont {Shang}},\ }\bibfield  {title} {\bibinfo
+  {title} {Higher-order exceptional points induced by non-{M}arkovian
+  environments},\ }\href {https://doi.org/10.1002/lpor.71535} {\bibfield
+  {journal} {\bibinfo  {journal} {Laser Photonics Rev.}\ }\textbf {\bibinfo
+  {volume} {20}},\ \bibinfo {pages} {e71535} (\bibinfo {year} {2026})},\
+  \Eprint {https://arxiv.org/abs/2504.00617} {arXiv:2504.00617} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Holst}\ \emph {et~al.}(2026)\citenamefont {Holst},
+  \citenamefont {Blasi},\ and\ \citenamefont {Khandelwal}}]{Holst2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
+  {Holst}}, \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Blasi}},\ and\
+  \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Khandelwal}},\
+  }\href@noop {} {\bibinfo {title} {Non-{M}arkovian exceptional points and
+  information backflow: a {H}eisenberg reaction-coordinate approach}} (\bibinfo
+  {year} {2026}),\ \Eprint {https://arxiv.org/abs/2610.26620}
+  {arXiv:2610.26620} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Longhi}(2026)}]{Longhi}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Longhi}},\ }\bibfield  {title} {\bibinfo {title} {Boundary-driven
+  exceptional points in photonic waveguide lattices},\ }\href
+  {https://doi.org/10.1364/OL.589791} {\bibfield  {journal} {\bibinfo
+  {journal} {Opt. Lett.}\ }\textbf {\bibinfo {volume} {51}},\ \bibinfo {pages}
+  {1740} (\bibinfo {year} {2026})},\ \Eprint {https://arxiv.org/abs/2603.07212}
+  {arXiv:2603.07212} \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Mastiukova}(2026)}]{Mastiukova}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
   {Mastiukova}},\ }\href@noop {} {\bibinfo {title} {Reservoir support sets the
   minimum loss for {non-Hermitian} dynamics}} (\bibinfo {year} {2026}),\
-  \bibinfo {note} {supplemental Material, Sec. XV.2},\ \Eprint
+  \bibinfo {note} {{S}upplemental {M}aterial, Sec. XV.2},\ \Eprint
   {https://arxiv.org/abs/2609.13496} {arXiv:2609.13496} \BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Kumar}(2026)}]{Kumar}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
-  {Kumar}},\ }\bibfield  {title} {\bibinfo {title} {Exceptional points as
-  spectroscopic amplifiers of memory},\ }\href
-  {https://doi.org/10.1093/epl/afdag021} {\bibfield  {journal} {\bibinfo
-  {journal} {Europhys. Lett.}\ ,\ \bibinfo {pages} {afdag021}} (\bibinfo {year}
-  {2026})}\BibitemShut {NoStop}%
+  {Kumar}},\ }\href {https://doi.org/10.1093/epl/afdag021} {\bibinfo {title}
+  {Exceptional points as spectroscopic amplifiers of memory}},\ \bibinfo
+  {howpublished} {Europhysics Letters, accepted manuscript afdag021} (\bibinfo
+  {year} {2026}),\ \bibinfo {note}
+  {\href{https://academic.oup.com/epl/advance-article-abstract/doi/10.1093/epl/afdag021/9065255}{{P}ublished
+  online 17 November 2026}}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Zverev}(1967)}]{Zverev}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~I.}\ \bibnamefont
+  {Zverev}},\ }\href@noop {} {\emph {\bibinfo {title} {Handbook of Filter
+  Synthesis}}}\ (\bibinfo  {publisher} {Wiley},\ \bibinfo {address} {New
+  York},\ \bibinfo {year} {1967})\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Hayward}(2019)}]{Hayward}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {W.}~\bibnamefont
   {Hayward}},\ }\href {https://w7zoi.net/filters/genfil.pdf} {\bibinfo {title}
-  {Designing narrow-bandwidth ladder filters}} (\bibinfo {year}
-  {2019})\BibitemShut {NoStop}%
+  {Designing narrow-bandwidth ladder filters}} (\bibinfo {year} {2019}),\
+  \bibinfo {note} {\url{https://w7zoi.net/filters/genfil.pdf}}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {{International Electrotechnical
+  Commission}}(1995)}]{IEC}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibnamefont {{International
+  Electrotechnical Commission}}},\ }\href@noop {} {\emph {\bibinfo {title}
+  {Measurement of Quartz Crystal Units Parameters, Part 5}}} (\bibinfo {year}
+  {1995}),\ \bibinfo {note} {{IEC} 60444-5}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Burda}(2022)}]{Burda}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {I.}~\bibnamefont
@@ -174,14 +234,33 @@
   {https://doi.org/10.3390/biomimetics7040156} {\bibfield  {journal} {\bibinfo
   {journal} {Biomimetics}\ }\textbf {\bibinfo {volume} {7}},\ \bibinfo {pages}
   {156} (\bibinfo {year} {2022})}\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {{Keysight Technologies}}(nd)}]{SOLT}%
+\bibitem [{\citenamefont {Yaghjian}\ and\ \citenamefont
+  {Best}(2005)}]{Yaghjian}%
   \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibnamefont {{Keysight
-  Technologies}}},\ }\href
-  {https://www.keysight.com/zz/en/assets/7018-06761/application-notes/5965-7709.pdf}
-  {\emph {\bibinfo {title} {Applying Error Correction to Vector Network
-  Analyzer Measurements}}} (\bibinfo {year} {{n.d.}}),\ \bibinfo {note}
-  {application Note 1287-3}\BibitemShut {NoStop}%
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~D.}\ \bibnamefont
+  {Yaghjian}}\ and\ \bibinfo {author} {\bibfnamefont {S.~R.}\ \bibnamefont
+  {Best}},\ }\bibfield  {title} {\bibinfo {title} {Impedance, bandwidth, and
+  {Q} of antennas},\ }\href {https://doi.org/10.1109/TAP.2005.844443}
+  {\bibfield  {journal} {\bibinfo  {journal} {IEEE Trans. Antennas Propag.}\
+  }\textbf {\bibinfo {volume} {53}},\ \bibinfo {pages} {1298} (\bibinfo {year}
+  {2005})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Loughlin}\ and\ \citenamefont
+  {Sudhir}(2024)}]{LoughlinSudhir2024}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.~A.}\ \bibnamefont
+  {Loughlin}}\ and\ \bibinfo {author} {\bibfnamefont {V.}~\bibnamefont
+  {Sudhir}},\ }\bibfield  {title} {\bibinfo {title} {Exceptional-point sensors
+  offer no fundamental signal-to-noise ratio enhancement},\ }\href
+  {https://doi.org/10.1103/PhysRevLett.132.243601} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {132}},\
+  \bibinfo {pages} {243601} (\bibinfo {year} {2024})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {{Agilent Technologies}}(2002)}]{SOLT}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibnamefont {{Agilent
+  Technologies}}},\ }\href@noop {} {\emph {\bibinfo {title} {Applying Error
+  Correction to Vector Network Analyzer Measurements}}} (\bibinfo {year}
+  {2002}),\ \bibinfo {note} {{A}pplication {N}ote 1287-3, document
+  5965-7709E}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Mayo}\ and\ \citenamefont {Antoulas}(2007)}]{Mayo}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~J.}\ \bibnamefont
@@ -191,15 +270,56 @@
   {https://doi.org/10.1016/j.laa.2007.03.008} {\bibfield  {journal} {\bibinfo
   {journal} {Linear Algebra Appl.}\ }\textbf {\bibinfo {volume} {425}},\
   \bibinfo {pages} {634} (\bibinfo {year} {2007})}\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Arbabi}\ and\ \citenamefont
-  {Goddard}(2013)}]{Arbabi}%
+\bibitem [{\citenamefont {Stehmann}\ \emph {et~al.}(2004)\citenamefont
+  {Stehmann}, \citenamefont {Heiss},\ and\ \citenamefont {Scholtz}}]{Stehmann}%
   \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
-  {Arbabi}}\ and\ \bibinfo {author} {\bibfnamefont {L.~L.}\ \bibnamefont
-  {Goddard}},\ }\bibfield  {title} {\bibinfo {title} {Measurements of the
-  refractive indices and thermo-optic coefficients of {Si$_3$N$_4$} and
-  {SiO$_x$} using microring resonances},\ }\href
-  {https://doi.org/10.1364/OL.38.003878} {\bibfield  {journal} {\bibinfo
-  {journal} {Opt. Lett.}\ }\textbf {\bibinfo {volume} {38}},\ \bibinfo {pages}
-  {3878} (\bibinfo {year} {2013})}\BibitemShut {NoStop}%
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.}~\bibnamefont
+  {Stehmann}}, \bibinfo {author} {\bibfnamefont {W.~D.}\ \bibnamefont
+  {Heiss}},\ and\ \bibinfo {author} {\bibfnamefont {F.~G.}\ \bibnamefont
+  {Scholtz}},\ }\bibfield  {title} {\bibinfo {title} {Observation of
+  exceptional points in electronic circuits},\ }\href
+  {https://doi.org/10.1088/0305-4470/37/31/012} {\bibfield  {journal} {\bibinfo
+   {journal} {J. Phys. A}\ }\textbf {\bibinfo {volume} {37}},\ \bibinfo {pages}
+  {7813} (\bibinfo {year} {2004})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Schindler}\ \emph {et~al.}(2012)\citenamefont
+  {Schindler}, \citenamefont {Lin}, \citenamefont {Lee}, \citenamefont
+  {Ramezani}, \citenamefont {Ellis},\ and\ \citenamefont {Kottos}}]{Schindler}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Schindler}}, \bibinfo {author} {\bibfnamefont {Z.}~\bibnamefont {Lin}},
+  \bibinfo {author} {\bibfnamefont {J.~M.}\ \bibnamefont {Lee}}, \bibinfo
+  {author} {\bibfnamefont {H.}~\bibnamefont {Ramezani}}, \bibinfo {author}
+  {\bibfnamefont {F.~M.}\ \bibnamefont {Ellis}},\ and\ \bibinfo {author}
+  {\bibfnamefont {T.}~\bibnamefont {Kottos}},\ }\bibfield  {title} {\bibinfo
+  {title} {{PT}-symmetric electronics},\ }\href
+  {https://doi.org/10.1088/1751-8113/45/44/444029} {\bibfield  {journal}
+  {\bibinfo  {journal} {J. Phys. A}\ }\textbf {\bibinfo {volume} {45}},\
+  \bibinfo {pages} {444029} (\bibinfo {year} {2012})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Partanen}\ \emph {et~al.}(2019)\citenamefont
+  {Partanen}, \citenamefont {Goetz}, \citenamefont {Tan}, \citenamefont
+  {Kohvakka}, \citenamefont {Sevriuk}, \citenamefont {Lake}, \citenamefont
+  {Kokkoniemi}, \citenamefont {Ikonen}, \citenamefont {Hazra}, \citenamefont
+  {M{\"a}kinen}, \citenamefont {Hyypp{\"a}}, \citenamefont {Gr{\"o}nberg},
+  \citenamefont {Vesterinen}, \citenamefont {Silveri},\ and\ \citenamefont
+  {M{\"o}tt{\"o}nen}}]{Partanen2019}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Partanen}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Goetz}},
+  \bibinfo {author} {\bibfnamefont {K.~Y.}\ \bibnamefont {Tan}}, \bibinfo
+  {author} {\bibfnamefont {K.}~\bibnamefont {Kohvakka}}, \bibinfo {author}
+  {\bibfnamefont {V.}~\bibnamefont {Sevriuk}}, \bibinfo {author} {\bibfnamefont
+  {R.~E.}\ \bibnamefont {Lake}}, \bibinfo {author} {\bibfnamefont
+  {R.}~\bibnamefont {Kokkoniemi}}, \bibinfo {author} {\bibfnamefont
+  {J.}~\bibnamefont {Ikonen}}, \bibinfo {author} {\bibfnamefont
+  {D.}~\bibnamefont {Hazra}}, \bibinfo {author} {\bibfnamefont
+  {A.}~\bibnamefont {M{\"a}kinen}}, \bibinfo {author} {\bibfnamefont
+  {E.}~\bibnamefont {Hyypp{\"a}}}, \bibinfo {author} {\bibfnamefont
+  {L.}~\bibnamefont {Gr{\"o}nberg}}, \bibinfo {author} {\bibfnamefont
+  {V.}~\bibnamefont {Vesterinen}}, \bibinfo {author} {\bibfnamefont
+  {M.}~\bibnamefont {Silveri}},\ and\ \bibinfo {author} {\bibfnamefont
+  {M.}~\bibnamefont {M{\"o}tt{\"o}nen}},\ }\bibfield  {title} {\bibinfo {title}
+  {Exceptional points in tunable superconducting resonators},\ }\href
+  {https://doi.org/10.1103/PhysRevB.100.134505} {\bibfield  {journal} {\bibinfo
+   {journal} {Phys. Rev. B}\ }\textbf {\bibinfo {volume} {100}},\ \bibinfo
+  {pages} {134505} (\bibinfo {year} {2019})}\BibitemShut {NoStop}%
 \end{thebibliography}%
