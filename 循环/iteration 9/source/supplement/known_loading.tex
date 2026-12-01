@@ -1,0 +1,66 @@
+\documentclass[aps,pra,reprint,floatfix,amsmath,amssymb,nofootinbib]{revtex4-2}
+\usepackage{graphicx,booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\begin{document}
+\title{Supplemental Material: Port measurement of the self-energy derivative contrast near a passive optical exceptional point}
+\maketitle
+\renewcommand{\thefigure}{S\arabic{figure}}\renewcommand{\thetable}{S\Roman{table}}
+Section, equation and figure numbers without the prefix S refer to the main text. The noise conventions ($\sigma_3$, validation tones, residual $\rho_{\rm res}$), the backscattering model with strength $\beta$ and the readout background $\alpha_{\rm bg}$ are defined in Sec.~VIII.A of the main text.
+
+\section*{S1. Decisions with known loading}
+This supplement to the main text compares exploratory decision rules when the port rates are known, isolating the effects of backscattering and readout background. We use the paired difference $D=(\widehat P_2-\widehat P_1)/2$. The stationary control repeats $(30,30)$, and the alternative exchanges $(30,60)$ for $(60,30)$. Training uses 8192 ideal null pairs for the 95th percentile of $|D|$. For the residual cutoff we take the larger of the ideal null and alternative 95th percentiles, each from 8192 training pairs. The thresholds are fixed before applying a perturbation. A null alarm requires $|D|$ above threshold; a correct alternative detection requires $D$ above threshold. A validated call additionally requires $\rho_{\rm res}$ below its cutoff. All rates use every test pair in the denominator, including pairs rejected by validation.
+
+\begin{figure*}[!htbp]
+\includegraphics[width=.92\textwidth]{../background.pdf}
+\caption{Effect of a background redrawn between settings, at $\sigma_3=10^{-4}$ and $\beta=0$. Raw and validated calls use the paired difference. Each point uses 256 independent background profiles and eight noise repeats per profile. Bars show 1.96 profile-cluster standard errors, conditional on the training thresholds. The rightmost points are at $\alpha_{\rm bg}=0.003$. A declining validated false-alarm rate at large $\alpha_{\rm bg}$ accompanies rejection of the true signals.}
+\label{fig:background}
+\end{figure*}
+
+At $\sigma_3=10^{-4}$ the paired-difference thresholds are 0.00976 (three tones) and 0.04955 (four tones); the corresponding field residual cutoffs are $3.64\times10^{-4}$ and $1.73\times10^{-3}$. With $\beta=0.05J$ and no background, validated null alarms and signed detections are respectively 4.4\% and 94.8\% for three tones, and 4.5\% and 91.1\% for four. For the same $\beta$ and $\alpha_{\rm bg}=0.0003$, a fixed background gives raw null alarms of 4.9\% and 30.4\%, respectively. Redrawing the background raises these to 30.8\% and 60.3\%. After validation the corresponding false-alarm and detection rates are 22.4\% and 80.5\% for three tones, and 1.1\% and 5.8\% for four. The low four-tone false-alarm rate here comes at the cost of rejecting 94.2\% of the true exchanges. Background alone already produces this tradeoff [Fig.~\ref{fig:background}]. With $\beta=0.1J$ and redrawn $\alpha_{\rm bg}=0.001$, both methods reject all tested pairs at this noise level. Lowering noise can expose smaller model errors to the residual test: at $\sigma_3=10^{-5}$ and $\beta=0.05J$ with no background, three-tone validation accepts only 0.9\% of the true exchanges. A higher acceptance rate at greater noise need not indicate a more accurate physical model.
+
+For a device designed to produce $|P|=1/6$, a second decision asks whether both settings give opposite signs and magnitudes above $1/12$. This target-specific requirement discards small changes that need not represent the designed exchange. Either orientation counts as a null false alarm, and the predicted orientation is required for the alternative. We retain the same held-out-field test. We selected this alternative rule after inspecting the raw contrast and then tested it on new profiles at $\beta=0.05J$ and redrawn $\alpha_{\rm bg}=0.0003$. It reduces sensitivity to weaker exchanges and has no universal threshold interpretation.
+
+\begin{table}[!htbp]
+\caption{Validated decisions with known loading, $\beta=0.05J$, redrawn $\alpha_{\rm bg}=0.0003$ and $\sigma_3=10^{-4}$. The paired rule uses 256 profiles with eight repeats. The target-specific rule uses 1024 fresh profiles with four repeats.}
+\label{tab:rules}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+Rule & Tones & Alarms & Detections\\
+Paired & 3 & 22.4\% & 80.5\%\\
+Paired & 4 & 1.1\% & 5.8\%\\
+Target & 3 & 0/4096 & 3289/4096 (80.3\%)\\
+Target & 4 & 9/4096 (0.22\%) & 234/4096 (5.7\%)
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+For the target-specific rows of Table~\ref{tab:rules}, profile-cluster standard errors of the detection fractions are 0.64 and 0.44 percentage points. For the zero count, treating each independent profile as a single event if any repeat gives an alarm gives a one-sided 95\% upper bound of 0.30\% on the profile-event probability, also an upper bound on the per-pair probability under this sampling law. We also repeat each unequal linewidth pair without exchanging it and redraw the background between acquisitions. Neither estimator gives a target-specific alarm in 4096 fresh pairs per fixed linewidth setting at this stress level. The accompanying \texttt{stress.csv} reports 12 perturbation combinations at two noise levels and distinguishes stable from redrawn backgrounds. These results characterize the specified tone placements and direct interpolants.
+
+
+\section*{S2. Further checks of the exchange tests}
+These checks supplement Appendix~C of the main text, which defines the training controls, the scores $T$ and $D$, and the stronger- and weaker-drift ensembles.
+
+The training sample also gives an order-statistic tolerance bound~\cite{Wilks} for the five training controls under their respective sampling laws. The linearly interpolated 97.5th percentile is at least the 3993rd ordered score among 4096 independent devices. If more than 3.5\% of the population exceeds the resulting cutoff, the sample contains at most 103 scores from the upper 3.5\% tail. The binomial probability $\Pr[\mathrm{Bin}(4096,0.035)\le103]$ is below $1.95\times10^{-4}$. Taking the maximum cutoff across controls and applying the residual gate can only reduce alarms. A union bound over five controls, three rules and two drift levels gives probability below 0.006 over retraining that any of these control alarm probabilities exceeds 3.5\%. This bound concerns training controls averaged over devices. It gives no power guarantee across retraining.
+
+A single-parameter sensitivity scan identifies which nuisance limits each score. At $f=0.30$ under stronger drift, halving the fixed loading half-width raises the $T$ detection rate from 36.3\% to 57.0\%. Halving only the acquisition loading half-width or only $\sigma_3$ gives 40.7\% or 36.7\%, respectively. For $D$ the corresponding rates are 92.5\% at baseline, then 92.2\%, 99.2\% and 95.1\%. Each change uses fresh control calibration with the same random profiles and the corresponding field-noise budget. Static loading has the largest effect on $T$ in this comparison, whereas acquisition loading drift has the largest effect on $D$.
+
+The ensemble rates can differ substantially from the probabilities on one chip. For example, fix $(\epsilon_L,\epsilon_R)=(-0.009,0.009)$ and $\phi=(0.2,0.5,0.7,1.1)$ radians in the basis order of Eq.~(1) of the main text. With the same trained stronger-drift cutoffs, 8192 independent acquisition pairs at $f=0.875$ give 8.9\% detections for $T$ and 9.8\% alarms when the first ordering is held fixed. At $f=1$ these rates are 39.3\% and 13.5\%. For $D$ the corresponding detection and alarm rates are 99.4\% and 2.7\% at $f=0.875$ and 99.2\% and 2.7\% at $f=1$. This fixed profile illustrates why an average over devices cannot set a single-chip error rate.
+
+For a distribution-mismatch check, retain the stronger-drift thresholds trained at static half-width 0.01 and double the test half-width to 0.02. At $(40,40)$ the three-tone stationary alarm rates for $T$ and $D$ change from 2.95\% and 2.23\% to 1.32\% and 1.89\%, respectively (8192 pairs). A stronger common offset can suppress opposite-sign alarms while shifting the two individual estimates. These conditional results do not extend the original coverage statement to other error laws.
+
+For four-tone $D$, we use the same five training controls, simulated records and residual gates as for four-tone $T$. A large error in either acquisition enters $D$, while $T$ requires both estimates to cross opposite margins. Under weaker and stronger drift, respectively, the trained $|D|$ cutoffs are 0.240 and 1.02, and full-exchange detection rates are 13.0\% and 0.20\%. This supplementary comparison is outside the three-rule interval family.
+
+For the four-tone estimator, the larger stationary alarm fraction rises overall with exchange amplitude under weaker drift, whereas under stronger drift it first falls and then rises. Moving the true stationary contrast away from zero suppresses opposite-sign estimates, while broadening one auxiliary resonance weakens the difference of curvatures. This competition is consistent with the shape of the curve. The control counts alone do not isolate its causes.
+
+The choice of residual gate also strongly affects the detection rate. Keeping the control-trained score cutoff but applying the ideal-device residual cutoffs of Sec.~S1 ($3.64\times10^{-4}$ and $1.73\times10^{-3}$ for three and four fitting tones) at stronger drift reduces the full-exchange detection rates from 96.62\% to 70.43\% for three-tone $T$, from 99.28\% to 72.25\% for three-tone $D$, and from 44.89\% to 4.50\% for four-tone $T$. The control-calibrated result quantifies discrimination under the prescribed loading and drift distributions. A passed residual allows the amount of model mismatch seen in the controls.
+
+\section*{S3. Numerical cross-checks}
+The spectral calculations use $J=1$. For each linewidth pair the ring-to-ring couplings are $\sqrt{r_L}/2$ and $\sqrt{r_R}/2$. We select the two roots of Eq.~(6) of the main text nearest $-2.5i$ for the parameters of Fig.~2 of the main text. For the equal-memory control we verify the polynomial square analytically, since direct diagonalization of a defective matrix at machine precision can return a small nonzero separation. At the unequal settings the eigenvalues of the four-mode matrix and the independent polynomial calculation agree in the squared gap to better than $10^{-10}J^2$.
+
+For the three-tone verification we also generate fields by explicit inversion of the two-by-two matrix in Eq.~(2) of the main text. Noise is added before the port-response inversion. Both diagonal and cross-port fields are needed; the symmetric cross-port amplitudes ($S_{12}=S_{21}$) of the four-mode model may have independent readout errors when measured in separate acquisitions. The noise model assumes identical quadrature variances and no drift between tones. Training samples are independent of the records used to estimate false-alarm and detection fractions. At 30\,000 test records a false-alarm fraction near 0.05 has binomial standard error about 0.0013 conditional on the threshold. All simulated decision rates include records that fail the held-out test whenever that test is applied.
+
+In a noiseless check with known port rates, three reconstructed samples predict a withheld field matrix at $0.6x$ to within $10^{-11}$ in normalized amplitude. Both the withheld and fitted fields are generated by the same forward model, so this checks algebraic consistency. For the four-tone extension we test unequal detunings, static changes in $B$ and unequal positive scale errors at the two ports. With frequencies in $J$ units, the code compares the recovered pole parameter $d_j$ with the input value to within $10^{-8}$ and the recovered moment to within $10^{-10}$. These tests use one Lorentzian per auxiliary ring. Additional spectral poles, fluctuations during acquisition and uncertain reference paths require independent data.
+
+\begin{thebibliography}{9}
+\bibitem{Wilks} S. S. Wilks, Determination of sample sizes for setting tolerance limits, \href{https://doi.org/10.1214/aoms/1177731788}{Ann. Math. Stat. 12, 91 (1941)}.
+\end{thebibliography}
+\end{document}
