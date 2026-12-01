@@ -81,6 +81,27 @@
       0.0253593467116977
     ],
     "distinct_true_gap": -26966.18495921,
+    "slope_matching": {
+      "slopes_ohm_per_Hz": [
+        0.13233466913106895,
+        0.13373948590202644,
+        0.1305821952002475,
+        0.1338205411854574
+      ],
+      "fixed_ohm_bare_widths_Hz": [
+        6267.837227917975,
+        1820.5868205636204,
+        1126.959673840969,
+        14195.974757640393
+      ],
+      "fixed_ohm_induced_widths_Hz": [
+        360.11607439719955,
+        368.8231659843171
+      ],
+      "fixed_ohm_EP_offset_Hz": -43.96718080983203,
+      "rate_matched_real_gap_Hz2": -48636.13291515938,
+      "rate_matched_carrier_exchange": 0.0
+    },
     "distinct_carrier_null_error": 0.0,
     "doubled_J_gap": 407116.9992660796,
     "coordinate_error_delta_C": [
@@ -274,6 +295,27 @@
       0.05808108440421066
     ],
     "distinct_true_gap": 58603.52854767251,
+    "slope_matching": {
+      "slopes_ohm_per_Hz": [
+        0.13233466913106895,
+        0.13373948590202644,
+        0.1305821952002475,
+        0.1338205411854574
+      ],
+      "fixed_ohm_bare_widths_Hz": [
+        14355.369134908908,
+        1820.5868205636204,
+        1126.959673840969,
+        6198.242499814821
+      ],
+      "fixed_ohm_induced_widths_Hz": [
+        360.1160743971995,
+        368.82316598431714
+      ],
+      "fixed_ohm_EP_offset_Hz": -43.967180809832485,
+      "rate_matched_real_gap_Hz2": 40428.95064355329,
+      "rate_matched_carrier_exchange": 0.0
+    },
     "distinct_carrier_null_error": 0.0,
     "doubled_J_gap": 484599.0565153106,
     "coordinate_error_delta_C": [

@@ -43,6 +43,44 @@ def pole_gap(p, **cal):
     return q.gap(roots)
 
 
+def slope_matching(widths, ohm_matched, cal):
+    """Compare the same plates at fixed carrier impedances and fixed rates."""
+    shifts = ohm_matched[7:]
+    def diagonal(z):
+        return (plate(z, shifts, cal['lm'], cal['c0'], cal['rm'])
+                + 1j*cal['xt']*q.FC/(q.FC+z))
+    slopes = -(diagonal(.25)-diagonal(-.25)).imag/.5
+    center_r = diagonal(0).real
+    link_slopes = np.sqrt(slopes[:-1]*slopes[1:])
+
+    # Normalize the linearized mesh equations by the local reactance slopes.
+    def rates(p):
+        bare = 2*(center_r+p[:4])/slopes
+        g_left, coupling, g_right = p[4:7]/link_slopes
+        induced = 4*np.square([g_left, g_right])/bare[ENDS]
+        loaded = bare[INNER]+induced
+        return bare, induced, loaded[0]-loaded[1]-4*coupling
+
+    def rematch(end_widths):
+        target = np.array([end_widths[0], q.K1, q.K2, end_widths[1]])
+        couplings, _ = q.settings(end_widths)
+        links = link_slopes*couplings
+        trims = cal['xt']-np.r_[links, 0.]-np.r_[0., links]
+        assert np.all(trims > 0)
+        return np.r_[slopes*target/2-center_r, links, shifts]
+
+    bare, induced, mismatch = rates(ohm_matched)
+    matched = rematch(widths)
+    np.testing.assert_allclose(rates(matched)[2], 0., atol=1e-9)
+    carrier = q.scattering(matrices(0, matched, **cal)[0])
+    swapped = q.scattering(matrices(0, rematch(widths[::-1]), **cal)[0])
+    np.testing.assert_allclose(carrier, swapped, rtol=0, atol=1e-13)
+    return dict(slopes_ohm_per_Hz=slopes.tolist(), fixed_ohm_bare_widths_Hz=bare.tolist(),
+                fixed_ohm_induced_widths_Hz=induced.tolist(), fixed_ohm_EP_offset_Hz=mismatch,
+                rate_matched_real_gap_Hz2=pole_gap(matched, **cal).real,
+                rate_matched_carrier_exchange=float(np.max(abs(carrier-swapped))))
+
+
 def tone_tests(widths, rng):
     p = nominal(widths)
     x = q.TONES
@@ -123,6 +161,7 @@ def tone_tests(widths, rng):
                 distinct_C0_F=c0.tolist(), distinct_Rm_ohm=rm.tolist(), distinct_energy_ratios=(weight*found.real).tolist(),
                 distinct_nominal_M=nominal_read.real.tolist(),
                 distinct_true_gap=pole_gap(hetero,**cal).real,
+                slope_matching=slope_matching(widths, hetero, cal),
                 distinct_carrier_null_error=float(np.max(abs(q.scattering(hc[1])-q.scattering(on[1])))),
                 doubled_J_gap=q.gap(far).real, coordinate_error_delta_C=errors)
 
