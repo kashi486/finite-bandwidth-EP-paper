@@ -8,11 +8,12 @@ NumPy 2.4.4, and Matplotlib 3.10.9. No SciPy installation is required.
     python3 -B supplement/simulate.py
     python3 -B supplement/pole_sweep.py
     python3 -B supplement/verify.py
-    MPLCONFIGDIR="$PWD/../../_reviews/mpl-cache" python3 -B supplement/figures.py
+    MPLCONFIGDIR="$PWD/build/mpl-cache" python3 -B supplement/figures.py
     python3 -B supplement/measurement_limits.py
+    python3 -B supplement/array_limits.py
     python3 -B supplement/scan_drift.py
-    MPLCONFIGDIR="$PWD/../../_reviews/mpl-cache" python3 -B supplement/limits_figures.py
-    latexmk -pdf -outdir=../../_reviews/build paper.tex
+    MPLCONFIGDIR="$PWD/build/mpl-cache" python3 -B supplement/limits_figures.py
+    latexmk -pdf -outdir=build paper.tex
 
 The first two commands regenerate the CSV/JSON outputs beside these scripts.
 figures.py regenerates the original linear spectra and detection figures and the
@@ -151,6 +152,9 @@ intra-dwell dephasing, switch settling and reference-plane transfer errors.
     Median gap errors include final iterates of rejected fits. Reversals
     require both fits to pass. clock_diff_sd_uPhi is the standard deviation
     of the A-minus-B mean flux at the grid samples of the first trim.
+    accepted_A, accepted_B and accepted_pairs count the records and pairs
+    passing the fit checks before the directional decision; residual_rejected_pairs
+    counts pairs with at least one residual at or above the white-noise cutoff.
   combined_trials.csv: individual full-exchange and equal-width ABBA pairs,
     including receiver noise, -135 dBm, 16.11 Hz/photon self-Kerr and twice
     that cross-Kerr, unit flicker amplitude, and random 1% static rate errors.
@@ -159,3 +163,14 @@ intra-dwell dephasing, switch settling and reference-plane transfer errors.
 
 limits_figures.py renders chip_layout.pdf, readout_limits.pdf and
 load_controls.pdf into this directory. The latter two read the CSVs above.
+
+array_limits.py regenerates array_limits.csv. The noiseless maximum complex
+gap bias is evaluated for both exchange endpoints and inner detunings of 0
+and 0.60 kHz. At -125 dBm the script brackets the weak-drive crossing in
+10 Hz/photon increments and refines it by bisection. The steady-state pulls
+depend on the product of Kerr coefficient and incident power. The script
+also checks the resulting integer gap minimum directly at each tabulated
+power, including the preceding integer when it exists. For the isolated
+calibration it scales the design.json off/on occupations linearly with
+power and allocates 600 Hz to the differential self-pull. The two limits
+are conditional on these specified budgets and the assumed Kerr matrix.
