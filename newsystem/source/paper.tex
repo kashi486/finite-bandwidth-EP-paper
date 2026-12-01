@@ -1,0 +1,184 @@
+\documentclass[aps,pra,reprint]{revtex4-2}
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\G}{\mathcal{G}}
+\begin{document}
+\title{Reservoir storage at fixed loss in a quartz crystal ladder near an exceptional point}
+\begin{abstract}
+Two resistively loaded quartz crystals can present the same resistance to a neighboring resonator at one frequency while storing different amounts of vibrational energy. We propose a four-crystal ladder in which these loads can be exchanged across a passive exceptional point without changing the two-port scattering matrix at the carrier. For a design based on measured 10-MHz crystal parameters, the full circuit gives slow-pole separations of 19 Hz in frequency and 222 Hz in amplitude decay rate in one setting, and 201 and 17 Hz in the other. The electrode capacitance tilts both splittings away from the axes of the envelope model. It also causes a three-frequency analysis of the uncorrected impedance to assign a negative storage ratio to the broader load. A reference measurement with the auxiliary loops open removes the inner-crystal response. Expressing the remaining impedance in the frequency coordinate of the auxiliary crystal then recovers positive energy ratios of 0.0581 and 0.0254. Independent fits to simulated broadband scattering distinguish this storage contrast from changes in static resistance. These calculations specify a room-temperature test of reservoir memory in which the center-frequency response serves as a null measurement.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A quartz resonator loses energy when its electrodes drive current through a resistor. If the current first excites a second crystal, some of the energy remains in that crystal and can return after the drive changes. A measurement at a single frequency can establish how much power reaches the load. It cannot determine how long the load stores energy. A pair of resonators at an exceptional point (EP), where two modes share an eigenfrequency and an eigenvector, is particularly sensitive to this distinction. Changes in the relative damping of its two modes can move their poles apart in either frequency or decay rate.
+
+Four coupled acoustic cavities with asymmetric loss already exhibit several classes of EPs~\cite{Ding}. An inductive and resistive shunt on a piezoelectric mechanical resonator gives an electromechanical EP~\cite{Li}. Coupled surface-acoustic-wave resonators use a lossy film to approach a passive EP~\cite{Lu}, and film bulk acoustic resonators with saturable gain exhibit a nonlinear phase response~\cite{Wei}. A damped auxiliary mode is a standard representation of a structured reservoir~\cite{Lin}, including in superconducting circuits where qubit and cavity dynamics reveal degeneracies of the extended Liouvillian~\cite{Zhang}. In optomechanics, a mechanical self-energy shifts the coalescence condition and modifies the reflection spectrum~\cite{Ghosh}. Finite auxiliary linewidth alone can split an ideal EP~\cite{Mastiukova}. Kumar uses calibrated complex scattering and loaded poles of a microwave dimer to infer an infrared reservoir exponent~\cite{Kumar}.
+
+We ask whether two local reservoirs can be distinguished after their dissipative loads have been matched on resonance. Our proposed experiment interchanges the storage times of two end crystals while keeping both readout ports fixed. The sign of the real part of the squared pole separation identifies the dominant splitting axis. A second measurement determines which end crystal stores more energy. Relating the two measurements requires the complex impedance of the quartz plates. Close to series resonance a small electrode displacement current changes the curvature of the measured response. We derive the required correction from the circuit and test both measurements using simulated scattering data.
+
+\section{A switchable crystal ladder}
+
+Figure~\ref{fig:ladder} shows four meshes in the order \(L,1,2,R\). The inner meshes share one capacitor. Each also shares a capacitor with its nearest end mesh. This is the electrical coupling used in quartz ladder filters~\cite{Hayward}. Each top branch contains a thickness-shear crystal, a series trim capacitor, and a resistor. Two floating series ports, made with separate 1:1 radio-frequency transformers, drive and sense the inner mesh currents. An ideal matched analyzer transfers \(R_p=50~\Omega\) to each secondary. The model refers voltages and currents to these secondaries. Transformer loss and leakage reactance must be characterized in the assembled fixture.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{quartz-ladder.pdf}
+\caption{Proposed four-mesh circuit. Each blue element denotes a complete two-terminal crystal, including its electrodes. The two gaps represent the series windings of separate readout transformers. Each \(C_t\) belongs to a single mesh. Switching \(C_L,C_R\), the end resistors and the four trims exchanges the two loads. Opening a series contact in each end mesh leaves all shared capacitors connected for the reference measurement.}
+\label{fig:ladder}
+\end{figure*}
+
+With time dependence \(\exp(-2\pi\ii f t)\), let \(s=-2\pi\ii f\). A single motional branch of resistance \(R_m\), inductance \(L_m\) and capacitance \(C_m\) has impedance \(Z_m=R_m+sL_m+1/(sC_m)\). The kinetic and elastic energies of the shear vibration correspond to the inductive and capacitive energies of this branch. Displacement current also passes directly between the electrodes, giving the terminal impedance
+\begin{equation}
+ Z_q(f)=\frac{Z_m(f)}{1+sC_0 Z_m(f)} . \label{eq:bvd}
+\end{equation}
+Burda reports \(R_m=12.078~\Omega\), \(L_m=8.918~\mathrm{mH}\), \(C_m=28.380~\mathrm{fF}\), and total parallel capacitance \(6.319~\mathrm{pF}\) for a crystal measured in air near 10 MHz [Fig.~6(b) of Ref.~\cite{Burda}]. We choose \(R_m=12~\Omega\), \(L_m=9~\mathrm{mH}\), \(C_0=6.3~\mathrm{pF}\), and \(f_s=10.000000~\mathrm{MHz}\), which fixes \(C_m=28.145~\mathrm{fF}\). These rounded design values describe four selected plates in a dry enclosure. The implied motional quality factor is \(2\pi f_s L_m/R_m=4.71\times10^4\). The lossless parallel resonance lies about 22.3 kHz above \(f_s\). Its proximity sets a more restrictive dispersion scale than the 10-MHz carrier.
+
+We use frequencies and linewidths in Hz throughout. An energy linewidth \(k\) in this convention corresponds to energy decay \(\exp(-2\pi k t)\). Choose the carrier \(f_c=f_s+1800~\mathrm{Hz}\), write \(z=f-f_c\), and set \(\ell(z)=f_c/(f_c+z)\). Let \(X\) be the sum, at \(f_c\), of the positive capacitive reactances in a mesh, including both shared and trim capacitors. The same sum in every mesh gives a common diagonal impedance
+\begin{align}
+ D(z)&=Z_q(f_c+z)+\ii X\ell(z),\qquad X=-\mathrm{Im}\,Z_q(f_c),\nonumber\\
+ R_*&=D(0),\qquad h=-\mathrm{Im}\,D'(0). \label{eq:D}
+\end{align}
+Here \(X=221.33~\Omega\), \(R_*=14.196~\Omega\) and \(h=0.13378~\Omega/\mathrm{Hz}\). The carrier lies on the inductive side of series resonance so that all trim capacitances can be positive. A shared capacitor of reactance \(X_e\) carries the difference between adjacent mesh currents. It contributes \(+\ii X_e\ell\) to both diagonal impedances and \(-\ii X_e\ell\) to their mutual impedance. Thus a change in coupling also shifts the two mesh resonances unless the trims compensate it.
+
+Write the three mutual reactances at the carrier as \(h(g_L,J,g_R)\). A mesh of nominal energy width \(w\) requires total external series resistance \(r=hw/2-R_*\), including \(R_p\) on an inner mesh. The widths \(k_1=1820\) and \(k_2=1100~\mathrm{Hz}\) differ by \(4J\) for \(J=180~\mathrm{Hz}\). The port contribution is \(k_e=2R_p/h=747.5~\mathrm{Hz}\). It is the energy carried from the vibrating plate into its matched measurement line per unit stored energy, in the linewidth convention above. The two end widths are \(\kappa_n=6200\) and \(\kappa_b=14200~\mathrm{Hz}\). For each end choose \(g=\sqrt{\Gamma\kappa}/2\) with induced energy linewidth \(\Gamma=360~\mathrm{Hz}\). This gives \(g_n=747.0\) and \(g_b=1130.5~\mathrm{Hz}\). The widths bracket the inner response while giving a detectable difference in storage. They are design targets, not published measurements of this network.
+
+\begin{table}[b]
+\caption{Example components for setting A. Values are calculated at \(f_c\). Inner series resistors exclude the \(50~\Omega\) probes. The row of shared capacitors follows the edges \(L1,12,2R\).}
+\label{tab:parts}
+\begin{ruledtabular}
+\begin{tabular}{lrrrr}
+Mesh & \(L\) & 1 & 2 & \(R\)\\
+\hline
+Series resistor (\(\Omega\)) &400.53&57.55&9.38&935.66\\
+Series trim (pF)&131.09&163.52&345.88&227.04\\
+\multicolumn{5}{l}{Shared capacitors (pF)\quad 159.23,\quad 660.80,\quad 105.21}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+In setting A the narrow auxiliary borders the lossier inner crystal. For B reverse the outer components and all four trim values in Table~\ref{tab:parts}, leaving the inner resistors and probes in place. Resistor banks, low-loss fixed capacitors with parallel trimmers, and latching relays can implement the two settings. The quoted digits specify a simulation. On a board the effective reactance includes pads and open contacts. Screen individual crystals for nearby spurious modes, then trim each loaded mesh in the fixture. For a different plate the required sum of reactances is set by its own measured \(Z_q(f_c)\).
+
+\section{What the auxiliary crystals return}
+
+Opening the two end meshes leaves a loaded inner impedance matrix \(Z_{\rm off}\) with diagonal entries \(D(z)+r_i\) and mutual entry \(-\ii hJ\ell\). Here and below a loaded matrix includes the series source impedances. Closing the meshes adds the diagonal Schur complement
+\begin{equation}
+ [Z_{\rm on}-Z_{\rm off}]_{ii}
+ =\frac{(h g_j\ell)^2}{D(z)+r_j},\qquad (i,j)=(1,L),(2,R).
+ \label{eq:return}
+\end{equation}
+At \(z=0\) each added resistance is \(h\Gamma/2=24.08~\Omega\). All four entries of the carrier scattering matrix are therefore identical in A and B. With the port phases of Fig.~\ref{fig:ladder}, the calculated values are \(S_{11}=0.3411\), \(S_{22}=0.01612\), and \(S_{12}=S_{21}=-0.1625\ii\). The end-to-inner mesh current ratio at the carrier has magnitude \(2g_j/\kappa_j\). Identical crystals have the same conversion factor from terminal current to motional current, so their vibrational energies have the ratio
+\begin{equation}
+ M_j=\left|I_j/I_i\right|^2=4g_j^2/\kappa_j^2=\Gamma/\kappa_j .
+ \label{eq:M}
+\end{equation}
+The two values are 0.05806 and 0.02535. The same dissipated power requires more stored energy in the more weakly damped end crystal.
+
+The narrow-band limit makes the time dependence explicit. Put \(D(z)=R_*-\ii h z\) and \(\ell=1\) for this limit only. After a choice of current phases the inner frequency matrix has diagonal entries \(-\ii k_i/2\) and mutual coupling \(J\). The eliminated end crystal contributes the retarded self-energy \(\Sigma_j(z)=g_j^2/(z+\ii\kappa_j/2)\). In the equation for the inner amplitude the delayed term is \(-\int_0^t K_j(t-t')a_i(t')\,dt'\), with \(K_j(t)=(2\pi g_j)^2 e^{-\pi\kappa_j t}\) for \(t>0\). The two factors of \(g_j\) describe transfer into the end crystal and back. Its internal loss and series resistor attenuate the returning current. The area of \(K_j\) is \(\pi\Gamma\), its first time moment is \(\Sigma'_j(0)=M_j\), and the energy lifetime is \(\tau_E=1/(2\pi\kappa_j)\). The amplitude lifetime is twice as long. The corresponding energy lifetimes are 25.7 and \(11.2~\mu\mathrm{s}\). Solving \(D(z)+r_j=0\) for the isolated loads gives 26.2 and \(12.5~\mu\mathrm{s}\) from the decaying oscillatory poles. The difference, particularly for the broad load, is large enough to use in a ring-down check.
+
+Holding \(\Sigma_j\) at its carrier value gives a defective inner generator \(H_0=z_0 I+N\), with \(z_0=-\ii\alpha\), \(\alpha=(k_1+k_2)/4+\Gamma/2\), and
+\begin{equation}
+ N=J\begin{pmatrix}-\ii&1\\1&\ii\end{pmatrix},\qquad N^2=0 .
+\end{equation}
+For equal finite widths the scalar self-energy of the envelope model also leaves a double root, since the inverse inner response has determinant \([z-z_0-\Sigma(z)+\Sigma(0)]^2\). For unequal widths put \({\bf M}=\mathrm{diag}(M_L,M_R)\). Keeping the first derivative gives \(z(I-{\bf M})a=H_0 a\). The first variation of the two-mode squared gap at a Jordan block is \(4\,\mathrm{tr}(N\delta H)\). Inserting \(\delta H={\bf M}H_0\) and using \(N^2=0\) yields
+\begin{equation}
+ \G_{\rm lead}=-4J\alpha(M_L-M_R),\qquad \G=(z_+-z_-)^2 .
+ \label{eq:gap}
+\end{equation}
+Here \(z_\pm\) are the two slow poles. This is the leading term for increasing widths at fixed width ratio and \(\Gamma\), when \(2|z_0|/\kappa_j\ll1\). The long-lived load on the more strongly damped inner plate increases the damping contrast sampled at the slow pole. Moving it to the other plate favors a frequency splitting.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{quartz-response.pdf}
+\caption{Simulations at the component values in Table~\ref{tab:parts}. (a) Filled markers are roots of the full circuit determinant. Open markers use four linear envelope modes. Each segment joins the two slow poles of one setting. The ordinate is the amplitude decay constant divided by \(2\pi\). (b) Absolute difference between complex port amplitudes in A and B, in units of the incident wave. Reflections give the larger signal. The common zero at the carrier follows directly from Eq.~(\ref{eq:return}).}
+\label{fig:result}
+\end{figure*}
+
+For the design point \(2\alpha/\kappa_n=0.294\), Eq.~(\ref{eq:gap}) gives \(\mp2.14\times10^4~\mathrm{Hz}^2\). Direct diagonalization with both envelope auxiliaries gives \(-4.96\times10^4\) and \(+4.10\times10^4~\mathrm{Hz}^2\). We use the full plate impedances for quantitative predictions. The roots of the four-mesh determinant give
+\begin{align}
+ \G_A&=(-4.872-0.831\ii)\times10^4~\mathrm{Hz}^2,\nonumber\\
+ \G_B&=( 4.030+0.677\ii)\times10^4~\mathrm{Hz}^2 .
+ \label{eq:fullgap}
+\end{align}
+Figure~\ref{fig:result}(a) shows the small rotation of each pole pair due to the frequency dependence of the crystal and link impedances. The real part of \(\G\) compares squared frequency separation with squared decay-rate separation and retains opposite signs. At equal end widths of 9 kHz the uncompensated physical circuit has a residual \(\G=(-5.7+27.7\ii)~\mathrm{Hz}^2\). An exact double root of the circuit model is available by trimming both the inner loss and reactance. Solving \(\det Z_{\rm on}=\partial_z\det Z_{\rm on}=0\) gives \(z=34.81-957.24\ii~\mathrm{Hz}\) for changes of \(-0.00017~\Omega\) in resistance and \(+0.00461~\Omega\) in capacitive reactance on mesh 1. The nonzero mutual impedance leaves one current eigenvector. Keeping this trim through the exchange changes either real squared gap by less than \(10~\mathrm{Hz}^2\). Establishing an experimental bound on the residual gap is more realistic than setting a resistor to this precision.
+
+\section{Measuring the two storage ratios}
+
+A two-port vector network analyzer measures both columns of \(S\) by alternating the driven port. For identical reference resistances the wave relation and its inverse are
+\begin{equation}
+ S=I-2R_p Z^{-1},\qquad Z=2R_p(I-S)^{-1} .
+ \label{eq:S}
+\end{equation}
+This form applies to the loaded \(Z\). Adding \(R_p\) a second time would shift both the linewidth and the inferred slope. The calculated peak exchange signals in \(S_{11},S_{22},S_{21}\) are 0.0112, 0.0172 and 0.00072 on a \(\pm2.6\)-kHz scan [Fig.~\ref{fig:result}(b)]. All quoted differences refer to complex amplitudes before taking the modulus.
+
+Calibrate both directions with a short, open, load and through at the fixture connectors~\cite{SOLT}. Characterize the two transformers and leads as separate two-ports with standards at the secondary contacts, then de-embed them, retaining their physical transformed terminations in the pole model. An extra through and a known series resistor test phase tracking and impedance scale after reassembly. Measure each crystal over both the series and parallel resonances at the intended drive power. With one mesh isolated, measure its series resistance from the real impedance at the tuned zero of the reactance and \(h\) from the local slope. A scan with only adjacent meshes closed gives the shared reactance from the off-diagonal impedance. Opening each end contact separately while retaining the capacitors tests its contribution of \(24.08~\Omega\) at the carrier. A weak pickup on the isolated end mesh can record the voltage ring-down after a burst. The energy decays at twice the voltage decay rate.
+
+Take three measurements at carrier offsets \(0\) and \(\pm720~\mathrm{Hz}\). At each frequency record \(S_{\rm on}\) and \(S_{\rm off}\) at identical trim settings. Their matrix inverses in Eq.~(\ref{eq:S}) give Eq.~(\ref{eq:return}). The natural complex frequency coordinate of the end crystal and its normalized return are
+\begin{align}
+ u(z)&=\ii[D(z)-D(0)]/h,\nonumber\\
+ y_j(z)&=\frac{-\ii[Z_{\rm on}-Z_{\rm off}]_{ii}}{h\,\ell(z)^2}
+       =\frac{q_j}{u(z)+d_j} .
+ \label{eq:coordinate}
+\end{align}
+Here \(q_j=g_j^2\) and \(d_j=\ii\kappa_j/2\). The division by \(\ell^2\) removes the two passes through the shared capacitor. Subtracting the open-end trace removes the dispersion of the inner plate. The coordinate uses the independently characterized end plate. A small plate-to-plate spread can be included by using the measured end impedance for each \(u_j\) and calibrating the two local slopes separately. For unequal slopes \(h_i,h_j\), normalization of the return uses \(h_i\) and \(q_j=X_e^2/(h_i h_j)\). The conversion from current ratio to vibrational energy ratio then requires the measured motional parameters of each plate.
+
+For the three samples \(u_1,u_2,u_3\) in increasing drive-frequency order, set \(l=(y_2-y_1)/(u_2-u_1)\) and \(r=(y_3-y_2)/(u_3-u_2)\) on each side. A constant offset in \(y\) drops out. Substitution of the last expression in Eq.~(\ref{eq:coordinate}) gives
+\begin{equation}
+ d=\frac{u_3r-u_1l}{l-r},\qquad
+ \widehat M=l\,\frac{(u_1+d)(u_2+d)}{d^2}. \label{eq:est}
+\end{equation}
+This is the single-pole case of rational interpolation~\cite{Mayo}. It requires resolvable curvature \(l-r\), and fitting exactly three points supplies no independent test of the pole model. A fourth offset or a broadband scan provides that test. The derivative in Eq.~(\ref{eq:est}) is with respect to \(u\). The physical self-energy from the return impedance in Hz is \(\Sigma_{\rm RF}(z)=\ell^2 q/(u+d)\). Its laboratory-frequency derivative is
+\begin{equation}
+ \Sigma'_{\rm RF}(0)=u'(0) M-2\Sigma_{\rm RF}(0)/f_c .
+ \label{eq:chain}
+\end{equation}
+Here \(u'(0)=1+0.01034\ii\). Equations~(\ref{eq:coordinate}) and (\ref{eq:chain}) specify which part of the measured slope corresponds to stored vibrational energy.
+
+For example, applying a single-pole envelope interpolation to \(F_i=z-\ii[Z_{\rm on}]_{ii}/h\) at the same three frequencies gives real apparent moments \(0.0338\) and \(-0.0200\) in A. Equation~(\ref{eq:est}) instead returns \(0.05806\) and \(0.02535\), exchanging the two in B. As a control, setting \(C_0=0\) in the circuit and rematching the same widths and couplings gives uncorrected moments of 0.05806 and 0.02535. This isolates the effect of electrode dispersion from the weak frequency dependence of the shared capacitors. The negative apparent value would be missed by testing only the sign of the difference. Correcting the circuit response matters even though the measurement bandwidth is less than \(0.02\%\) of the carrier.
+
+Figure~\ref{fig:tones} shows how the choice of tone spacing changes the inference. The raw moment of the broad load crosses zero between 540 and 560 Hz. Reducing the spacing to 60 Hz suppresses electrode bias but raises the linearized random uncertainty of the corrected contrast to 0.00259 for the receiver model below. At 720 Hz that uncertainty is 0.00037. The open-end reference allows the use of well-separated tones without assigning the curvature of the inner crystal to the reservoir.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{quartz-tones.pdf}
+\caption{Choice of spacing between the carrier and each side tone in setting A. (a) Raw single-pole interpolation in laboratory frequency (solid) and interpolation of the corrected return in the auxiliary coordinate (dashed). (b) Linearized standard deviation of the corrected storage contrast for independent scattering quadrature errors of \(10^{-4}\) in both contact states. The dotted line marks the 720-Hz spacing used for the noise trials.}
+\label{fig:tones}
+\end{figure*}
+
+\section{Separating memory from instrumental and static changes}
+
+Define \(C=\mathrm{Re}(\widehat M_L-\widehat M_R)\). The predicted values are \(+0.03271\) and \(-0.03271\). A loading calibration error affects \(C\) because the inversion uses an absolute impedance scale. For a ratio \(s_p=k_{e,\mathrm{assumed}}/k_{e,\mathrm{true}}\), the inferred loaded diagonal impedance is \(s_p Z_{ii}\). In the envelope analysis \(F_i\) acquires a term \((1-s_p)z\), which can imitate storage even for a purely resistive load. If the same scale applies to both contact states, the subtraction in Eq.~(\ref{eq:coordinate}) instead gives \(s_p M\). A change in scale between through measurements survives the subtraction. Increasing the inferred loading by \(0.2\%\) on port 1 for the closed-end trace alone gives \(C_A=0.03094\) and \(C_B=-0.03464\). Dummy relay cycles with no load exchange test this transfer error. Appendix~\ref{app:four} gives a four-frequency alternative when the scale is unknown but constant.
+
+Static resistance errors act differently. For a differential error \(\delta k\) in the total inner energy linewidths and fixed \(J\), the memoryless gap \(4J^2-(4J+\delta k)^2/4\) acquires the term \(-2J\delta k\). A differential error in the induced linewidth enters in the same way. An additional \(0.5~\Omega\) on inner mesh 1 corresponds to \(7.48~\mathrm{Hz}\). Solving the full circuit changes \(\mathrm{Re}\,\G\) by \(-3861\) and \(-2523~\mathrm{Hz}^2\) in A and B. Check the residual differential resistance with both end meshes open, then repeat the on/off resistance measurement on each side. A target of \(0.5~\Omega\) for the combined differential residual limits this example to about a tenth of the smaller gap. To first order a load mismatch obeys \(\delta\Gamma/\Gamma=2\delta g/g-\delta\kappa/\kappa\). If each side is held within \(1\%\) of the target \(\Gamma\), the worst differential added resistance is \(0.48~\Omega\), nearly the entire allowance. Bare and induced loss errors therefore need a shared budget. The carrier null alone would miss a loss imbalance common to both settings.
+
+A change of 1 Hz in the bare series frequency of crystal 1 shifts \(\mathrm{Im}\,\G_A\) by about \(-1042~\mathrm{Hz}^2\). If it occurs between closed and open traces it shifts \(C_A\) by \(+9.2\times10^{-5}\). A block specification of 1 Hz corresponds to a differential temperature change of \(0.1~\mathrm{K}\) for an illustrative measured-slope target of \(10~\mathrm{Hz/K}\). The relevant quantity is the slope of the assembled pair, including thermal gradients and relay heating. Burda reports a frequency accuracy of 0.26 ppm with a 10-Hz scan step in a different instrument~\cite{Burda}, so a 1-Hz repeatability target requires a dedicated reference measurement. Alternate A, B, B, A blocks, reverse the order of frequencies and port excitations, and track the isolated centers and a dummy load between blocks. A correlated jump when a bank switches survives time averaging.
+
+Open contacts and direct capacitive pickup are distinct from \(C_0\). For example, an unmodeled \(0.2\)-pF open contact has a reactance of about \(80~\mathrm{k}\Omega\) at 10 MHz. Behind the strongest link it can leave a residual return of order \( (151~\Omega)^2/(80~\mathrm{k}\Omega)=0.29~\Omega\). Measure the open-contact impedance in both relay positions. A residual \(0.02\)-pF direct bridge between matched \(50~\Omega\) ports gives a transmission amplitude of order \(2(2\pi f_c)R_p C=1.3\times10^{-4}\), appreciable relative to the predicted \(S_{21}\) difference. A blank fixture measures this path. Residual amplitude and phase tracking should be tested at the tones with a switched reference. For a unit reference, \(10^{-4}\) in quadrature corresponds to \(0.1\) mrad or 1.6 ps at the carrier. A fixed reference-plane delay can be fitted across the scan. The changes between relay states set the relevant uncertainty.
+
+An illustrative incident power of \(-40~\mathrm{dBm}\) limits total power absorbed in the passive fixture to \(0.1~\mu\mathrm{W}\) per driven port. Repeat the measurement at half and double power and check that any differential pull is below 1 Hz and that changes in bare resistance fit the \(0.5~\Omega\) allowance. Quartz drive-level dependence is experimentally documented~\cite{Burda}. At 300 K and 10-Hz noise bandwidth the thermal wave amplitude relative to this drive is of order \(\sqrt{k_B T B/P}=6.4\times10^{-7}\) before receiver noise. Contact variability, residual directivity and phase transfer can set much larger errors. In the simulations we assume independent Gaussian errors of \(10^{-4}\) rms per real and imaginary scattering component, with separately acquired open and closed traces. For 4000 synthetic trials per setting the standard deviations of \(C\) are \(3.68\times10^{-4}\) and \(3.42\times10^{-4}\). These are conditional random errors. Repeated dummy cycles must supply the experimental covariance and any nonaveraging bias.
+
+In a combined stress test, the first plate shifts by \(\pm1~\mathrm{Hz}\) after the open reference, its series resistance has a static \(\pm0.5~\Omega\) error, and the closed trace has a port-1 scale error of \(\pm0.2\%\) and a reciprocal imaginary leakage of \(\pm10^{-4}\). Across the 16 sign combinations per setting, \(C_A\) ranges from 0.03084 to 0.03459 and \(C_B\) from \(-0.03474\) to \(-0.03068\). The corresponding values of \(\mathrm{Re}\,\G\), in units of \(10^4~\mathrm{Hz}^2\), span \(-5.27\) to \(-4.48\) and \(3.77\) to \(4.28\). Only the resistance and plate frequency enter the physical poles. These ranges describe the specified perturbations at their endpoints.
+
+To measure the pole orientation independently, acquire a separate sweep of the two reflections and one transmission. In a simulation we fit 82 evenly spaced offsets over \(\pm8\) kHz in each setting, excluding the three interpolation tones. Four series resistances, three mutual reactances and four bare crystal frequencies vary freely in each fit. The single-crystal \(R_m,L_m,C_0\) and total trimming reactances are independently calibrated inputs. Neither equal induced loss nor the EP constraint is imposed on the fit. With the same receiver noise, one realization gives \(\mathrm{Re}\,\G_A=-49213\) and \(\mathrm{Re}\,\G_B=40450~\mathrm{Hz}^2\), with local one-standard-deviation errors of 303 and \(158~\mathrm{Hz}^2\), respectively. The imaginary components are \(-8394\) and \(6743~\mathrm{Hz}^2\). The standard deviations follow from the complex-response Jacobian at the fit. They describe noise within the specified circuit model. A repeatable residual at unused frequencies, unequal forward and reverse transmissions, or an extra motional resonance calls for extending the fixture model. In an experiment the sign test requires intervals on both \(\mathrm{Re}\,\G\) values that exclude zero after the static and reference errors have also been propagated. A three-tone storage contrast by itself does not establish a pole reversal.
+
+\section{Discussion}
+
+A room-temperature quartz fixture exchanges real vibrational loads and gives electrical access to each one. Relative to an optical microring design, its lower carrier frequency simplifies coherent phase tracking. For a 193-THz ring with group index 1.7, an illustrative effective thermo-optic coefficient of \(2.1\times10^{-5}~\mathrm{K}^{-1}\) gives \(2.4~\mathrm{GHz/K}\), using the measured nitride and oxide coefficients as bounds~\cite{Arbabi}. An 83-kHz differential-detuning allowance in that design corresponds to \(35~\mu\mathrm{K}\). The quartz temperature allowance depends on a measured differential slope near the operating point. The penalty is a bandwidth of a few kilohertz and a parallel resonance close enough to distort the return slope. Relative to a superconducting microwave circuit the room-temperature ports allow calibration standards directly at the device and remove the need for flux-tuned couplers and a dilution refrigerator. Superconducting devices can test quantum dynamics at low occupation~\cite{Zhang}. At 10 MHz and 300 K the mean thermal occupation is approximately \(6.2\times10^5\). The quartz test concerns classical coherent response.
+
+The distinction from acoustic loss sensing~\cite{Li,Lu,Wei} and from the shift of an optomechanical EP by one structured bath~\cite{Ghosh} lies in what stays fixed during the comparison. Both quartz terminations present the same center resistance, yet their different storage times place the slow poles predominantly along different axes. The microwave protocol of Ref.~\cite{Kumar} obtains a reservoir exponent from the evolution of a loaded response. Here a switchable open reference and the impedance of each auxiliary crystal recover a local energy ratio. The complete circuit predicts a measurable departure from a pure frequency or pure linewidth splitting and explains a negative apparent energy ratio that arises if the electrode capacitance is omitted. Matching the static resistance and bounding the complex reference error are the outstanding experimental tests.
+
+\appendix
+\section{Four frequencies with an unknown probe scale}\label{app:four}
+
+Take only closed-end data and write \(y=u-\ii s_p[Z_{\rm on}]_{ii}/h\), where \(s_p[Z_{\rm on}]_{ii}\) is the impedance reconstructed with the nominal probe calibration. Equations~(\ref{eq:return}) and (\ref{eq:coordinate}) give
+\begin{equation}
+ y=a u+b+\frac{c\,\ell^2}{u+d},\quad
+ s_p=1-a,\qquad M=-c/(s_p d^2).
+\end{equation}
+For a trial \(d\), three measurements fix \(a,b,c\) linearly. The fourth fixes \(d\) by requiring the residual to vanish. An isolated linewidth scan selects the physical solution near \(d=\ii\kappa/2\). Near-zero curvature makes this procedure ill conditioned. At offsets \(\pm1200,\pm3600~\mathrm{Hz}\) the noiseless circuit recovers \(s_p=1.007\) on both sides when that scale error is inserted. For independent quadrature errors of \(10^{-4}\), linear propagation gives rms errors of 0.00065 and 0.00182 on the two moments in A. The broader auxiliary has less curvature across these tones. This check trades the switchable open reference for stronger reliance on crystal calibration and curvature resolution. A fifth frequency and a separate reference load test the resulting fit.
+
+\section{Reproducibility}
+
+Running \texttt{python3 supplement/quartz.py} from the source directory generates all three figures, the complex spectra, the tone-spacing scan and a numerical summary from the listed component values. The only numerical dependencies are NumPy and Matplotlib. For the physical poles it clears the single-plate denominators of the four-mesh determinant, evaluates the tridiagonal determinant recursively in scaled frequency offset, and verifies each of the four near-carrier roots against the original impedance. The independent sweep fits the real and imaginary scattering components by least squares. The script also checks reciprocity, passivity on the plotted frequency grid, the carrier null and the recovery of both moments. All circuit data are simulated.
+
+\clearpage
+\bibliography{refs}
+\end{document}
