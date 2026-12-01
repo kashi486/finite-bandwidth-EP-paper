@@ -101,6 +101,7 @@ def one_trial(rng, events, t, amp, white, u, combined=False):
     flux = amp*averaged_flux(rng,start,end,white)
     noise_scale = np.sqrt(.84/4*10) if combined else 1.
     clock_mean = []
+    accepted = []
     estimates, true_c, votes, biases, rms, loss = [], [], [], [], [], []
     scale = 1+rng.normal(0,.01,2)
     for state in (0,1):
@@ -121,8 +122,9 @@ def one_trial(rng, events, t, amp, white, u, combined=False):
         for s in records.values():
             s += noise(s.shape,rng,sd)
         estimates.append(contrast(records['tone'],scale))
-        z,resid,_,v = read_poles(records['grid'],records['ref'],sd)
+        z,resid,ok,v = read_poles(records['grid'],records['ref'],sd)
         votes.append(v)
+        accepted.append(ok)
         rms.append(resid/sd)
         biases.append(abs(z-gap(p)))
         mask = (states==state)&(kind=='grid')
@@ -142,7 +144,7 @@ def one_trial(rng, events, t, amp, white, u, combined=False):
             loss.append(ga[0]-ga[1])
     a,b = estimates
     return [a,b,true_c[0],true_c[1],votes==[-1,1],*biases,*rms,
-            clock_mean[0]-clock_mean[1],np.mean(loss[:2])-np.mean(loss[2:])]
+            clock_mean[0]-clock_mean[1],np.mean(loss[:2])-np.mean(loss[2:]),*accepted]
 
 
 def main():
@@ -154,7 +156,7 @@ def main():
             for u in (0,1):
                 rng = np.random.default_rng(8862 + 100*u)  # common random numbers for protocol comparisons
                 results = np.array([one_trial(rng,events,t,amp,white,u) for _ in range(TRIALS)])
-                a,b,ca,cb,rev,ga,gb,ra,rb,clock,loss = results.T
+                a,b,ca,cb,rev,ga,gb,ra,rb,clock,loss,ok_a,ok_b = results.T
                 rows.append(dict(dwell_s=t,sequence=order,noise='white' if white else 'flicker',amplitude=amp,
                                  u=u,trials=TRIALS,total_s=events[1][-1]/FS,relative=np.sum((a-b)>1/24),
                                  absolute=np.sum((a>1/48)&(b<-1/48)),reversals=int(rev.sum()),
@@ -162,7 +164,10 @@ def main():
                                  rms_D_bias=np.sqrt(np.mean((ca-cb-u/12)**2)),
                                  gap_error_A_median=np.median(ga),gap_error_B_median=np.median(gb),
                                  residual_A_p95=np.quantile(ra,.95),clock_diff_sd_uPhi=np.std(clock),
-                                 rms_cal_difference_kHz=np.sqrt(np.mean(loss**2))*1000))
+                                 rms_cal_difference_kHz=np.sqrt(np.mean(loss**2))*1000,
+                                 accepted_A=int(ok_a.sum()),accepted_B=int(ok_b.sum()),
+                                 accepted_pairs=int((ok_a*ok_b).sum()),
+                                 residual_rejected_pairs=int(((ra>=1.2)|(rb>=1.2)).sum())))
     csv_file('scan_drift.csv',rows)
     combined = []
     for u in (0,1):
@@ -170,7 +175,7 @@ def main():
         events = protocol(.65,'ABBA',63.)
         data = np.array([one_trial(rng,events,.65,1,False,u,True) for _ in range(TRIALS)])
         for i,row in enumerate(data):
-            a,b,ca,cb,v,ga,gb,ra,rb,clock,cal = row
+            a,b,ca,cb,v,ga,gb,ra,rb,clock,cal,ok_a,ok_b = row
             combined.append(dict(u=u, trial=i, total_s=events[1][-1]/FS, C_A=a, C_B=b,
                                  noiseless_C_A=ca,noiseless_C_B=cb,reversal=int(v),
                                  gap_error_A=ga,gap_error_B=gb,residual_A=ra,residual_B=rb))
