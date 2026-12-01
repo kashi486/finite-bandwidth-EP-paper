@@ -84,19 +84,20 @@ def envelope_roots(widths):
     m = np.diag(-.5j*np.array([widths[0],K1,K2,widths[1]]))
     return np.linalg.eigvals(m + np.diag(g,1)+np.diag(g,-1))
 
-def circuit_roots(links, losses, shifts, trim_change=0.):
+def circuit_roots(links, losses, shifts, trim_change=0., *, lm=LM, c0=C0, xt=XT, rm=RM):
     # Polynomial determinant in the scaled offset v=(f-FC)/1000.
     # Multiplication of each row by its own BVD denominator gives polynomials.
     frequency = P([FC,1000.])
     s = -2j*np.pi*frequency
     diag, denom = [], []
+    lm, c0, xt, rm = [np.broadcast_to(value, (4,)) for value in (lm, c0, xt, rm)]
     for i, res in enumerate(losses):
         fs = FS + shifts[i]
-        cm = 1/((2*np.pi*fs)**2*LM)
-        n = (fs-frequency)*(fs+frequency)/fs**2 + RM*s*cm
-        cap = cm + C0*n
+        cm = 1/((2*np.pi*fs)**2*lm[i])
+        n = (fs-frequency)*(fs+frequency)/fs**2 + rm[i]*s*cm
+        cap = cm + c0[i]*n
         denom.append(cap)
-        diag.append(n + (res*s + 2*np.pi*FC*(XT + (trim_change if i == 1 else 0.)))*cap)
+        diag.append(n + (res*s + 2*np.pi*FC*(xt[i] + (trim_change if i == 1 else 0.)))*cap)
     prev, curr = P([1.]), diag[0]
     for i in range(1,4):
         edge = (2*np.pi*FC*links[i-1])**2*denom[i-1]*denom[i]
