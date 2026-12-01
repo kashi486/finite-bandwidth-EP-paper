@@ -3,7 +3,7 @@
 # current branch and rebuild the PDF.
 #
 # Usage (inside tmux, from the repo root):
-#   scripts/review-and-update.sh [TEX_FILE]
+#   scripts/review-and-update.sh [-d DIRECTION.md] [TEX_FILE]
 # Default TEX_FILE: 循环/iteration 9/source/paper.tex
 #
 # Stops without merging if the review run fails or the merge conflicts.
@@ -11,6 +11,8 @@
 set -euo pipefail
 export PATH="/opt/homebrew/bin:/Library/TeX/texbin:$PATH"
 
+DIR_ARGS=()
+if [ "${1:-}" = "-d" ]; then DIR_ARGS=(-d "$(cd "$(dirname "$2")" && pwd)/$(basename "$2")"); shift 2; fi
 FILE="${1:-循环/iteration 9/source/paper.tex}"
 REPO=$(git rev-parse --show-toplevel)
 cd "$REPO"
@@ -20,7 +22,7 @@ mkdir -p reviews
 echo "== Review run ${RUN} on ${FILE} =="
 # --resume with a fresh id behaves like a new run but fixes the id in advance.
 PR_CLAUDE="${PR_CLAUDE:-claude-auto}" PR_CODEX="${PR_CODEX:-codex-auto}" PR_AGY="${PR_AGY:-agy-auto}" \
-  scripts/paper-review.sh --resume "${RUN}" -f "${FILE}" 2>&1 | tee -a "reviews/pipeline-${RUN}.log"
+  scripts/paper-review.sh --resume "${RUN}" -f "${FILE}" ${DIR_ARGS[@]+"${DIR_ARGS[@]}"} 2>&1 | tee -a "reviews/pipeline-${RUN}.log"
 
 FINAL="clarity-agy-${RUN}"
 git rev-parse --verify -q "${FINAL}" >/dev/null || { echo "Final branch ${FINAL} not found; not merging."; exit 1; }

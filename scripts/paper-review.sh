@@ -20,6 +20,7 @@
 #   -f FILE        File to review (default: paper.tex)
 #   -r N           Max verify/fix rounds (default: 2)
 #   -t SECONDS     Timeout per step (default: 10800 = 3h)
+#   -d FILE        Author direction (markdown); added to every prompt as the top priority
 #   --no-clarity   Stop after the verify step
 #   --dry-run      Print the plan and commands without running anything
 #   --resume RUN   Continue an interrupted run (e.g. 1130-1126); finished phases are skipped
@@ -39,6 +40,7 @@ DO_CLARITY=1
 DRY_RUN=0
 CLEANUP=""
 RESUME=""
+DIRECTION=""
 
 usage() { sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
 
@@ -47,6 +49,7 @@ while [ $# -gt 0 ]; do
     -f) FILE="$2"; shift 2 ;;
     -r) MAX_ROUNDS="$2"; shift 2 ;;
     -t) STEP_TIMEOUT="$2"; shift 2 ;;
+    -d) DIRECTION="$2"; shift 2 ;;
     --no-clarity) DO_CLARITY=0; shift ;;
     --dry-run) DRY_RUN=1; shift ;;
     --cleanup) CLEANUP="$2"; shift 2 ;;
@@ -238,6 +241,13 @@ COMMON="你在一个独立的 git worktree 里工作。要审阅/修改的文件
 - 用中文写意见；改论文时保持论文原有语言。
 - 补充脚本和数据放在论文同目录的 supplement/ 文件夹里，不要嵌入或附加到 .tex 文件中。
 - 完成后最后一步必须创建标记文件（见下），否则流程会一直等待。"
+if [ -n "${DIRECTION}" ]; then
+  [ -f "${DIRECTION}" ] || die "Direction file not found: ${DIRECTION}"
+  COMMON="${COMMON}
+
+## 作者指定的修改方向（最高优先级，审稿、修改、复核、润色都必须围绕它）
+$(cat "${DIRECTION}")"
+fi
 
 cat > "${PROMPTS}/p1-review.md" <<EOF
 $COMMON
