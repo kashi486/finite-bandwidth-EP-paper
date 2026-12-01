@@ -1,0 +1,267 @@
+\documentclass[aps,pra,reprint,amsmath,amssymb,floatfix]{revtex4-2}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\GHz}{\,\mathrm{GHz}}
+\newcommand{\MHz}{\,\mathrm{MHz}}
+\newcommand{\kHz}{\,\mathrm{kHz}}
+\begin{document}
+\title{Measuring reservoir memory at a passive exceptional point in superconducting microwave resonators}
+\date{\today}
+\begin{abstract}
+Two dissipative resonators can draw the same power from an equally excited microwave mode on resonance and return the stored field on different time scales. We propose a 6-GHz superconducting circuit that exchanges these times while holding the induced losses fixed. With auxiliary linewidths of 9 and 24 MHz, the exact slow poles split by 0.455 MHz in frequency in one setting and by 1.00 MHz in energy linewidth in the other. The two settings give identical scattering at line center, but their reflected fields differ by up to 0.0257 of the incident amplitude. Three complex two-port measurements recover the local self-energy derivatives. An independent broadband measurement tests the pole orientation without imposing an exceptional point on the fit. With a simulated 4-K receiver noise temperature and $-125$ dBm incident power, 351 of 400 pairs of broadband sweeps recover both orientations under specified calibration and drift assumptions. Attribution to reservoir memory requires separate device measurements. For example, a 2.4-kHz error in one induced amplitude loss exhausts a tenth of the leading squared-gap signal. The proposed measurement is feasible if the circuit retains kilohertz frequency and loss matching through the flux-bias exchange.
+\end{abstract}
+\maketitle
+
+\section{What the two ports measure}
+
+Consider a pair of microwave resonators with a common resonance frequency. A photon in either resonator can escape to a measurement line or transfer to a neighboring auxiliary resonator. Energy in the auxiliary can radiate into a cold termination or return to the system. A narrow auxiliary stores more energy than a broad one at the same on-resonance induced loss. The distinction is invisible to a continuous drive at line center. Away from resonance, the phase accumulated during storage changes the reflected field.
+
+A useful operating point is the passive second-order exceptional point (EP), where two damped normal modes have the same pole and only one eigenvector. Partanen et al. observe the transition between underdamped and overdamped motion in two superconducting resonators by varying the dissipation~\cite{Partanen}. Here the resonant dissipation stays fixed. We place a separately adjustable reservoir on each side and exchange their storage times. A damped mode provides a physical realization of a Lorentzian reservoir~\cite{Garraway}. Pseudomode methods also describe EPs of extended quantum evolution generators~\cite{Lin}. Zhang et al. reconstruct such a spectrum from a superconducting qubit and a leaky resonator~\cite{Zhang}. Our observable is the orientation of a pair of poles in the linear two-port response at fixed induced loss. All four modes have local equations of motion. Memory refers to the retarded response of the inner pair after eliminating the two auxiliary currents. A coherent scattering measurement can detect this response even in the linear classical limit.
+
+Three observations have different experimental implications. A difference between two scattering records tests whether the device changes under the exchange. Opposite signs of the calibrated self-energy contrast establish which side stores more energy in each setting. Reversing the orientation of the slow poles is a further observation, since a static detuning or a change in ordinary loss can move the poles with no change in storage time. The sensitivity of the poles alone gives no measurement precision~\cite{Langbein}. We calculate both the field available at a coaxial port and the tolerances needed to connect the three observations.
+
+\section{Circuit and control settings}
+
+Figure~\ref{fig:circuit} shows four standing-wave modes on an Al-on-sapphire chip at a nominal mixing-chamber temperature of 15 mK. Two quarter-wave coplanar waveguide resonators, $a_1$ and $a_2$, each couple through a fixed capacitor to the end of a separate $50\,\Omega$ probe line. The open-circuit reference reflection is normalized to $+1$. The input and reflected waves use the same line. A weak capacitive link sets the exchange rate $J$ between the inner modes. A separately terminated loss line on $a_1$ has a variable inductive coupler. Its operating rate is $4J$. Each auxiliary $c_j$ has a SQUID mutual inductance to its inner neighbor and a second variable transformer to a cold $50\,\Omega$ load. Static flux biases set the two couplings independently to first order. Small SQUID terminations provide frequency trims. The two reservoir loads and the extra loss line must be electrically independent over the measurement band.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.92\textwidth]{circuit.pdf}
+\caption{Couplings and terminations in the proposed chip. The four boxes denote individual modes. Lines between boxes denote coherent coupling. Each bar denotes an independent transmission line. The two inner ports carry the incident and outgoing waves of the VNA. During calibration the auxiliary load lines can also serve as weakly driven reflection ports. Flux controls for the transformers and frequency trims are omitted.}
+\label{fig:circuit}
+\end{figure*}
+
+\begin{table}[b]
+\caption{Illustrative device at $f_0=6.000$ GHz. All rate entries are energy decay rates divided by $2\pi$ in MHz, prior to coupling the four modes. The last two columns are settings available to either auxiliary.}
+\label{tab:device}
+\begin{ruledtabular}
+\begin{tabular}{lrrrr}
+ & $a_1$ & $a_2$ & Narrow & Broad\\
+Internal loss & 0.010 & 0.010 & 0.010 & 0.010\\
+Probe or load line & 0.990 & 0.990 & 8.990 & 23.990\\
+Extra cold load & 2.000 & 0 & 0 & 0\\
+Total linewidth & 3.000 & 1.000 & 9.000 & 24.000\\
+Loaded $Q$ & 2000 & 6000 & 667 & 250\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Table~\ref{tab:device} gives design values throughout. The common internal $Q_i=6.0\times10^5$ allows $10\kHz$ of internal energy loss, including the trim elements. For scale, Al coplanar resonators on sapphire reach $Q_i$ above $10^6$ near single-photon drive~\cite{Megrant}. Adding junctions and flux lines changes this loss budget. The external probe $Q_e\simeq6061$ makes the reflected resonant field large. The choice $J/(2\pi)=0.500\MHz$ gives a linewidth difference $k_1-k_2=4J$ with the auxiliary links off. A trim range of 1.5 to 2.5 MHz for the extra loss line accommodates a measured value of $J$ different from its lithographic target. A fixed capacitor sets $k_{e,i}$, the energy escape rate to probe $i$. The same capacitor sets the drive matrix element $\sqrt{k_{e,i}}$ by reciprocity~\cite{Gardiner}.
+
+We specify a nearly closed auxiliary drain for calibration, a working external loading range of 8 to 26 MHz and an inner--auxiliary coupling range from near zero to 2.2 MHz, with independent frequency trims spanning at least 100 MHz around the common operating region. A separate low-loss bias on the inner drain permits $J$ calibration. These are proposed ranges. Yin et al. couple a superconducting resonator to a transmission line with a SQUID transformer and use a release rate as high as $1/(5~\mathrm{ns})$, equivalent to an energy linewidth of 31.8 MHz~\cite{Yin}. Wulschner et al. tune a coherent resonator--resonator coupling through zero over a range exceeding 100 MHz~\cite{Wulschner}. These results establish the required scales for individual elements. The engineering issue here is the reproducibility of much smaller changes when several elements share a chip. A separate flux line near each loop, magnetic shielding, ground bridges and a package-mode survey are part of the proposed layout.
+
+For setting A the left auxiliary is narrow and the right one broad. Setting B interchanges them. On each side the coherent coupling obeys
+\begin{equation}
+ g_j=\sqrt{\Gamma\kappa_j/2},\qquad \Gamma/(2\pi)=0.300\MHz .
+ \label{eq:exchange}
+\end{equation}
+The narrow and broad values of $g_j/(2\pi)$ are 1.162 and 1.897 MHz. An equal-storage control at the midpoint in $1/\kappa$ uses $13.091$ MHz on both sides and $g_j/(2\pi)=1.401$ MHz. In all three settings the auxiliary supplies an additional inner energy linewidth of 0.600 MHz at line center. At 15 mK the equilibrium Bose occupation at 6 GHz is about $4.6\times10^{-9}$. Stray radiation and a poorly thermalized load can raise it. In a linear circuit the coherent poles probe the bath response, while the occupation enters the field noise.
+
+\section{Delayed return and the slow poles}
+
+Let $z$ denote complex angular frequency relative to $\omega_0=2\pi f_0$, with time dependence $\exp(-\ii zt)$. In the basis $(a_1,a_2,c_L,c_R)$ the linear rotating-wave model is
+\begin{equation}
+ H=\begin{pmatrix}
+ b_1&J&g_L&0\\ J&b_2&0&g_R\\
+ g_L&0&-d_L&0\\0&g_R&0&-d_R
+ \end{pmatrix},
+ \label{eq:H}
+\end{equation}
+where $b_i=\Delta_i-\ii k_i/2$ and $d_j=-\delta_j+\ii\kappa_j/2$. The detunings $\Delta_i,\delta_j$ vanish in the design. The energy widths $k_i,\kappa_j$ include all local escape and internal loss channels. The largest linewidth is $0.004\omega_0$. We assume linear inductances at the applied power, a single isolated mode of each resonator and nearly frequency-independent coupling to each terminated line. A resolved standing wave in a load line would add another return path.
+
+Writing $B$ for the upper left block, elimination of $c_L,c_R$ gives the exact inner response $\chi^{-1}(z)=zI-B-\Sigma(z)$ with
+\begin{align}
+ \Sigma_{jj}(z)&=\frac{g_j^2}{z+d_j}
+ =-\ii\int_0^\infty K_j(t)e^{\ii zt}\,dt,\nonumber\\
+ K_j(t)&=g_j^2 e^{-(\kappa_j/2+\ii\delta_j)t}.
+ \label{eq:kernel}
+\end{align}
+There are two factors of $g_j$ because an excitation crosses the mutual inductance twice. The bus and internal losses attenuate the intermediate amplitude. On resonance the kernel area is the induced amplitude loss $\Gamma_j=2g_j^2/\kappa_j$. Its first time moment is
+\begin{equation}
+ M_j=\Sigma'_{jj}(0)=\Gamma_j\tau_j,\qquad \tau_j=2/\kappa_j .
+ \label{eq:moment}
+\end{equation}
+The field lifetimes $\tau_j$ are 35.37 and 13.26 ns. The energy lifetimes measured by a power ring-down are half as long. With a resonant drive, $|c_j/a_i|^2=M_j$, so the two auxiliary-to-inner energy ratios are 0.06667 and 0.02500. Although the area of the kernel stays fixed, its longer tail produces a larger dispersive pull $\mathrm{Re}\,\Sigma_{jj}(\omega)\simeq M_j\omega$. The diagonal inverse-response slope is $1-M_j$.
+
+At zero detuning and equal $\Gamma$, the line-center approximation $H_0=B-\ii\Gamma I=z_0I+N$ satisfies
+\begin{equation}
+ \begin{gathered}
+ z_0=-\ii\alpha,\qquad \alpha=(k_1+k_2)/4+\Gamma,\\
+ N=J\begin{pmatrix}-\ii&1\\1&\ii\end{pmatrix},\qquad N^2=0 .
+ \end{gathered}
+\end{equation}
+Thus the system with frequency-independent loss is at a passive EP. At equal finite widths the two self-energies are identical. Its inner determinant is then $[z+\ii(k_1+k_2)/4-\Sigma_{LL}(z)]^2$ and the full system has a defective slow double pole at $z/(2\pi)=-1.38016\ii\MHz$. The slow eigenspace has dimension one because $J\ne0$ and the auxiliary block is invertible there.
+
+For unequal widths define $\G=(z_+-z_-)^2$ for the two least damped roots. Retaining the linear term of $\Sigma$ gives the generalized eigenproblem $z(I-\mathbf M)a=H_0a$, with $\mathbf M=\mathrm{diag}(M_L,M_R)$. For a perturbation $E$ of the Jordan block the discriminant changes by $4\,\mathrm{tr}(NE)$ to first order. Here $E=\mathbf M H_0$ and $N^2=0$, so
+\begin{equation}
+ \G_{\rm lead}=4z_0\,\mathrm{tr}(N\mathbf M)
+             =-4J\alpha(M_L-M_R).
+ \label{eq:gap}
+\end{equation}
+This is the leading term as both bandwidths increase at fixed ratio and induced loss. Placing the longer storage time on the already lossier resonator increases its effective damping at the slow pole. Reversing the order reduces the effective imbalance. At exact resonance $\Pi H^*\Pi=-H$, with $\Pi=\mathrm{diag}(1,-1,-1,1)$. The slow roots either lie on the imaginary axis or are related by $z_-=-z_+^*$. The squared gap is then real. With detuning it can be complex, and both components must be reported.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.93\textwidth]{spectroscopy.pdf}
+\caption{Exact circuit predictions. (a) Motion of the two slow poles as $1/\kappa_L$ and $1/\kappa_R$ vary oppositely and linearly from the equal-width setting. Circles denote A with the narrow auxiliary on the lossier inner resonator. Squares denote B with the opposite ordering. (b) Differences of complex scattering amplitudes, normalized to the incident wave. Both reflections and the reciprocal transmission agree at line center.}
+\label{fig:poles}
+\end{figure*}
+
+Direct diagonalization of Eq.~(\ref{eq:H}) gives the slow poles in A at $-1.17420\ii$ and $-1.67570\ii$ MHz after division by $2\pi$. In B they are $(\pm0.22741-1.35678\ii)$ MHz. The respective values of $\G/(2\pi)^2$ are $-0.25150$ and $+0.20687~\mathrm{MHz}^2$. The single-derivative prediction is $\mp0.10833~\mathrm{MHz}^2$. The narrow auxiliary samples $2|z_0|/\kappa=0.289$ at the unperturbed pole, and higher derivatives matter. We use the full four-mode calculation for all subsequent pole predictions. The 0.455-MHz frequency separation in B lies inside a 2.714-MHz energy linewidth. Fitting two peaks in a power trace would discard much of the available information.
+
+\section{Vector measurement at the device plane}
+
+A two-port vector network analyzer (VNA) measures $S_{11},S_{21}$ for excitation from the left and $S_{12},S_{22}$ for excitation from the right. Cold attenuators thermalize both input lines. A circulator on each side separates the outgoing wave, which passes through isolation and a cryogenic high-electron-mobility transistor amplifier before room-temperature demodulation. Both receivers and the source share a frequency reference. With the wave reference planes at the chip launches the model is
+\begin{equation}
+ S(\omega)=I-\ii W\chi(\omega)W,\qquad
+ W=\mathrm{diag}(\sqrt{k_{e,1}},\sqrt{k_{e,2}}).
+ \label{eq:S}
+\end{equation}
+Dissipation in unobserved loads makes this submatrix subunitary. Its diagonal entries are reflections. At resonance both settings give $S_{11}=0.53136$, $S_{22}=-0.05444$ and $S_{21}=S_{12}=0.29290\ii$. The deep reflection minimum at port 2 makes normalization by its measured value undesirable. We use complex differences in units of the incident wave. Figure~\ref{fig:poles}(b) gives peak exchange amplitudes of 0.01099 at 1.760 MHz in $S_{11}$, 0.02573 at 0.950 MHz in $S_{22}$, and 0.00317 at 0.778 MHz in $S_{21}$.
+
+\subsection{Calibration and bias sequence}
+
+A cold switch block selects the chip, a through, a reflect standard and a line standard on the same substrate. A quarter guided wavelength of extra line at the carrier gives about $90^\circ$ of phase for a local through--reflect--line calibration. Both switch states and source directions require complex error coefficients. A cold short, open and load can also calibrate each reflection port, with a characterized through for transmission tracking and port match. Cryogenic reflection standards and broadband two-port calibrations have experimental precedents~\cite{Wang,Yeh}. An additional reference termination or resonator in the device package tracks changes after the standards are disconnected. A reference plane at the warm cable ends leaves the circulators, switches, launches and amplifiers inside the measurement.
+
+Calibrate $J$ from an avoided-crossing sweep with both auxiliary links off, reducing the extra loss on $a_1$ during this measurement if needed. With the inner resonators detuned from each other, a complex one-port fit gives the isolated linewidth $k_i$ and the depth $1-S_{ii}(0)=2k_{e,i}/k_i$. Correct finite isolation in the fit. For example, a spectator 50 MHz away can still shift the line by $J^2/|\Delta|\simeq 5\kHz$ in cyclic units. Turn each auxiliary link off to measure its loaded width at the intended drain bias. Calibrate $g_j$ from the avoided crossing with a temporarily narrower auxiliary where possible, then fit the driven inner--auxiliary pair at the operating width. A resolved doublet is unnecessary in the latter measurement. Its on-resonance inverse response with the link on and off gives $\Gamma_j$ directly provided the bare linewidth and center are remeasured or transferred at the same bias. A width from a single Lorentzian fit to the dressed inner line would mix loss and dispersion.
+
+Map the frequency pulls and the cross derivatives of widths and couplings with respect to every flux bias. Use the measured local control matrix to compensate the pulls on both inner modes while setting $(\kappa_L,\kappa_R,g_L,g_R)$. Then restore the intended $k_1-k_2$ at the measured $J$. At each endpoint repeat the probe-depth and induced-loss calibrations, including the bias-dependent shift produced by switching a link off. The uncertainty of transferring a calibration back to its working bias enters the error budget. Interleave short acquisition blocks in A, B, B, A order. Include equal-width repeats with dummy flux excursions that traverse the same range and return to the initial bias. Reverse the order of tones and input ports in alternate blocks. Held-out offsets near $\pm0.75$ MHz, the equality $S_{12}=S_{21}$ and the off-diagonal inverse response below test for switch transients, background ripple and unwanted modes. A reproducible discrepancy calls for measuring the extra path before assigning a memory contrast.
+
+\subsection{Extracting the energy ratios}
+
+For the three drive offsets $-x,0,x$ with $x/(2\pi)=1.50\MHz$, reconstruct $\chi^{-1}=W[\ii(S-I)]^{-1}W$. The diagonal of $F(\omega)=\omega I-\chi^{-1}(\omega)$ on either side is $b+q/(\omega+d)$, where $q=g^2$. The off-diagonal entries are both $J$. Define $O=[F_{jj}(x)-F_{jj}(-x)]/2$ and $E=[F_{jj}(x)+F_{jj}(-x)]/2-F_{jj}(0)$. The single-pole form gives $O=-qx/(d^2-x^2)$ and $E=-xO/d$. Consequently
+\begin{equation}
+ \widehat M=(O-E^2/O)/x,\qquad
+ C=\mathrm{Re}(\widehat M_L-\widehat M_R).
+ \label{eq:estimate}
+\end{equation}
+The square is complex. Both $b$ and a fixed inner detuning cancel. Resolving $O$ is essential. Inferring the auxiliary pole separately through $d=-xO/E$ also requires resolving the smaller curvature $E$. The ideal $C$ is $+1/24$ in A and $-1/24$ in B. Equation~(\ref{eq:estimate}) measures a derivative even for a detuned auxiliary, but Eq.~(\ref{eq:moment}) identifies it with a real stored-energy ratio only on resonance.
+
+An inferred probe rate $s\,k_e$ adds an unwanted linear slope to the inferred diagonal,
+\begin{equation}
+ F^{\rm app}_{jj}=(1-s)\omega+sb+sq/(\omega+d).
+ \label{eq:bias}
+\end{equation}
+The error rescales the bare unit slope as well as the much smaller memory slope. It can therefore imitate a change in $C$. A fourth frequency can determine a constant unknown $s$ in noiseless data (Appendix~\ref{app:four}). We use independent probe calibration for the primary estimate. It can be checked at both actuator settings, and the three frequencies fit inside the inner response band.
+
+\section{Error budget for a cryogenic measurement}
+
+Table~\ref{tab:limits} separates errors that bias $C$ from changes that move the poles themselves. For each scalar error we recompute the complex $S$ or the eigenvalues of $H$ in A, B and the midpoint control. We take the first crossing in either direction, then the smallest of the three limits. The allowances are $0.1/24$ in $C$ and $0.010833~\mathrm{MHz}^2$ in $|\delta\G|/(2\pi)^2$, one tenth of the leading design magnitudes. The pole criterion includes rotation out of the real axis. A one-pass reference error means multiplication of the left incident and outgoing wave by the same gain, so it appears twice in $S_{11}$. Independent receiver and source errors require propagation through their separate error matrices.
+
+\begin{table*}[t]
+\caption{Single-error tolerances and physical checks. Ordinary frequency units are used throughout. The optical column gives the corresponding tolerances in the reference 1550-nm microring design. Those reference-path and induced-loss numbers use its equal-narrow control, while the microwave column takes the most restrictive of A, B and the midpoint. Each column uses its own moment contrast and leading squared gap as the budget scale.}
+\label{tab:limits}
+\begin{ruledtabular}
+\begin{tabular}{p{.31\textwidth}llp{.35\textwidth}}
+\raggedright Perturbation applied alone & Microwave & Optical & \raggedright Independent check\tabularnewline
+\hline
+\raggedright Left probe-rate calibration & $0.433\%$ & $0.195\%$ & \raggedright Isolated complex depth and linewidth at both biases\tabularnewline
+\raggedright Left one-pass amplitude & $8.88\times10^{-4}$ & $3.05\times10^{-4}$ & \raggedright Switched reflection and through standards\tabularnewline
+\raggedright Left one-pass phase & 3.74 mrad & 0.537 mrad & \raggedright Phase pilot over a full bias cycle\tabularnewline
+\raggedright Left inner frequency shift at upper tone only & 10.8 kHz & 375 kHz$^{a}$ & \raggedright Reverse tone order and track resonance\tabularnewline
+\raggedright Left inner detuning, right fixed & 3.69 kHz & 83 kHz & \raggedright Relative center versus flux, power and temperature\tabularnewline
+\raggedright Left bare energy linewidth, right fixed & 7.36 kHz & 167 kHz & \raggedright Loss trim with auxiliary links off\tabularnewline
+\raggedright Left induced amplitude loss, right fixed & 2.41 kHz & 62 kHz & \raggedright Dressed inverse response and bare linewidth\tabularnewline
+\raggedright Left auxiliary detuning & 23.7 kHz & 1.54 MHz & \raggedright Read auxiliary through its drain\tabularnewline
+\raggedright Inner exchange $J$ & 2.17 kHz & \raggedright & Independent two-resonator avoided crossing\tabularnewline
+\raggedright Stray coherent link $c_L$ to $a_2$ & 5.70 kHz & \raggedright & Spectator excitation and off-diagonal $F(\omega)$\tabularnewline
+\end{tabular}
+\end{ruledtabular}
+\smallskip
+\parbox{.95\textwidth}{\footnotesize $^{a}$The optical estimate uses its sequential-tone drift model. The detailed perturbations and the tone spacings differ.}
+\end{table*}
+
+The reference optical design has a 20-MHz inner coupling, 600- and 1200-MHz reservoir widths and a 10-MHz induced amplitude loss. Its energy-ratio contrast is $1/60$ and its largest $S_{11}$ change is 0.00234. The increase to $1/24$ here follows from the chosen bandwidth ratios. Stronger relative probe loading also increases the available reflected field. Neither improvement follows from the carrier frequency alone. The fractional induced-loss tolerance is still $2.41/300=0.80\%$, compared with $0.62\%$ in the optical design. Since $\delta\Gamma/\Gamma\simeq2\delta g/g-\delta\kappa/\kappa$, a gain in transformer coupling can offset a bandwidth change. The actual induced loss after compensation is the quantity to bound.
+
+\subsection{Phase, reflections and electrical leakage}
+
+A return loss of 20 dB at each of two discontinuities allows a delayed replica of order $0.1^2=10^{-2}$ in complex field. This is comparable to the $S_{11}$ signal. A 30-ns round trip produces a ripple period of 33 MHz, well inside the independent broadband sweep. Fit the measured error boxes on cold standards, verify their transfer to the chip, and bracket each acquisition with the same reference. As an example design allowance we use a remaining reflected replica of $2\times10^{-4}$ in the broadband calculation. For an uncompensated one-pass phase change of 0.2 mrad at 6 GHz, a change in electrical delay of only 5.3 fs suffices. After tracking the phase at the carrier, however, a residual delay error of 20 ps gives 0.19 mrad at a 1.5-MHz offset. The two stability checks probe different errors. Warm VNA specifications alone do not determine either one at the cold reference plane.
+
+Electronic feedthrough between receivers can mimic transmission even with all resonators detuned. A target of $2\times10^{-4}$ in residual cross amplitude is about $-74$ dB relative to a unit wave and 6\% of the peak exchange signal in $S_{21}$. Measure the complex isolation versus frequency and source direction with a matched dummy. An on-chip stray mutual inductance changes the poles as well. Table~\ref{tab:limits} gives the result for a real unintended $c_L$--$a_2$ link. A shared dump line can instead create dissipative off-diagonal coupling. A frequency-dependent or complex $F_{12}$ after phase calibration is a diagnostic for such a path. A constant real parasitic inner link belongs in the independently measured $J$.
+
+\subsection{Temperature, flux, internal loss and probe power}
+
+The optical differential detuning allowance of 83 kHz corresponds to about $35\,\mu$K at an assumed differential thermal slope of 2.4 GHz/K. In the microwave circuit the directly relevant bound is 3.69 kHz. If the measured differential slope is 0.5 MHz/K, the same calculation gives 7.4 mK, or 1.5 mK for the tighter 0.75-kHz operating allowance used below. The slope is an example and must be measured locally with a small stage-temperature sweep. Junction participation and dielectric defects affect it. A thermometer at the mixing chamber cannot detect a bias-induced local frequency pull. A common carrier and flux compensation remove the need to thermally tune the device through the exchange.
+
+Flux noise samples the slope at the chosen bias. For example, a one-sided spectrum $S_\Phi(f)=(1\,\mu\Phi_0)^2/f$, integrated from 0.01 to 10 Hz, gives $2.63\,\mu\Phi_0$ rms, where $\Phi_0=h/(2e)$. A differential slope of $0.2\GHz/\Phi_0$ then gives 0.53 kHz rms. Uncorrelated loops contribute in quadrature with their measured slopes. Slow jumps and deterministic bias crosstalk need a time trace across the actual switching cycle. Bias the inner trims near flat portions of their frequency curves and use the auxiliary loops for bandwidth control. Repeat the same check on $g_j$ and $\kappa_j$, since flux noise in a transformer need not appear in an inner-frequency pilot.
+
+Two-level systems (TLS) in dielectrics change the internal loss with drive and can give slow frequency fluctuations at low power~\cite{Megrant,Burnett}. A 10\% change in the designed internal loss already moves a bare linewidth by 1 kHz. At $-125$ dBm on the chip, a single resonant tone incident at port 2 gives
+\begin{equation}
+ n_i=\frac{P_{\rm in}}{h f_0}\,k_{e,2}|\chi_{i2}(0)|^2 ,
+\end{equation}
+or about 1.10 and 14.2 photons in $a_1$ and $a_2$. Port 1 excitation gives 2.81 and 1.10. Sweep power on both sides of this operating point, recording individual loss and frequency shifts along with $|S_{21}|$. A Kerr pull of 50 Hz per photon, for example, gives about 0.71 kHz at 14.2 photons. A time series at the working drive should bound differential jitter and reveal switching defects. Lowering the power by 12 dB puts the largest on-resonance occupation below one at the cost of about 16 times the integration for fixed white-noise precision. The experiment needs linear response and stable TLS loading at its chosen power. A single-photon drive is optional.
+
+\subsection{Simultaneous errors}
+
+The single-error limits cannot all be spent independently. As one example of commissioning targets, take the right-side calibrations as references and allow errors in $J,k_1,\Delta_1,\Gamma_L,\delta_L$ and the stray $c_L$--$a_2$ link of $\pm(0.50,1.50,0.75,0.50,5.0,1.0)$ kHz, respectively. At all 64 sign combinations the largest complex squared-gap displacement is $0.00944~\mathrm{MHz}^2$ in A and $0.00561~\mathrm{MHz}^2$ in B. The A corners span $[-0.25845,-0.24455]~\mathrm{MHz}^2$ in real part, and the B corners span $[0.20192,0.21181]~\mathrm{MHz}^2$. These sampled corners provide a joint stress test for the stated perturbations. A device with significant errors on both sides needs its measured covariance or a wider parameter scan. The 0.50-kHz operating allowance in induced loss is $0.17\%$ of $\Gamma$ and corresponds to $0.083\%$ in $g$ if $\kappa$ is known exactly. Resolving and maintaining this small difference is a more demanding step than setting either nominal coupling.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.93\textwidth]{detection.pdf}
+\caption{Simulated VNA decisions. (a) Rates use 12\,000 independent test pairs per condition and dwell. The dotted curve shows relative alarms on a stationary reservoir pair after a 1\% probe loading step. (b) Real parts of fitted squared gaps in 400 independent broadband records per setting, including records that fail the fit checks. Dotted vertical lines mark ensemble mean physical gaps. The broadband fit uses a separate grid, separate noise realizations and no sign constraint.}
+\label{fig:detect}
+\end{figure*}
+
+\section{Detection with a finite integration time}
+
+\subsection{Paired measurements at three frequencies}
+
+Assume an input-referred system noise temperature $T_{\rm sys}=4$ K, including loss before the first amplifier, and a coherent rectangular average of duration $t$ for one tone and source port. In units of the incident wave the simulated variance of each quadrature is
+\begin{equation}
+ \sigma^2(t)=\frac{k_{\rm B}T_{\rm sys}}{2P_{\rm in}t}.
+ \label{eq:noise}
+\end{equation}
+Here $k_{\rm B}T_{\rm sys}$ is the effective available complex noise power per hertz referred to the chip. The classical noise-temperature convention is adequate at $hf_0/k_{\rm B}=0.288$ K for this receiver. At $-125$ dBm ($3.16\times10^{-16}$ W) the rms field noise is $1.71\times10^{-3}$ for 30 ms and $5.40\times10^{-4}$ for 300 ms. The equivalent one-sided bandwidth of the average is $1/(2t)$, or 16.7 and 1.67 Hz. At the 1.50-MHz fitting offset the exchange gives $|\delta S_{22}|=0.02245$, or 9.3 times the rms of a paired noise quadrature at 30 ms. Actual VNA filters have their own equivalent bandwidth and settling time. Measure the variance on cold standards, record sample-to-sample correlations and test the $t^{-1/2}$ scaling against the measured drift floor.
+
+The same noise sets a useful lower bound on the calibration time. For an isolated, resonant inner mode with the calibrated bare parameters restored, let $r_{\rm on}$ and $r_{\rm off}$ be its reflection with the auxiliary link on and off. Then $\Gamma/k_e=(1-r_{\rm on})^{-1}-(1-r_{\rm off})^{-1}$. The nominal reflection pairs are $(0.45,0.34)$ on the left and $(-0.2375,-0.98)$ on the right. Linear propagation of four independent in-phase errors gives an rms uncertainty of $1.20~\mathrm{kHz}\sqrt{1~\mathrm{s}/t}$ in $(\Gamma_L-\Gamma_R)/(2\pi)$. The 0.50-kHz scale therefore costs 5.7 s per reflection from receiver noise alone. Independent 0.10\% probe-rate uncertainties add 0.42 kHz rms to the difference, even with unlimited averaging. Including these two sources gives about 20 s per reflection for a combined 0.50-kHz rms. A hard bound or a high-confidence interval requires more margin. This estimate assumes that a fixed spectator pull has been removed and that changing the auxiliary link leaves the bare loss known. A drift in the bare width during that change directly contaminates the loss measurement.
+
+For a partial exchange of fraction $f$, interpolate each inverse linewidth between the equal-width control and its endpoint. The two settings have ideal contrasts $+f/24$ and $-f/24$ at fixed $\Gamma$. Each simulated pair has independent Gaussian white noise on all complex VNA elements, a per-port fractional probe-rate calibration error of 0.10\% rms shared between settings, and an additional 0.04\% rms calibration error specific to each setting and port. The residual one-pass gain and phase have independent rms errors of $10^{-4}$ and 0.2 mrad per port and setting, constant across tones. These are operating assumptions to test with pilots. The simulation holds the circuit fixed within each individual acquisition.
+
+For each dwell, 12\,000 equal-storage training pairs set two thresholds. A directional relative-change decision requires $C_A-C_B$ above its null 95th percentile. An absolute sign decision requires both $C_A>c$ and $C_B<-c$, with $c$ the 97.5th percentile of pooled null $|C|$. The directions are fixed by the wiring before acquisition. Independent test records give the probabilities in Fig.~\ref{fig:detect}(a). At 30 ms the relative and absolute thresholds are 0.01347 and 0.01325. There are 543 relative alarms and one opposite-sign alarm among 12\,000 stationary test pairs. All 12\,000 full exchanges pass both criteria. For the quarter exchange the corresponding counts fall to 9821 and 1051. At 300 ms the quarter-exchange opposite-sign count rises to 11\,834. Sampling error on an individual fraction is at most about 0.46 percentage points rms for fixed thresholds. With both outputs acquired simultaneously, a pair of three-tone records costs $12t$, or 0.36 s at 30 ms. Bias settling, pilots, independent validation tones and cold calibration add to this time.
+
+A control illustrates the limitation of longer averaging. Keep both reservoirs at the equal width but decrease the physical left probe rate by 1\% only in the second setting. This changes both $W$ and the true $k_1$ in Eq.~(\ref{eq:S}). Using the old calibration gives 3604 relative alarms in 12\,000 pairs at 30 ms and 11\,506 at 300 ms. The absolute rule gives 39 and 143 alarms, respectively. A moving reference or probe capacitor can become easier to detect as the receiver noise falls. Repeating the isolated-port calibration after the flux excursion distinguishes this effect from storage-time exchange.
+
+
+
+\subsection{Independent measurement of the pole orientation}
+
+An experimental pole claim needs a second record. Sweep both source ports on a grid covering the broad auxiliary response, with finer spacing across the narrow inner features. Fit all four complex scattering elements with a common set of four poles and independent complex residues and constant backgrounds. The fit permits detuning, unequal linewidths and complex squared gaps. Independent calibrations of $\Gamma_j$, $B$ and $\kappa_j$ enter the predicted poles in Eq.~(\ref{eq:H}), but are not inputs to this fit. This separation allows a direct comparison of the predicted and observed orientations.
+
+The simulated sweep has 94 distinct frequencies from $-18.15$ to $18.15$ MHz and a dwell of 0.30 s. Two inputs and two settings require 112.8 s of on-source integration with simultaneous receivers. We perturb the circuit uniformly and independently inside the six operating allowances above. Each sweep also contains a $2\times10^{-4}$ residual echo in each reflection with a 30-ns delay and random phase, the stated residual gain and phase errors, and independent receiver noise. Circuit parameters stay constant over a sweep. The fit starts from the same zero squared gap for both settings. Appendix~\ref{app:fit} specifies the fit and the rule for counting failed records.
+
+Across all 400 trials per setting the central 95\% ranges of the fitted real squared gaps in $\mathrm{MHz}^2$ are $[-0.302,-0.204]$ and $[0.181,0.232]$ [Fig.~\ref{fig:detect}(b)]. The corresponding imaginary ranges are $[-0.052,0.050]$ and $[-0.025,0.025]$. These are sampling ranges under the specified model. Counting all rejected fits as failures, 368 A records and 382 B records give the prescribed orientation, with 351 successful pairs out of 400 (87.8\%, 95\% Wilson interval approximately 84--91\%). Thus a pole separation smaller than the linewidth can leave enough information in a complex multiport sweep even when peak counting fails. Whether a particular refrigerator maintains the required stability for a two-minute sweep is a separate experimental question. On hardware, repeat sweeps in short interleaved frequency blocks, inspect complex residuals on withheld data, bootstrap whole blocks with the measured calibration uncertainties, and require simultaneous intervals for the gaps to support opposite orientations. A disagreement between these poles and Eq.~(\ref{eq:H}) would require checking auxiliary modes, crosstalk and drift before attributing a splitting to memory.
+
+\section{Discussion}
+
+Direct microwave reflection measures both quadratures on an absolute frequency grid. The larger stored-energy contrast and stronger ports in this design relax the loading and phase tolerances. The price is a few-kilohertz tolerance on inner frequency and induced loss. Cold standards establish the initial calibration, but only repeated component measurements can show whether it survives the exchange.
+
+A room-temperature copper cavity pair with adjustable irises or loops could test the same coherent effect at higher drive. Its unloaded $Q$ must support the chosen linewidths. A lossier PCB implementation could scale all rates upward, provided the broad auxiliaries remain isolated from other modes. The superconducting circuit allows the same measurement with thermalized reservoirs and few-photon drives.
+
+The predicted off-resonance reflection change is accessible in a short acquisition. The calibrated slopes identify which reservoir stores more energy. For the pole measurement the decisive test is whether the loss and detuning calibrations hold at both flux biases over the broadband sweep.
+
+\appendix
+\section{A fourth tone with unknown loading}\label{app:four}
+
+Write Eq.~(\ref{eq:bias}) as $y(\omega)=(1-s)\omega+sb+\tilde q/(\omega+d)$ with $\tilde q=sq$. Define the first divided difference $y[i,j]=(y_j-y_i)/(\omega_j-\omega_i)$ and the second difference $y[i,j,k]=(y[j,k]-y[i,j])/(\omega_k-\omega_i)$. For four distinct tones set $D_1=y[1,2,3]$, $D_2=y[2,3,4]$. The affine part vanishes in both, leaving $D_m=\tilde q/\prod_{k=m}^{m+2}(\omega_k+d)$. Hence
+\begin{align}
+ d&=(\omega_4D_2-\omega_1D_1)/(D_1-D_2),\nonumber\\
+ \tilde q&=D_1(\omega_1+d)(\omega_2+d)(\omega_3+d),\nonumber\\
+ s&=1-y[1,2]-\tilde q/[(\omega_1+d)(\omega_2+d)] .
+\end{align}
+The derivative is $-\tilde q/(sd^2)$. This method requires an accurately removed direct path and a constant loading factor. When the curvature difference $D_1-D_2$ approaches the noise floor, the auxiliary pole estimate is unstable. Additional independent frequencies are needed to check the fitted response.
+
+\section{Common-pole fit and numerical checks}\label{app:fit}
+
+For a real cyclic drive offset $\nu=\omega/(2\pi)$ in MHz, define a common slow center $v$, slow squared gap $h=\G/(2\pi)^2$, and two fast poles $p_3,p_4$ in cyclic units. For each port element use the complex basis
+\begin{equation}
+ 1,\quad 1/D,\quad (\nu-v)/D,\quad
+ (\nu-p_3)^{-1},\quad(\nu-p_4)^{-1},
+\end{equation}
+where $D=(\nu-v)^2-h/4$. This basis includes a slow double pole and varies smoothly through $h=0$. At each trial pole set, a linear least-squares solve gives the five complex coefficients of each port element. A damped Gauss--Newton iteration minimizes the remaining quadrature residuals over the four complex pole parameters. Both settings use $v=-1.3\ii$, $p_3=-4.5\ii$, $p_4=-12\ii$ MHz and $h=0$ as starting values. The fit assumes the number of modes and their approximate time scales. The grid combines 62 equidistant samples over $\pm18.15$ MHz and 32 over $\pm3.05$ MHz.
+
+A record passes if the fit converges, the four poles are in the lower half-plane, both slow poles decay more slowly than either fast pole, and the quadrature residual rms is below $1.2\sigma(t)$. For the numerical direction test we further require $-\mathrm{Re}\,h>|\mathrm{Im}\,h|$ in A and $\mathrm{Re}\,h>|\mathrm{Im}\,h|$ in B. This admits detuned poles within $22.5^\circ$ of the expected splitting axis. Both signs must also exceed a fixed magnitude floor $|\mathrm{Re}\,h|>|\G_{\rm lead}|/[2(2\pi)^2]=0.05417~\mathrm{MHz}^2$, referenced to the full exchange. Among 400 independent pairs with equal nominal widths and the same perturbations, 33 pairs pass both fit checks and none passes the reversal rule. The equal-width control has a nearly double fast pole, which two independent simple-pole residues resolve poorly. Rejected pairs are inconclusive.
+
+The supplement contains the data, seeds, fit code and figure scripts. Independent polynomial roots, full and reduced response matrices, and noiseless three- and four-tone inversions check the results.
+
+\bibliographystyle{apsrev4-2}
+\bibliography{refs}
+\end{document}
