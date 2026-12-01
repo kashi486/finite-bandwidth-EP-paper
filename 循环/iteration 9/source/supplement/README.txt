@@ -1,6 +1,6 @@
 Numerical supplement: port measurement of the self-energy derivative contrast
 
-This folder holds two scripts and two reference tables. The scripts import the
+The original paired and interval checks use two scripts and two reference tables. The scripts import the
 models in the manuscript source directory (the parent of this folder, which
 contains round9.py and sweep9.csv) and use Python 3 and NumPy. From this folder run
 
@@ -37,3 +37,19 @@ manuscript source directory. The tested class is REVTeX 4.2f (2022/06/05).
 The reference list is typeset directly in paper.tex. The archived refs.bib and
 BibTeX are not used by this manuscript. Running the numerical checks is a
 separate step and does not affect typesetting.
+
+Additional exchange controls and figure data
+--------------------------------------------
+drive_controls.py uses the same device model, random draws and validation
+protocol as round9.py. With the original strong-drift cutoffs it changes one
+quantity in the second acquisition of the equal-storage control, or widens
+the static loading distribution in both acquisitions. loading_step is the
+change in the right-minus-left fractional rate difference; gain_step and
+phase_step (radians) refer to one pass on the left bus. loss_step is a
+fractional change in left induced amplitude loss; detuning_step is in J.
+The final three rows repeat the four-tone training with a difference score
+and test the ideal three-tone residual gate. Run
+  python3 -B drive_controls.py > drive_controls_recomputed.csv
+and compare the counts with drive_controls.csv. exchange_counts.dat is the
+wide-format plot table for the exchange figure; its alarm columns take the
+larger of the two stationary counts in joint_bounds.csv.
