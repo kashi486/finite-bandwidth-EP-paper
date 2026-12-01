@@ -8,12 +8,15 @@ NumPy 2.4.4, and Matplotlib 3.10.9. No SciPy installation is required.
     python3 -B supplement/simulate.py
     python3 -B supplement/pole_sweep.py
     python3 -B supplement/verify.py
-    MPLCONFIGDIR="$PWD/build/mpl-cache" python3 -B supplement/figures.py
-    latexmk -pdf -outdir=build paper.tex
+    MPLCONFIGDIR="$PWD/../../_reviews/mpl-cache" python3 -B supplement/figures.py
+    python3 -B supplement/measurement_limits.py
+    python3 -B supplement/scan_drift.py
+    MPLCONFIGDIR="$PWD/../../_reviews/mpl-cache" python3 -B supplement/limits_figures.py
+    latexmk -pdf -outdir=../../_reviews/build paper.tex
 
 The first two commands regenerate the CSV/JSON outputs beside these scripts.
-The figure script consumes those outputs and writes the three vector PDFs next
-to paper.tex. Rebuilding the paper alone uses the archived figures and refs.bib.
+figures.py regenerates the original linear spectra and detection figures and the
+legacy circuit sketch. The manuscript uses chip_layout.pdf from limits_figures.py. Rebuilding the paper alone uses the archived figures and refs.bib.
 The estimator uses local nonlinear optimization. Different numerical libraries
 can give slightly different convergence counts.
 
@@ -94,3 +97,65 @@ The simulation also checks reciprocity through the full Green function and
 passivity of the two-port submatrix. Sampled corners, Gaussian noise models
 and white-noise integration times do not give a device-independent tolerance
 guarantee. Characterization of the cold circuit supplies these inputs.
+
+Measurement limits (all frequencies in cyclic MHz unless indicated)
+
+measurement_limits.py accepts calibration, delay, kerr, echo and loss_map
+as optional run selections. With no arguments it generates the six CSV tables listed below in this directory. Each selection has a fixed
+seed. The two delay files use the same starting seed for reproducibility.
+  calibration_limits.csv, four_delay_limits.csv: 2400 independent null training
+    pairs per layout, dwell, delay and precision; 2400 fresh pairs per exchange
+    fraction. Use the threshold columns for the corresponding row. “absolute”
+    requires both signed readings to clear the trained single-state guard;
+    “relative” uses the paired difference. No postselection on large inversions.
+    The per-visit one-pass delay is in ps, independent between ports. Rates use
+    a common port-specific multiplier in both visits. The delay run includes
+    three-tone records as a comparator.
+  kerr_limits.csv: both quadratures of fitted gap minus the zero-drive gap for
+    the same static detuning. The two columns are separate single-port drives.
+    Both self- and cross-Kerr pulls use the instantaneous occupation of all
+    four modes. The steady-state stopping tolerance is 1e-11 MHz; the doubled
+    linear stability matrix must have all eigenvalues in the lower half-plane.
+    The noiseless RMS and peak reciprocity residual are in field units.
+    Noisy votes use the same quadrature variance as 0.30 s at -125 dBm/4 K,
+    independent of power (at 4 K set dwell = 0.30 x 10^((-125-P_dBm)/10)).
+    Counts of 32 paired records are repeated in the A/B rows of a condition.
+  load_echo.csv: left physical drain, real positive carrier reflection and
+    center-matched external width. The right moment is unchanged. The contour
+    moments of the logarithmic derivative of the exact delayed determinant
+    give the cyclic squared gap 2 sum(z_i^2) - (sum z_i)^2. Use the circle
+    centered on -1.40i MHz, radius 0.95 MHz. NaN means it fails the two-root
+    isolation check. No extrapolation to arbitrary carrier phases is assumed.
+  loss_exchange.csv: 64 independent pairs per bare-linewidth step and
+    exchange. A 1% static rate error affects only the tone estimate; a
+    separate 3-kHz rms physical offset to each induced loss is shared by A/B.
+    The joint guard is D > 1/24 and both accepted pole directions.
+  loss_corners.csv: exact physical poles with induced-loss offsets at all
+    corners of the specified per-visit box and other parameters nominal.
+
+scan_drift.py generates scan_drift.csv and combined_trials.csv. Four
+independent real FFT traces span each session at 20 Hz with zero DC; the
+white control matches their point variance in expectation before the dwell
+filter. A new draw is made for each pair. Within one protocol the same seeds
+across amplitudes and orders reduce Monte Carlo comparison noise. The
+three-tone and grid acquisitions occupy disjoint slots. Four on/off
+calibrations per visit have their own drift and additive noise. Their loss
+estimates are diagnostics, not a correction fed to the pole fitter.
+Dwell means approximate quasi-static parameters; the model omits flux jumps,
+intra-dwell dephasing, switch settling and reference-plane transfer errors.
+  scan_drift.csv: 80 pairs per condition. Calibration samples take 30 s.
+    Contrast biases without receiver noise and without scale errors isolate
+    the drift contribution. The noisy relative and absolute decisions use
+    fixed engineering cuts D > 1/24 and C_A > 1/48, C_B < -1/48. These
+    differ from the trained thresholds of calibration_limits.csv.
+    Median gap errors include final iterates of rejected fits. Reversals
+    require both fits to pass. clock_diff_sd_uPhi is the standard deviation
+    of the A-minus-B mean flux at the grid samples of the first trim.
+  combined_trials.csv: individual full-exchange and equal-width ABBA pairs,
+    including receiver noise, -135 dBm, 16.11 Hz/photon self-Kerr and twice
+    that cross-Kerr, unit flicker amplitude, and random 1% static rate errors.
+    Calibration slots are 63 s; reported contrast/gap outputs are device
+    measurements. The readout assumes removal of direct-path delay.
+
+limits_figures.py renders chip_layout.pdf, readout_limits.pdf and
+load_controls.pdf into this directory. The latter two read the CSVs above.
