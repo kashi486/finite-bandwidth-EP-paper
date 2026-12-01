@@ -236,6 +236,7 @@ COMMON="你在一个独立的 git worktree 里工作。要审阅/修改的文件
 - 只在当前 worktree 内读写文件；输出文件一律写到当前目录的 _reviews/ 下。
 - 不要运行 git commit / git push，提交由外部脚本完成。
 - 用中文写意见；改论文时保持论文原有语言。
+- 补充脚本和数据放在论文同目录的 supplement/ 文件夹里，不要嵌入或附加到 .tex 文件中。
 - 完成后最后一步必须创建标记文件（见下），否则流程会一直等待。"
 
 cat > "${PROMPTS}/p1-review.md" <<EOF
