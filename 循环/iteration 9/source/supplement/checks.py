@@ -1,4 +1,4 @@
-"""Run with the manuscript source directory on PYTHONPATH. Frequencies are in J units."""
+"""Run from the numerical supplement directory. Frequencies are in J units."""
 import csv
 import math
 from pathlib import Path
