@@ -3,8 +3,12 @@
 # current branch and rebuild the PDF.
 #
 # Usage (inside tmux, from the repo root):
-#   scripts/review-and-update.sh [-d DIRECTION.md] [--editor] [--related FILE ...] [TEX_FILE]
-#   --editor / --related are passed to paper-review.sh (independent editor step).
+#   scripts/review-and-update.sh [-d DIRECTION.md] [--editor] [--related FILE ...]
+#                                [--final] [--no-merge] [TEX_FILE]
+#   --editor / --related  passed to paper-review.sh (independent editor step)
+#   --final               also run the clarity rewrite (use on the last round only)
+#   --no-merge            stop after the review run; merge and build by hand. Use this
+#                         when several runs go in parallel, so they do not merge at once.
 # Default TEX_FILE: 循环/iteration 9/source/paper.tex
 #
 # Stops without merging if the review run fails or the merge conflicts.
@@ -13,11 +17,15 @@ set -euo pipefail
 export PATH="/opt/homebrew/bin:/Library/TeX/texbin:$PATH"
 
 DIR_ARGS=()
+FINAL_ROUND=0
+NO_MERGE=0
 while [ $# -gt 0 ]; do
   case "$1" in
     -d) DIR_ARGS+=(-d "$(cd "$(dirname "$2")" && pwd)/$(basename "$2")"); shift 2 ;;
     --editor) DIR_ARGS+=(--editor); shift ;;
     --related) DIR_ARGS+=(--related "$2"); shift 2 ;;
+    --final) DIR_ARGS+=(--final); FINAL_ROUND=1; shift ;;
+    --no-merge) NO_MERGE=1; shift ;;
     *) break ;;
   esac
 done
@@ -32,8 +40,17 @@ echo "== Review run ${RUN} on ${FILE} =="
 PR_CLAUDE="${PR_CLAUDE:-claude-auto}" PR_CODEX="${PR_CODEX:-codex-auto}" PR_AGY="${PR_AGY:-agy-auto}" \
   scripts/paper-review.sh --resume "${RUN}" -f "${FILE}" ${DIR_ARGS[@]+"${DIR_ARGS[@]}"} 2>&1 | tee -a "reviews/pipeline-${RUN}.log"
 
-FINAL="clarity-agy-${RUN}"
+if [ "$FINAL_ROUND" = 1 ]; then FINAL="clarity-agy-${RUN}"; else FINAL="fix-${RUN}"; fi
 git rev-parse --verify -q "${FINAL}" >/dev/null || { echo "Final branch ${FINAL} not found; not merging."; exit 1; }
+
+if [ "$NO_MERGE" = 1 ]; then
+  SRC_DIR=$(dirname "${FILE}")
+  echo "== Not merging (--no-merge). When ready, merge and build one run at a time: =="
+  echo "  git merge ${FINAL}"
+  echo "  (cd \"${SRC_DIR}\" && latexmk -pdf -interaction=nonstopmode -outdir=build $(basename "${FILE}"))"
+  echo "== Notes: reviews/${RUN}/  Cleanup: scripts/paper-review.sh --cleanup ${RUN} =="
+  exit 0
+fi
 
 echo "== Merging ${FINAL} into $(git branch --show-current) =="
 if ! git merge --no-edit -m "Merge branch '${FINAL}'" "${FINAL}"; then

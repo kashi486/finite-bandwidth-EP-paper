@@ -5,7 +5,9 @@
 #   2. Fix      Codex revises the paper based on both reviews
 #   3. Verify   Claude + Antigravity check Codex's changes; Codex fixes again until
 #               both approve or the round limit is reached
-#   4. Clarity  Claude rewrites for clarity, then Antigravity polishes on top of it
+#   4. Clarity  (only with --final) Claude rewrites for clarity, then Antigravity
+#               polishes on top of it. Off by default: intermediate rounds skip it,
+#               since later rounds would rewrite the polished text anyway.
 #
 #   0. Editor   (with --editor / --editor-only) Claude + Antigravity act as the handling
 #               editor, in parallel with step 1: desk-reject risk, journal fit, cost vs.
@@ -32,7 +34,8 @@
 #   --editor-only  Run only the editor step, then stop (pre-submission / before big changes)
 #   --related FILE Another manuscript by the same authors for the editor to compare
 #                  (repeatable; path relative to the repo, must be committed)
-#   --no-clarity   Stop after the verify step
+#   --final        Also run the clarity rewrite (step 4); use for the last round
+#   --no-clarity   Skip the clarity rewrite (the default; kept for old commands)
 #   --dry-run      Print the plan and commands without running anything
 #   --resume RUN   Continue an interrupted run (e.g. 1130-1126); finished phases are skipped
 #   --cleanup RUN  Close the windows and remove the worktrees of run RUN (e.g. 1130-1420).
@@ -47,7 +50,7 @@ set -euo pipefail
 FILE="paper.tex"
 MAX_ROUNDS=2
 STEP_TIMEOUT=10800
-DO_CLARITY=1
+DO_CLARITY=0
 DRY_RUN=0
 CLEANUP=""
 RESUME=""
@@ -63,6 +66,7 @@ while [ $# -gt 0 ]; do
     -r) MAX_ROUNDS="$2"; shift 2 ;;
     -t) STEP_TIMEOUT="$2"; shift 2 ;;
     -d) DIRECTION="$2"; shift 2 ;;
+    --final) DO_CLARITY=1; shift ;;
     --no-clarity) DO_CLARITY=0; shift ;;
     --editor) EDITOR=1; shift ;;
     --editor-only) EDITOR=2; shift ;;
@@ -536,7 +540,7 @@ cat <<EOF
 $(log "All done.")
   Verify result : $([ "$APPROVED" = 1 ] && echo "both reviewers approved" || echo "not fully approved — read reviews/${RUN}/3-verify-*")
 $( [ "$EDITOR" != 0 ] && echo "  Editor        : Claude ${ED_V1:-?}, Antigravity ${ED_V2:-?} — read reviews/${RUN}/0-editor-*.md (not acted on by Codex)")
-  Final branch  : $FINAL   (contains Codex's fixes$( [ "$DO_CLARITY" = 1 ] && echo " + both clarity passes"))
+  Final branch  : $FINAL   (contains Codex's fixes$( [ "$DO_CLARITY" = 1 ] && echo " + both clarity passes" || echo "; no clarity pass — add --final on the last round"))
   All notes     : reviews/${RUN}/
 
 Look at the changes:
