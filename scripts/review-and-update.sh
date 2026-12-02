@@ -3,7 +3,8 @@
 # current branch and rebuild the PDF.
 #
 # Usage (inside tmux, from the repo root):
-#   scripts/review-and-update.sh [-d DIRECTION.md] [TEX_FILE]
+#   scripts/review-and-update.sh [-d DIRECTION.md] [--editor] [--related FILE ...] [TEX_FILE]
+#   --editor / --related are passed to paper-review.sh (independent editor step).
 # Default TEX_FILE: 循环/iteration 9/source/paper.tex
 #
 # Stops without merging if the review run fails or the merge conflicts.
@@ -12,7 +13,14 @@ set -euo pipefail
 export PATH="/opt/homebrew/bin:/Library/TeX/texbin:$PATH"
 
 DIR_ARGS=()
-if [ "${1:-}" = "-d" ]; then DIR_ARGS=(-d "$(cd "$(dirname "$2")" && pwd)/$(basename "$2")"); shift 2; fi
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -d) DIR_ARGS+=(-d "$(cd "$(dirname "$2")" && pwd)/$(basename "$2")"); shift 2 ;;
+    --editor) DIR_ARGS+=(--editor); shift ;;
+    --related) DIR_ARGS+=(--related "$2"); shift 2 ;;
+    *) break ;;
+  esac
+done
 FILE="${1:-循环/iteration 9/source/paper.tex}"
 REPO=$(git rev-parse --show-toplevel)
 cd "$REPO"

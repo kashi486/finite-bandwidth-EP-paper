@@ -7,6 +7,12 @@
 #               both approve or the round limit is reached
 #   4. Clarity  Claude rewrites for clarity, then Antigravity polishes on top of it
 #
+#   0. Editor   (with --editor / --editor-only) Claude + Antigravity act as the handling
+#               editor, in parallel with step 1: desk-reject risk, journal fit, cost vs.
+#               gain, overlap with the author's other manuscripts (--related). This step
+#               never sees the author direction (-d) and its report is NOT given to Codex:
+#               it is for the author's strategic decisions, outside the fix loop.
+#
 # Each step runs in its own git worktree / tmux window. Agents only read and write
 # inside their own worktree (under _reviews/); this script moves files between
 # them and makes the git commits, so no agent needs access outside its sandbox.
@@ -21,6 +27,11 @@
 #   -r N           Max verify/fix rounds (default: 2)
 #   -t SECONDS     Timeout per step (default: 10800 = 3h)
 #   -d FILE        Author direction (markdown); added to every prompt as the top priority
+#                  (except the editor step)
+#   --editor       Also run the independent editor step (step 0) alongside the review
+#   --editor-only  Run only the editor step, then stop (pre-submission / before big changes)
+#   --related FILE Another manuscript by the same authors for the editor to compare
+#                  (repeatable; path relative to the repo, must be committed)
 #   --no-clarity   Stop after the verify step
 #   --dry-run      Print the plan and commands without running anything
 #   --resume RUN   Continue an interrupted run (e.g. 1130-1126); finished phases are skipped
@@ -41,6 +52,8 @@ DRY_RUN=0
 CLEANUP=""
 RESUME=""
 DIRECTION=""
+EDITOR=0
+RELATED=()
 
 usage() { sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
 
@@ -51,6 +64,9 @@ while [ $# -gt 0 ]; do
     -t) STEP_TIMEOUT="$2"; shift 2 ;;
     -d) DIRECTION="$2"; shift 2 ;;
     --no-clarity) DO_CLARITY=0; shift ;;
+    --editor) EDITOR=1; shift ;;
+    --editor-only) EDITOR=2; shift ;;
+    --related) RELATED+=("$2"); shift 2 ;;
     --dry-run) DRY_RUN=1; shift ;;
     --cleanup) CLEANUP="$2"; shift 2 ;;
     --resume) RESUME="$2"; shift 2 ;;
@@ -74,7 +90,7 @@ REPO=$(git rev-parse --show-toplevel 2>/dev/null) || die "Run this inside the gi
 cd "${REPO}"
 
 if [ -n "$CLEANUP" ]; then
-  for wt in rv-claude rv-agy fix clarity-claude clarity-agy; do
+  for wt in ed-claude ed-agy rv-claude rv-agy fix clarity-claude clarity-agy; do
     name="$wt-$CLEANUP"
     path=$(git worktree list --porcelain | awk -v n="/$name" '/^worktree /{p=substr($0,10)} p ~ n"$" {print p; exit}')
     [ -n "$path" ] || continue
@@ -89,6 +105,12 @@ if [ -n "$CLEANUP" ]; then
   exit 0
 fi
 [ -f "${FILE}" ] || die "File not found: ${REPO}/${FILE}"
+for r in ${RELATED[@]+"${RELATED[@]}"}; do
+  [ -f "$r" ] || die "Related manuscript not found: ${REPO}/$r"
+  git ls-files --error-unmatch -- "$r" >/dev/null 2>&1 || die "Related manuscript is not committed (agents could not see it): $r"
+  [ -n "$(git status --porcelain -- "$r")" ] && warn "$r has uncommitted changes; the editor will see the last committed version."
+done
+[ "${#RELATED[@]}" -gt 0 ] && [ "$EDITOR" = 0 ] && warn "--related only matters with --editor or --editor-only."
 if [ "$DRY_RUN" = 0 ]; then
   [ -n "${TMUX:-}" ] || die "Run this inside tmux (start one with: tmux new -s paper)."
   for c in workmux claude codex agy jq; do
@@ -111,6 +133,8 @@ RUN="${RESUME:-$(date +%m%d-%H%M)}"
 OUT="${REPO}/reviews/${RUN}"
 PROMPTS="${OUT}/prompts"
 
+ED_CLAUDE="ed-claude-${RUN}"
+ED_AGY="ed-agy-${RUN}"
 RV_CLAUDE="rv-claude-${RUN}"
 RV_AGY="rv-agy-${RUN}"
 FIX="fix-${RUN}"
@@ -241,6 +265,7 @@ COMMON="你在一个独立的 git worktree 里工作。要审阅/修改的文件
 - 用中文写意见；改论文时保持论文原有语言。
 - 补充脚本和数据放在论文同目录的 supplement/ 文件夹里，不要嵌入或附加到 .tex 文件中。
 - 完成后最后一步必须创建标记文件（见下），否则流程会一直等待。"
+COMMON_PLAIN="${COMMON}"   # the editor step gets no author direction, so it is not anchored by it
 if [ -n "${DIRECTION}" ]; then
   [ -f "${DIRECTION}" ] || die "Direction file not found: ${DIRECTION}"
   COMMON="${COMMON}
@@ -248,6 +273,40 @@ if [ -n "${DIRECTION}" ]; then
 ## 作者指定的修改方向（最高优先级，审稿、修改、复核、润色都必须围绕它）
 $(cat "${DIRECTION}")"
 fi
+
+if [ "${#RELATED[@]}" -gt 0 ]; then
+  RELATED_LIST=$(printf -- '- %s\n' "${RELATED[@]}")
+  RELATED_TEXT="作者的其他相关手稿（未发表，网上搜不到，必须逐篇读完正文）：
+${RELATED_LIST}"
+else
+  RELATED_TEXT="作者没有指定其他相关手稿。若仓库里能看到明显同源的其他手稿，在第 5 节点名并说明。"
+fi
+
+cat > "${PROMPTS}/p0-editor.md" <<EOF
+$COMMON_PLAIN
+
+任务：你是 APS 期刊的处理编辑，同时是该领域资深、挑剔的同行。对 ${FILE} 做投稿前的编辑部决策评估。只写评估，不修改任何论文文件。
+这一步和逐条审稿是分开的：不要做公式、记号、措辞层面的纠错，只回答"这篇稿子该不该这样投、会不会死"。
+不要预设作者的平台选择、定位或期刊选择是合理的；作者在文中为这些选择所做的辩护，本身就是你要评判的对象。
+
+${RELATED_TEXT}
+
+请依次回答：
+1. 编辑决定预判：直接拒稿 / 送审 / 建议转投，给出编辑信里最可能写的一句理由。
+2. 期刊匹配：目标期刊 PRA。与 Phys. Rev. Applied、PRL、PRX Quantum、Optica/Optics Letters 等比较，判断最合适的去处并说明理由。
+3. 核心增量：用一句话说清本文的新物理/新方法是什么；核心机制部分约占正文多少篇幅；删掉哪些部分核心结论不变。
+4. 投入与回报：实现所需的实验/计算复杂度，与可测信号大小、科学增量是否相称。
+5. 与相关手稿的重叠：逐项列出共用的模型、公式、方法、数值结论和论证结构；判断每篇能否独立成文、有无重复发表或拆分投稿（salami-slicing）风险；给出具体的切割或合并方案（哪篇投哪里、各自保留什么、删什么、如何互相引用）。
+6. 最可能致命的三条审稿意见：模拟领域内最挑剔的审稿人逐条写出，并判断作者现有稿件能否顶住。
+7. 战略层面的修改建议：标题、摘要、篇幅分配、主张强弱。不是逐句润色。
+要求：引用文中数字时注明出处（公式/表/图/节号）；自己没有核实的说法标"未核实"；不要凭记忆编造文献。
+写到 _reviews/editor.md，文件第一行必须是以下之一：
+DECISION: SEND
+DECISION: RISK
+DECISION: RETARGET
+（SEND = 可按现定位送审；RISK = 有较大直接拒稿或重叠风险，需先改定位/结构；RETARGET = 建议换期刊或合并/拆分稿件。）
+完成后创建空文件 _reviews/p0.done
+EOF
 
 cat > "${PROMPTS}/p1-review.md" <<EOF
 $COMMON
@@ -330,6 +389,43 @@ EOF
 log "Run ${RUN} — file: ${FILE}, base branch: ${BASE}, outputs: reviews/${RUN}/"
 [ "$DRY_RUN" = 1 ] && log "DRY RUN — nothing will be started."
 
+decision_of() {  # prints SEND / RISK / RETARGET / UNKNOWN from an editor file
+  [ "$DRY_RUN" = 1 ] && { echo "UNKNOWN"; return; }
+  [ -f "$1" ] && sed -n 's/^DECISION:[[:space:]]*\([A-Z]*\).*/\1/p' "$1" | head -1 | grep . || echo UNKNOWN
+}
+
+# Phase 0: independent editor (started first so it runs alongside the reviewers)
+if [ "$EDITOR" != 0 ]; then
+  log "== Phase 0: Claude + Antigravity editor assessment (no author direction; not given to Codex) =="
+  if [ -n "$RESUME" ] && wt_exists "$ED_CLAUDE" && wt_exists "$ED_AGY"; then
+    log "Resuming: editor worktrees already exist."
+  else
+    add_agent "$ED_CLAUDE" "$A_CLAUDE" "${BASE}" "${PROMPTS}/p0-editor.md"
+    add_agent "$ED_AGY"    "$A_AGY"    "${BASE}" "${PROMPTS}/p0-editor.md"
+  fi
+fi
+finish_editor() {
+  [ "$EDITOR" != 0 ] || return 0
+  wait_for "$ED_CLAUDE" "_reviews/p0.done" "Claude editor"
+  wait_for "$ED_AGY"    "_reviews/p0.done" "Antigravity editor"
+  require_file "$ED_CLAUDE" "_reviews/editor.md" "Claude editor"
+  require_file "$ED_AGY"    "_reviews/editor.md" "Antigravity editor"
+  collect "$ED_CLAUDE" "_reviews/editor.md" "0-editor-claude.md"
+  collect "$ED_AGY"    "_reviews/editor.md" "0-editor-agy.md"
+  ED_V1=$(decision_of "${OUT}/0-editor-claude.md")
+  ED_V2=$(decision_of "${OUT}/0-editor-agy.md")
+  log "Editor decisions — Claude: $ED_V1, Antigravity: $ED_V2  (reviews/${RUN}/0-editor-*.md)"
+  if [ "$ED_V1" != SEND ] || [ "$ED_V2" != SEND ]; then
+    warn "An editor did not answer SEND. Read reviews/${RUN}/0-editor-*.md before merging or submitting."
+  fi
+}
+if [ "$EDITOR" = 2 ]; then
+  finish_editor
+  log "Editor-only run done. Reports: reviews/${RUN}/0-editor-claude.md, reviews/${RUN}/0-editor-agy.md"
+  log "Clean up afterwards: scripts/paper-review.sh --cleanup ${RUN}"
+  exit 0
+fi
+
 # Phase 1: independent reviews
 log "== Phase 1: Claude + Antigravity review =="
 if [ -n "$RESUME" ] && wt_exists "$RV_CLAUDE" && wt_exists "$RV_AGY"; then
@@ -344,6 +440,7 @@ require_file "$RV_CLAUDE" "_reviews/review.md" "Claude"
 require_file "$RV_AGY"    "_reviews/review.md" "Antigravity"
 collect "$RV_CLAUDE" "_reviews/review.md" "1-review-claude.md"
 collect "$RV_AGY"    "_reviews/review.md" "1-review-agy.md"
+finish_editor
 
 # Phase 2: Codex fixes
 log "== Phase 2: Codex revises =="
@@ -438,6 +535,7 @@ cat <<EOF
 
 $(log "All done.")
   Verify result : $([ "$APPROVED" = 1 ] && echo "both reviewers approved" || echo "not fully approved — read reviews/${RUN}/3-verify-*")
+$( [ "$EDITOR" != 0 ] && echo "  Editor        : Claude ${ED_V1:-?}, Antigravity ${ED_V2:-?} — read reviews/${RUN}/0-editor-*.md (not acted on by Codex)")
   Final branch  : $FINAL   (contains Codex's fixes$( [ "$DO_CLARITY" = 1 ] && echo " + both clarity passes"))
   All notes     : reviews/${RUN}/
 
