@@ -1,10 +1,9 @@
 Numerical supplement: port measurement of the self-energy derivative contrast
 
-The original paired and interval checks use two scripts and two reference tables. The scripts import the
-models in the manuscript source directory (the parent of this folder, which
-contains round9.py and sweep9.csv) and use Python 3 and NumPy. From this folder run
+Run the following commands from this directory with Python 3 and NumPy.
+Matplotlib is also required by the plotting programs. See the reproduction
+sequence below to regenerate the archived simulation tables.
 
-  export PYTHONPATH="$(cd .. && pwd)"
   export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
   python3 -B paired_check.py > paired_recomputed.csv
   python3 -B checks.py > numerical-checks.txt
@@ -15,7 +14,7 @@ nuisance scale at a time. T and D share acquisitions and a validation gate.
 The six rate columns are integer counts divided by 8192. Floating-point cutoff
 values may differ slightly across numerical libraries.
 
-checks.py reads paired_check.csv and the source archive's sweep9.csv. It writes
+checks.py reads paired_check.csv and sweep9.csv. It writes
 joint_bounds_recomputed.csv for comparison with joint_bounds.csv. Each of the
 738 rows identifies a drift level, exchange fraction, decision rule and
 hypothesis, and gives the count, rate and two simultaneous interval endpoints.
@@ -53,3 +52,40 @@ and test the ideal three-tone residual gate. Run
 and compare the counts with drive_controls.csv. exchange_counts.dat is the
 wide-format plot table for the exchange figure; its alarm columns take the
 larger of the two stationary counts in joint_bounds.csv.
+
+Reproduction sequence (run here)
+--------------------------------
+
+python3 verify.py > poles.json
+python3 exchange.py > exchange.json
+python3 audit.py > audit.json
+python3 fourtone.py > fourtone.json
+
+Known-loading simulations, in order:
+OPENBLAS_NUM_THREADS=1 python3 round8.py
+OPENBLAS_NUM_THREADS=1 python3 confirm8.py > confirm8.json
+python3 plot8.py
+
+round8.py performs four-mode limit, interpolation and Schur-complement checks.
+It writes thresholds.json and stress.csv. Each CSV row gives fractions of all
+pairs and standard errors clustered by simulated device profile. Raw uses the
+contrast alone. Rejected is the fraction failing the held-out field check.
+Accepted_detection adds that field check to the contrast. Target_validated
+uses the sign and amplitude in each setting together with the field check.
+The 'swap' column gives the hypothesis (1 means a physical exchange).
+'b' is the scattering magnitude divided by J, 'amp' is the dimensionless
+single-pass background slope and 'sigma' is three-tone field noise per
+quadrature. confirm8.json contains the independent confirmation, stationary
+unequal-linewidth controls and noiseless time-domain pole checks.
+
+Iteration 9. Run OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 round9.py
+then python3 plot9.py. Requires NumPy and Matplotlib.
+round9.py checks the reduced response against direct eight-mode inversion with
+unequal physical loading, checks four-tone loading recovery, and writes
+thresholds9.json and sweep9.csv. All previous files are retained as inputs
+or historical results. A is the one-sided exchange amplitude, f=6A.
+Rates are fractions of all N independent profiles at each test point.
+lo and hi are simultaneous bounds. old_gate_rate retains the new sign-score
+threshold but restores the ideal-device held-out residual cutoff.
+
+Run python3 -B optical_limits.py for the analytic and numerical checks of the precision budgets. Plotting programs write their PDF files in the working directory. The manuscript uses the supplied poles.pdf and bias.pdf in its source directory, and the exact count table supplement/exchange_counts.dat. The supplementary text uses background.pdf in the source directory.
