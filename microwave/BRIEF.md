@@ -4,7 +4,7 @@
 
 ## 背景材料（只读参考，不要修改）
 
-- 上一版光学论文：`循环/iteration 9/source/paper.tex`（PDF：`循环/iteration 9/source/paper-optical-final.pdf`），以及同目录下的仿真脚本、数据和 `supplement/`。
+- 上一版光学论文：`optical/source/paper.tex`（PDF：`optical/source/paper-optical-v1.pdf`），以及同目录下的仿真脚本、数据和 `supplement/`。
 - 作者对上一版的可行性评估和改换平台的理由：`microwave/feasibility-notes.md`。务必先读。
 
 ## 核心物理问题（保持不变）

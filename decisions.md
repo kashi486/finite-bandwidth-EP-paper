@@ -8,7 +8,7 @@
 |---|---|---|---|
 | 理论稿 | `paper.tex` | `TheoryEP` | 一般理论，先投 PRA |
 | 超导版 | `microwave/source/paper.tex` | `MicrowaveEP` | 超导微波实验方案，按 PRA 标准写，单独投稿 |
-| 光学版 | `循环/iteration 9/source/paper.tex` | `OpticalEP` | Si₃N₄ 微环端口可辨识性，按 PRA 标准写，单独投稿 |
+| 光学版 | `optical/source/paper.tex` | `OpticalEP` | Si₃N₄ 微环端口可辨识性，按 PRA 标准写，单独投稿 |
 
 - 两篇提案稿保持分开，不合并（2026-12-02 作者确认，已知四份编辑报告都建议合并）。
 - 理论稿先投；两篇提案稿在理论稿投出后投，引用它时标为 submitted。

@@ -16,7 +16,7 @@
 
 ## 第二步：撰写论文（仅在 NOVELTY: PASS 时）
 
-写一篇新论文 `newsystem/source/paper.tex`。可参考已有两个版本（只读）：光学 `循环/iteration 9/source/paper.tex`、超导微波 `microwave/source/paper.tex`。
+写一篇新论文 `newsystem/source/paper.tex`。可参考已有两个版本（只读）：光学 `optical/source/paper.tex`、超导微波 `microwave/source/paper.tex`。
 
 1. **从选定体系的真实器件出发**：给出具体、自洽、量级合理的参数，说明每个参数如何实现、靠什么调控。参数要么引用核实过的文献，要么明确写成示例取值并说明理由。**不要编造实验数据或文献**。
 2. **讲清物理含义**：自能、记忆核、储能时间、诱导损耗、端口加载率在该体系里对应什么物理过程。

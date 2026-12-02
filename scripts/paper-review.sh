@@ -114,7 +114,7 @@ if [ -n "$CLEANUP" ]; then
     name="$wt-$CLEANUP"
     path=$(git worktree list --porcelain | awk -v n="/$name" '/^worktree /{p=substr($0,10)} p ~ n"$" {print p; exit}')
     [ -n "$path" ] || continue
-    workmux close "$name" >/dev/null 2>&1 || true
+    workmux close "$name" >/dev/null 2>&1 || tmux kill-window -t "wm-$name" >/dev/null 2>&1 || true
     # Remove the shared-cache symlink first so nothing can touch the real lean/.lake.
     [ -L "$path/lean/.lake" ] && rm "$path/lean/.lake"
     rm -rf "$path/_reviews"
@@ -334,7 +334,8 @@ COMMON="你在一个独立的 git worktree 里工作。要审阅/修改的文件
 - 不要运行 git commit / git push，提交由外部脚本完成。
 - 用中文写意见；改论文时保持论文原有语言。
 - 补充脚本和数据放在论文同目录的 supplement/ 文件夹里，不要嵌入或附加到 .tex 文件中。
-- 完成后最后一步必须创建标记文件（见下），否则流程会一直等待。"
+- 完成后最后一步必须创建标记文件（见下），否则流程会一直等待。
+- 不要读写 Claude 的 memory（~/.claude/projects/*/memory/ 及其中的 MEMORY.md），也不要把本次结论保存到任何持久记忆里。memory 只记录作者本人的决定；你的结论只写进 _reviews/ 下的输出文件。"
 COMMON_PLAIN="${COMMON}"   # the editor step gets no author direction, so it is not anchored by it
 if [ -n "${DIRECTION}" ]; then
   [ -f "${DIRECTION}" ] || die "Direction file not found: ${DIRECTION}"
