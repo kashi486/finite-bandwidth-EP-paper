@@ -1,4 +1,4 @@
-"""Joint loading and drift study. Python 3 and NumPy. Run in the source directory."""
+"""Joint loading and drift study. Python 3 and NumPy. Run in the numerical supplement directory."""
 import csv
 import json
 from pathlib import Path
