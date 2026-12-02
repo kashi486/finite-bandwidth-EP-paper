@@ -7,3 +7,5 @@
 第七轮为独立的四环 PRA 理论稿。阅读 iteration 7/paper.pdf；脚本、图和数据见 source.zip。
 
 第八轮和第九轮沿用第七轮目录结构。第八轮检验背散射和频率相关背景；第九轮加入未知加载率，扫描可检交换幅度。两轮分别见 iteration 8 和 iteration 9。
+
+光学稿的工作目录已从 iteration 9/source 移到仓库根目录下的 optical/source，今后在那里修改。iteration 9 只保留第九轮交付快照（paper.tex、paper.pdf、source.zip 和报告）。

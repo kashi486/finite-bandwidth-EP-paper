@@ -7,7 +7,7 @@
 两个系统模式处在被动二阶异常点（EP），各自与一个有损耗的辅助模式耦合，辅助模式充当洛伦兹型结构化热库（非马尔可夫、有记忆）。保持两侧诱导损耗 Γ_j 不变、交换两个辅助模式的储能时间，慢极点的平方劈裂反号（频率劈裂与衰减率劈裂互换）。配套内容：用三个频率的复响应提取自能导数 M = Σ'(0)；加载/标定误差分析；四频自标定；在噪声和漂移下的判决与误差预算。
 
 已写过的两个版本（只读参考）：
-- 光学 Si₃N₄ 微环：`循环/iteration 9/source/paper.tex`（作者的可行性评估见 `microwave/feasibility-notes.md`）
+- 光学 Si₃N₄ 微环：`optical/source/paper.tex`（作者的可行性评估见 `microwave/feasibility-notes.md`）
 - 超导微波电路：`microwave/source/paper.tex`
 
 ## 要做的事

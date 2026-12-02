@@ -12,7 +12,9 @@
 #   --final               also run the clarity rewrite (use on the last round only)
 #   --no-merge            stop after the review run; merge and build by hand. Use this
 #                         when several runs go in parallel, so they do not merge at once.
-# Default TEX_FILE: 循环/iteration 9/source/paper.tex
+#   --keep                keep the run's worktrees and windows after a successful merge
+#                         (by default they are removed; branches are always kept)
+# Default TEX_FILE: optical/source/paper.tex
 #
 # Stops without merging if the review run fails or the merge conflicts.
 
@@ -22,6 +24,7 @@ export PATH="/opt/homebrew/bin:/Library/TeX/texbin:$PATH"
 DIR_ARGS=()
 FINAL_ROUND=0
 NO_MERGE=0
+KEEP=0
 while [ $# -gt 0 ]; do
   case "$1" in
     -d) DIR_ARGS+=(-d "$(cd "$(dirname "$2")" && pwd)/$(basename "$2")"); shift 2 ;;
@@ -31,10 +34,11 @@ while [ $# -gt 0 ]; do
     --consistency) DIR_ARGS+=(--consistency); shift ;;
     --decided) DIR_ARGS+=(--decided "$2"); shift 2 ;;
     --no-merge) NO_MERGE=1; shift ;;
+    --keep) KEEP=1; shift ;;
     *) break ;;
   esac
 done
-FILE="${1:-循环/iteration 9/source/paper.tex}"
+FILE="${1:-optical/source/paper.tex}"
 REPO=$(git rev-parse --show-toplevel)
 cd "$REPO"
 RUN=$(date +%m%d-%H%M)
@@ -64,6 +68,13 @@ if ! git merge --no-edit -m "Merge branch '${FINAL}'" "${FINAL}"; then
   exit 1
 fi
 
+if [ "$KEEP" = 1 ]; then
+  echo "== Keeping worktrees (--keep). Remove later: scripts/paper-review.sh --cleanup ${RUN} =="
+else
+  echo "== Removing the run's worktrees and windows (branches are kept) =="
+  scripts/paper-review.sh --cleanup "${RUN}" || echo "Cleanup failed; run it by hand: scripts/paper-review.sh --cleanup ${RUN}"
+fi
+
 echo "== Building PDF =="
 SRC_DIR=$(dirname "${FILE}")
 TEX=$(basename "${FILE}")
@@ -73,4 +84,4 @@ TEX=$(basename "${FILE}")
 rm -f "${SRC_DIR}/build-${RUN}.out"
 grep -E 'Output written' "${SRC_DIR}/build/${TEX%.tex}.log" || true
 
-echo "== Done. Notes: reviews/${RUN}/  Cleanup: scripts/paper-review.sh --cleanup ${RUN} =="
+echo "== Done. Notes: reviews/${RUN}/ =="

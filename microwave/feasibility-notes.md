@@ -1,6 +1,6 @@
 # 光学 Si₃N₄ 版本的可行性评估（作者笔记，2026-12-01）
 
-这是作者对上一版（光学微环，标签 `optical-si3n4-final`，`循环/iteration 9/source/paper.tex`）的实验可行性判断，也是改用微波平台的原因。
+这是作者对上一版（光学微环，标签 `optical-si3n4-final`，`optical/source/paper.tex`）的实验可行性判断，也是改用微波平台的原因。
 
 ## 1. 为什么在 Si₃N₄ 光学芯片上本质上很难
 

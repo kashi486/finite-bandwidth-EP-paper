@@ -22,6 +22,8 @@
 
 set -euo pipefail
 export PATH="/opt/homebrew/bin:/Library/TeX/texbin:$PATH"
+# workmux needs a UTF-8 locale to parse tmux output (see paper-review.sh).
+case "${LC_ALL:-${LANG:-}}" in *UTF-8*|*utf-8*|*UTF8*|*utf8*) ;; *) export LC_ALL=en_US.UTF-8 ;; esac
 
 RESEARCH=""
 NO_RESEARCH=0
@@ -57,6 +59,15 @@ mkdir -p "$OUT"
 BASE=$(git branch --show-current)
 log() { printf '\033[1;36m[%s]\033[0m %s\n' "$(date +%H:%M:%S)" "$*"; }
 
+# Agents get the brief with a fixed rule prepended: they must not touch Claude's memory.
+RULE="- 不要读写 Claude 的 memory（~/.claude/projects/*/memory/ 及其中的 MEMORY.md），也不要把本次结论保存到任何持久记忆里。memory 只记录作者本人的决定；你的结论只写进 _reviews/ 和稿件目录下的输出文件。"
+mkdir -p "$OUT/prompts"
+with_rule() {  # with_rule BRIEF NAME — prints the path of the brief with the rule prepended
+  printf '%s\n\n' "$RULE" > "$OUT/prompts/$2"
+  cat "$1" >> "$OUT/prompts/$2"
+  echo "$OUT/prompts/$2"
+}
+
 wait_marker() {  # wait_marker WORKTREE MARKER LABEL
   local wt="$1" path start now last=0 st
   path="$(workmux path "$wt")/$2"; start=$(date +%s)
@@ -80,8 +91,9 @@ SEED=""
 if [ -n "$RESEARCH" ]; then
   log "== Phase 0: literature and novelty survey (Claude + Antigravity) =="
   RS_C="rs-claude-$ID"; RS_A="rs-agy-$ID"
-  workmux add "$RS_C" -a "$A_CLAUDE" --base "$BASE" -b -P "$RESEARCH"
-  workmux add "$RS_A" -a "$A_AGY"    --base "$BASE" -b -P "$RESEARCH"
+  RP=$(with_rule "$RESEARCH" research.md)
+  workmux add "$RS_C" -a "$A_CLAUDE" --base "$BASE" -b -P "$RP"
+  workmux add "$RS_A" -a "$A_AGY"    --base "$BASE" -b -P "$RP"
   wait_marker "$RS_C" "_reviews/research.done" "Claude research"
   wait_marker "$RS_A" "_reviews/research.done" "Antigravity research"
   cp "$(workmux path "$RS_C")/_reviews/research.md" "$OUT/0-research-claude.md" 2>/dev/null || log "Claude wrote no research.md"
@@ -94,10 +106,11 @@ fi
 # ---------- Phase 1: decide + draft ----------
 NAME="draft-$ID"
 log "== Phase 1: Codex decides the direction and drafts =="
+BP=$(with_rule "$BRIEF" draft.md)
 if [ -n "$SEED" ]; then
-  env WM_SEED_DIR="$SEED" workmux add "$NAME" -a "$A_CODEX" --base "$BASE" -b -P "$BRIEF"
+  env WM_SEED_DIR="$SEED" workmux add "$NAME" -a "$A_CODEX" --base "$BASE" -b -P "$BP"
 else
-  workmux add "$NAME" -a "$A_CODEX" --base "$BASE" -b -P "$BRIEF"
+  workmux add "$NAME" -a "$A_CODEX" --base "$BASE" -b -P "$BP"
 fi
 WT=$(workmux path "$NAME")
 wait_marker "$NAME" "_reviews/draft.done" "Codex draft"

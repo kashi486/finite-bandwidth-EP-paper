@@ -21,3 +21,7 @@ __pycache__/
 # paper-review.sh working files
 _reviews/
 reviews/
+
+# latexmk intermediates inside build/ directories (the built PDF stays tracked)
+**/build/*.bbl
+**/build/*Notes.bib
