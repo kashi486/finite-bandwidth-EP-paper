@@ -7,7 +7,7 @@
 #                decision and novelty argument, then writes the first draft.
 #                If no direction passes the novelty check, it stops here.
 #   2. Review    The draft is committed, merged, compiled, and handed to
-#                review-and-update.sh (review -> Codex fixes -> verify -> clarity -> merge).
+#                review-and-update.sh (review -> Codex fixes -> verify -> merge; no clarity pass).
 #
 # Usage (inside tmux, from the repo root):
 #   scripts/draft-and-review.sh -r RESEARCH_BRIEF.md DRAFT_BRIEF.md TARGET.tex
