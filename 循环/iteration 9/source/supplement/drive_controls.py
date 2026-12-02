@@ -7,7 +7,6 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
 import round9 as sim
 from paired_check import sample as three_tone_sample
 from verify import model
@@ -104,7 +103,7 @@ def main():
             if case == 'baseline':
                 assert counts == [round(n*float(reference[key])) for key in ('D_fixed1', 'T_fixed1')]
             writer.writerow([case, value, 3, 0, 'fixed', n, dcut, gate, *counts])
-    thresholds = json.loads((HERE.parent / 'thresholds9.json').read_text())
+    thresholds = json.loads((HERE / 'thresholds9.json').read_text())
     for level, drift in enumerate(sim.DRIFTS):
         grid = sim.GRIDS[1]
         seed = 981000 + 100*level
