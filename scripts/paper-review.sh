@@ -80,6 +80,9 @@ while [ $# -gt 0 ]; do
 done
 
 export PATH="/opt/homebrew/bin:$PATH"
+# workmux parses tmux output that uses non-ASCII separators; without a UTF-8 locale
+# tmux replaces them with "_" and every workmux status/send call fails.
+case "${LC_ALL:-${LANG:-}}" in *UTF-8*|*utf-8*|*UTF8*|*utf8*) ;; *) export LC_ALL=en_US.UTF-8 ;; esac
 
 # ---------- helpers ----------
 log()  { printf '\033[1;36m[%s]\033[0m %s\n' "$(date +%H:%M:%S)" "$*"; }
@@ -239,16 +242,57 @@ seed() {  # seed NAME SRC:DEST [SRC:DEST ...] — build a seed dir, print its pa
   echo "$dir"
 }
 
-send_agent() {  # send_agent WORKTREE PROMPT_FILE — retries while the agent is busy
-  log "Sending next task to $1"
-  if [ "$DRY_RUN" = 1 ]; then run workmux send "$1" -f "$2"; return 0; fi
-  local tries=0
-  until workmux send "$1" -f "$2"; do
-    tries=$((tries + 1))
-    [ $tries -ge 60 ] && die "Could not send to $1 for 30 min. Check window wm-$1."
-    warn "Agent in $1 is not ready (waiting on a dialog?) — retrying in 30s. Check window wm-$1."
-    sleep 30
+agent_pane() {  # prints the tmux pane id of a worktree's agent (best effort)
+  workmux status --json "$1" 2>/dev/null | jq -r '.agents[0].pane_id // empty' 2>/dev/null
+}
+
+# delivered WORKTREE MARKER — true once the agent is working on the task (or already done with it)
+delivered() {
+  [ "$(agent_status "$1")" = "working" ] && return 0
+  [ -n "$2" ] && [ -f "$(wt_path "$1")/$2" ]
+}
+
+# send_agent WORKTREE PROMPT_FILE [MARKER_RELPATH]
+# Sends a task and checks that the agent actually starts on it: a send can succeed while
+# the agent, still closing its previous turn, ignores the input. Retries with workmux,
+# then by typing a one-line pointer to a copy of the prompt into the agent's pane.
+send_agent() {
+  local wt="$1" prompt="$2" marker="${3:-}"
+  log "Sending next task to $wt"
+  if [ "$DRY_RUN" = 1 ]; then run workmux send "$wt" -f "$prompt"; return 0; fi
+  local i=0
+  # Let the agent finish its previous turn first (up to 5 min).
+  while [ "$(agent_status "$wt")" = "working" ] && [ $i -lt 30 ]; do sleep 10; i=$((i + 1)); done
+
+  local attempt tries t pane copy="_reviews/task-$(basename "$prompt")"
+  for attempt in 1 2 3 4; do
+    if [ "$attempt" -le 2 ]; then
+      tries=0
+      until workmux send "$wt" -f "$prompt"; do
+        tries=$((tries + 1))
+        [ $tries -ge 60 ] && die "Could not send to $wt for 30 min. Check window wm-$wt."
+        warn "Agent in $wt is not ready (waiting on a dialog?) — retrying in 30s. Check window wm-$wt."
+        sleep 30
+      done
+    else
+      pane=$(agent_pane "$wt")
+      if [ -z "$pane" ]; then warn "No agent pane found for $wt; cannot retype the task."; break; fi
+      cp "$prompt" "$(wt_path "$wt")/$copy"
+      tmux send-keys -t "$pane" -l "请阅读 ${copy} 并完整执行其中的任务，最后按要求创建完成标记文件。"
+      sleep 1
+      tmux send-keys -t "$pane" Enter
+    fi
+    t=0
+    while [ $t -lt 9 ]; do  # up to 90 s for the agent to start
+      sleep 10; t=$((t + 1))
+      if delivered "$wt" "$marker"; then
+        [ "$attempt" -gt 1 ] && log "Task reached $wt on attempt $attempt."
+        return 0
+      fi
+    done
+    warn "Agent in $wt has not started the task (attempt $attempt/4) — resending."
   done
+  warn "Task may not have reached $wt. Check window wm-$wt; the pipeline keeps waiting for its marker."
 }
 
 verdict_of() {  # prints APPROVE / CHANGES / UNKNOWN from a verify file
@@ -474,7 +518,7 @@ while [ "$round" -le "$MAX_ROUNDS" ]; do
     for wt in "$RV_CLAUDE" "$RV_AGY"; do
       give "${OUT}/fix-$round.diff" "$wt" "fix.diff"
       give "${OUT}/2-plan.md"       "$wt" "plan.md"
-      send_agent "$wt" "${PROMPTS}/p3-verify-$round.md"
+      send_agent "$wt" "${PROMPTS}/p3-verify-$round.md" "_reviews/p3-$round.done"
     done
     wait_for "$RV_CLAUDE" "_reviews/p3-$round.done" "Claude verify $round"
     wait_for "$RV_AGY"    "_reviews/p3-$round.done" "Antigravity verify $round"
@@ -502,7 +546,7 @@ while [ "$round" -le "$MAX_ROUNDS" ]; do
       # An interrupted refix may have left partial edits; tell Codex to continue from them.
       printf '\n（上次处理被中断，%s 里可能已有你的部分修改，请在此基础上继续完成。）\n' "${FILE}" >> "${PROMPTS}/p2-refix-$round.md"
     fi
-    send_agent "${FIX}" "${PROMPTS}/p2-refix-$round.md"
+    send_agent "${FIX}" "${PROMPTS}/p2-refix-$round.md" "_reviews/p2-refix-$round.done"
   fi
   wait_for "${FIX}" "_reviews/p2-refix-$round.done" "Codex refix $round"
   commit_in "${FIX}" "Address verify round $round feedback (${RUN})"
