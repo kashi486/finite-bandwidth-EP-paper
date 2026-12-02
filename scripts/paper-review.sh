@@ -14,6 +14,12 @@
 #               gain, overlap with the author's other manuscripts (--related). This step
 #               never sees the author direction (-d) and its report is NOT given to Codex:
 #               it is for the author's strategic decisions, outside the fix loop.
+#               It takes the decisions file (--decided) as a premise and assesses the
+#               remaining risk under it instead of reopening settled choices.
+#   0b. Consistency (with --consistency) Claude checks FILE against the --related
+#               manuscripts and the content-ownership table in the decisions file
+#               (citations, shared formulas, notation, numbers, overlap). Unlike the
+#               editor report, its list of changes to FILE goes to Codex with the reviews.
 #
 # Each step runs in its own git worktree / tmux window. Agents only read and write
 # inside their own worktree (under _reviews/); this script moves files between
@@ -34,6 +40,9 @@
 #   --editor-only  Run only the editor step, then stop (pre-submission / before big changes)
 #   --related FILE Another manuscript by the same authors for the editor to compare
 #                  (repeatable; path relative to the repo, must be committed)
+#   --consistency  Also run the cross-manuscript consistency check (needs --related)
+#   --decided FILE Settled decisions and content ownership (default: decisions.md
+#                  in the repo root, if present); a premise for steps 0 and 0b
 #   --final        Also run the clarity rewrite (step 4); use for the last round
 #   --no-clarity   Skip the clarity rewrite (the default; kept for old commands)
 #   --dry-run      Print the plan and commands without running anything
@@ -57,6 +66,8 @@ RESUME=""
 DIRECTION=""
 EDITOR=0
 RELATED=()
+CONSISTENCY=0
+DECIDED=""
 
 usage() { sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
 
@@ -71,6 +82,8 @@ while [ $# -gt 0 ]; do
     --editor) EDITOR=1; shift ;;
     --editor-only) EDITOR=2; shift ;;
     --related) RELATED+=("$2"); shift 2 ;;
+    --consistency) CONSISTENCY=1; shift ;;
+    --decided) DECIDED="$2"; shift 2 ;;
     --dry-run) DRY_RUN=1; shift ;;
     --cleanup) CLEANUP="$2"; shift 2 ;;
     --resume) RESUME="$2"; shift 2 ;;
@@ -97,7 +110,7 @@ REPO=$(git rev-parse --show-toplevel 2>/dev/null) || die "Run this inside the gi
 cd "${REPO}"
 
 if [ -n "$CLEANUP" ]; then
-  for wt in ed-claude ed-agy rv-claude rv-agy fix clarity-claude clarity-agy; do
+  for wt in ed-claude ed-agy cs-claude rv-claude rv-agy fix clarity-claude clarity-agy; do
     name="$wt-$CLEANUP"
     path=$(git worktree list --porcelain | awk -v n="/$name" '/^worktree /{p=substr($0,10)} p ~ n"$" {print p; exit}')
     [ -n "$path" ] || continue
@@ -117,7 +130,15 @@ for r in ${RELATED[@]+"${RELATED[@]}"}; do
   git ls-files --error-unmatch -- "$r" >/dev/null 2>&1 || die "Related manuscript is not committed (agents could not see it): $r"
   [ -n "$(git status --porcelain -- "$r")" ] && warn "$r has uncommitted changes; the editor will see the last committed version."
 done
-[ "${#RELATED[@]}" -gt 0 ] && [ "$EDITOR" = 0 ] && warn "--related only matters with --editor or --editor-only."
+[ "${#RELATED[@]}" -gt 0 ] && [ "$EDITOR" = 0 ] && [ "$CONSISTENCY" = 0 ] && warn "--related only matters with --editor, --editor-only or --consistency."
+[ "$CONSISTENCY" = 1 ] && [ "${#RELATED[@]}" -eq 0 ] && die "--consistency needs at least one --related manuscript."
+[ "$CONSISTENCY" = 1 ] && [ "$EDITOR" = 2 ] && die "--consistency cannot be combined with --editor-only."
+if [ -z "$DECIDED" ] && [ -f decisions.md ]; then DECIDED="decisions.md"; fi
+if [ -n "$DECIDED" ]; then
+  [ -f "$DECIDED" ] || die "Decisions file not found: $DECIDED"
+  git ls-files --error-unmatch -- "$DECIDED" >/dev/null 2>&1 || die "Decisions file is not committed (agents could not see it): $DECIDED"
+  [ -n "$(git status --porcelain -- "$DECIDED")" ] && warn "$DECIDED has uncommitted changes; agents will see the last committed version."
+fi
 if [ "$DRY_RUN" = 0 ]; then
   [ -n "${TMUX:-}" ] || die "Run this inside tmux (start one with: tmux new -s paper)."
   for c in workmux claude codex agy jq; do
@@ -142,6 +163,7 @@ PROMPTS="${OUT}/prompts"
 
 ED_CLAUDE="ed-claude-${RUN}"
 ED_AGY="ed-agy-${RUN}"
+CS_CLAUDE="cs-claude-${RUN}"
 RV_CLAUDE="rv-claude-${RUN}"
 RV_AGY="rv-agy-${RUN}"
 FIX="fix-${RUN}"
@@ -330,14 +352,24 @@ else
   RELATED_TEXT="作者没有指定其他相关手稿。若仓库里能看到明显同源的其他手稿，在第 5 节点名并说明。"
 fi
 
+if [ -n "$DECIDED" ]; then
+  DECIDED_TEXT="## 作者已定事项（前提）
+${DECIDED} 记录了作者已经确定的投稿决策和三篇稿件的内容分工，先读它。把其中每一项当作给定前提：不要建议推翻，也不要把它列为致命问题或据此给出 DECISION。你的任务是评估在这些前提下还剩哪些风险，以及怎样把风险降到最低。
+如果你认为某个已定事项几乎必然导致拒稿，只在报告最后单独写一节\"对已定事项的保留意见\"，不超过 5 行，不展开，不影响前面各节和 DECISION。"
+else
+  DECIDED_TEXT=""
+fi
+
 cat > "${PROMPTS}/p0-editor.md" <<EOF
 $COMMON_PLAIN
 
 任务：你是 APS 期刊的处理编辑，同时是该领域资深、挑剔的同行。对 ${FILE} 做投稿前的编辑部决策评估。只写评估，不修改任何论文文件。
 这一步和逐条审稿是分开的：不要做公式、记号、措辞层面的纠错，只回答"这篇稿子该不该这样投、会不会死"。
-不要预设作者的平台选择、定位或期刊选择是合理的；作者在文中为这些选择所做的辩护，本身就是你要评判的对象。
+不要预设作者的平台选择、定位或期刊选择是合理的；作者在文中为这些选择所做的辩护，本身就是你要评判的对象。已定事项（如有）除外，见下。
 
 ${RELATED_TEXT}
+
+${DECIDED_TEXT}
 
 请依次回答：
 1. 编辑决定预判：直接拒稿 / 送审 / 建议转投，给出编辑信里最可能写的一句理由。
@@ -352,9 +384,36 @@ ${RELATED_TEXT}
 DECISION: SEND
 DECISION: RISK
 DECISION: RETARGET
-（SEND = 可按现定位送审；RISK = 有较大直接拒稿或重叠风险，需先改定位/结构；RETARGET = 建议换期刊或合并/拆分稿件。）
+（SEND = 可按现定位送审；RISK = 有较大直接拒稿或重叠风险，需先改定位/结构；RETARGET = 建议换期刊或合并/拆分稿件。若有已定事项，RETARGET 只能用于已定事项没有覆盖的方面。）
 完成后创建空文件 _reviews/p0.done
 EOF
+
+if [ "$CONSISTENCY" = 1 ]; then
+  cat > "${PROMPTS}/p0-consistency.md" <<EOF
+$COMMON_PLAIN
+
+任务：跨稿件一致性检查。只写报告，不修改任何文件。
+本次要修改的稿件是 ${FILE}。同一批作者的其他稿件（必须逐篇读完正文）：
+${RELATED_LIST}
+$( [ -n "$DECIDED" ] && echo "内容归属与引用规则见 ${DECIDED}，以它为准；其中的投稿决策是前提，不要讨论。" || echo "没有内容归属文件。以较早、较一般的稿件为准，并在报告开头说明你采用的归属。" )
+
+逐项检查 ${FILE} 与其他稿件之间：
+1. 引用：是否按规则引用了其他稿件；引用键、标题、状态（submitted / in preparation）是否一致；有无遗漏或多余的互引。
+2. 内容归属：${FILE} 是否完整推导了归属其他稿件的内容（应改为陈述结果并引用）；是否写入了其他提案稿独有的内容。
+3. 共用公式与记号：同一个量在各稿中的符号、定义、正负号和归一化是否一致（例如 M_j、G、P 或 C、O、E 或 Q₂、s、Γ、κ 与 2π 因子）。
+4. 共用数值：同一设计点或同一计算在各稿中给出的数值是否一致。
+5. 交叉表述：一篇稿件对另一篇内容的描述是否准确（例如"Ref. X 给出了 …"是否真的在 X 中）。
+6. 重叠：是否有段落与其他稿件近乎逐句相同。
+
+输出写到 _reviews/consistency.md，分两部分：
+## A. 需要在 ${FILE} 中修改
+每条写明：位置（节/公式/行）、问题、对照稿件中的对应位置、具体改法、严重程度（严重/重要/次要）。按严重程度排序。只列能在 ${FILE} 内完成的修改。
+## B. 需要在其他稿件中修改
+同样格式，但只记录，不由本次修改。
+找不到问题的项目写"无"。不要凭记忆编造文献或数值；对不上的数值给出各自出处。
+完成后创建空文件 _reviews/p0c.done
+EOF
+fi
 
 cat > "${PROMPTS}/p1-review.md" <<EOF
 $COMMON
@@ -375,7 +434,7 @@ cat > "${PROMPTS}/p2-fix.md" <<EOF
 $COMMON
 
 任务：根据两位审稿人的意见修改 ${FILE}。
-- 意见在 _reviews/review-claude.md 和 _reviews/review-agy.md。
+- 意见在 _reviews/review-claude.md 和 _reviews/review-agy.md。$( [ "$CONSISTENCY" = 1 ] && printf '\n- 跨稿件一致性报告在 _reviews/consistency.md，其中 A 部分的条目与审稿意见同等处理，也要列入 plan.md；B 部分不属于本次修改，不要改其他稿件。' )
 - 先写 _reviews/plan.md：逐条列出每条意见，标明"采纳 / 部分采纳 / 不采纳"并给出理由。
 - 然后直接修改 ${FILE} 落实采纳的意见。不要改变论文的科学结论；如需改公式，务必核对推导。
 - 如本机可用 LaTeX，编译检查无报错。
@@ -389,7 +448,7 @@ $COMMON
 任务（第 $1 轮复核）：Codex 已根据审稿意见修改了论文，请复核它的修改。不要修改任何论文文件。
 - 你之前的审稿意见：_reviews/review.md
 - Codex 的处理计划：_reviews/plan.md
-- Codex 修改的完整 diff：_reviews/fix.diff
+- Codex 修改的完整 diff：_reviews/fix.diff$( [ "$CONSISTENCY" = 1 ] && printf '\n- 跨稿件一致性报告：_reviews/consistency.md（其 A 部分条目也在 plan.md 中，同样要逐条复核）' )
 检查：每条采纳的意见是否真正改到位；"不采纳"的理由是否成立；修改是否引入新错误（推导、记号、引用、LaTeX）。
 把结论写到 _reviews/verify-$1.md，文件第一行必须是以下之一：
 VERDICT: APPROVE
@@ -452,6 +511,20 @@ if [ "$EDITOR" != 0 ]; then
     add_agent "$ED_AGY"    "$A_AGY"    "${BASE}" "${PROMPTS}/p0-editor.md"
   fi
 fi
+if [ "$CONSISTENCY" = 1 ]; then
+  log "== Phase 0b: Claude cross-manuscript consistency check (given to Codex) =="
+  if [ -n "$RESUME" ] && wt_exists "$CS_CLAUDE"; then
+    log "Resuming: consistency worktree already exists."
+  else
+    add_agent "$CS_CLAUDE" "$A_CLAUDE" "${BASE}" "${PROMPTS}/p0-consistency.md"
+  fi
+fi
+finish_consistency() {
+  [ "$CONSISTENCY" = 1 ] || return 0
+  wait_for "$CS_CLAUDE" "_reviews/p0c.done" "Consistency check"
+  require_file "$CS_CLAUDE" "_reviews/consistency.md" "Consistency check"
+  collect "$CS_CLAUDE" "_reviews/consistency.md" "0-consistency.md"
+}
 finish_editor() {
   [ "$EDITOR" != 0 ] || return 0
   wait_for "$ED_CLAUDE" "_reviews/p0.done" "Claude editor"
@@ -489,10 +562,15 @@ require_file "$RV_AGY"    "_reviews/review.md" "Antigravity"
 collect "$RV_CLAUDE" "_reviews/review.md" "1-review-claude.md"
 collect "$RV_AGY"    "_reviews/review.md" "1-review-agy.md"
 finish_editor
+finish_consistency
 
 # Phase 2: Codex fixes
 log "== Phase 2: Codex revises =="
-SEED=$(seed "${FIX}" "${OUT}/1-review-claude.md:review-claude.md" "${OUT}/1-review-agy.md:review-agy.md")
+if [ "$CONSISTENCY" = 1 ]; then
+  SEED=$(seed "${FIX}" "${OUT}/1-review-claude.md:review-claude.md" "${OUT}/1-review-agy.md:review-agy.md" "${OUT}/0-consistency.md:consistency.md")
+else
+  SEED=$(seed "${FIX}" "${OUT}/1-review-claude.md:review-claude.md" "${OUT}/1-review-agy.md:review-agy.md")
+fi
 if [ -n "$RESUME" ] && wt_exists "${FIX}"; then
   log "Resuming: Codex worktree already exists."
 else
@@ -518,6 +596,7 @@ while [ "$round" -le "$MAX_ROUNDS" ]; do
     for wt in "$RV_CLAUDE" "$RV_AGY"; do
       give "${OUT}/fix-$round.diff" "$wt" "fix.diff"
       give "${OUT}/2-plan.md"       "$wt" "plan.md"
+      [ "$CONSISTENCY" = 1 ] && give "${OUT}/0-consistency.md" "$wt" "consistency.md"
       send_agent "$wt" "${PROMPTS}/p3-verify-$round.md" "_reviews/p3-$round.done"
     done
     wait_for "$RV_CLAUDE" "_reviews/p3-$round.done" "Claude verify $round"
