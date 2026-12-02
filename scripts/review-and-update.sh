@@ -4,8 +4,11 @@
 #
 # Usage (inside tmux, from the repo root):
 #   scripts/review-and-update.sh [-d DIRECTION.md] [--editor] [--related FILE ...]
+#                                [--consistency] [--decided FILE]
 #                                [--final] [--no-merge] [TEX_FILE]
 #   --editor / --related  passed to paper-review.sh (independent editor step)
+#   --consistency         passed to paper-review.sh (cross-manuscript consistency check)
+#   --decided FILE        passed to paper-review.sh (default there: decisions.md)
 #   --final               also run the clarity rewrite (use on the last round only)
 #   --no-merge            stop after the review run; merge and build by hand. Use this
 #                         when several runs go in parallel, so they do not merge at once.
@@ -25,6 +28,8 @@ while [ $# -gt 0 ]; do
     --editor) DIR_ARGS+=(--editor); shift ;;
     --related) DIR_ARGS+=(--related "$2"); shift 2 ;;
     --final) DIR_ARGS+=(--final); FINAL_ROUND=1; shift ;;
+    --consistency) DIR_ARGS+=(--consistency); shift ;;
+    --decided) DIR_ARGS+=(--decided "$2"); shift 2 ;;
     --no-merge) NO_MERGE=1; shift ;;
     *) break ;;
   esac
